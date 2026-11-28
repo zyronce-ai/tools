@@ -10,6 +10,7 @@ import { DashboardLayout } from "@/components/DashboardLayout";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { AnalyticsRouteTracker } from "@/components/AnalyticsRouteTracker";
 import { Loader2 } from "lucide-react";
 
 // Lazy load all pages
@@ -73,6 +74,7 @@ const App = () => (
         <HelmetProvider>
           <EntityGraphSchema />
           <BrowserRouter>
+            <AnalyticsRouteTracker />
             <AuthProvider>
               <Suspense fallback={<PageLoader />}>
                 <Routes>

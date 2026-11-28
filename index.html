@@ -51,10 +51,12 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-ZN8YBQYLN3');
+      // SPA route tracking is handled by AnalyticsRouteTracker; disable the
+      // automatic hit so the initial page is not counted twice.
+      gtag('config', 'G-ZN8YBQYLN3', { send_page_view: false });
     </script>
-    <title>NayraTools - AI-Powered Ecommerce Tools for Sellers</title>
-    <meta name="description" content="Free AI tools for ecommerce sellers: product keyword research, listing optimization, competitor analysis, chatbot, and more. Boost your online sales with NayraTools." />
+    <title>NayraTools — Ecommerce Tools for Indian Sellers</title>
+    <meta name="description" content="25 ecommerce tools for Amazon, Flipkart and Meesho sellers: keyword research, listing scoring, image editing and GST invoices. Free plan, no card required." />
     <meta property="og:url" content="https://tool.nayratrendz.in/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />

@@ -35,7 +35,7 @@ export const plans = [
       { text: "All AI tools unlimited", included: true },
       { text: "Advanced image editing", included: true },
       { text: "Competitor analysis", included: true },
-      { text: "Trending products", included: true },
+      { text: "Amazon listing generator", included: true },
       { text: "Priority support", included: true },
       { text: "GST invoices and text to speech", included: true },
       { text: "Dedicated manager", included: false },
@@ -68,7 +68,7 @@ export const allFeatures = [
   "AI ChatBot", "Product Keywords", "Basic Image Tools",
   "Email Support", "Competitor Analysis", "Advanced Image Editing",
   "Priority Support", "GST Invoices & TTS",
-  "Trending Products", "Dedicated Manager",
+  "Amazon Listing Generator", "Dedicated Manager",
   "Unlimited Requests", "API Access",
   "Team Accounts (5)", "Custom Integrations", "SLA Guarantee",
 ];
