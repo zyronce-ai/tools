@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -82,7 +82,7 @@ export default function LogoMaker() {
       const imageUrl = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;
       if (imageUrl) {
         setLogoUrl(imageUrl);
-        toast({ title: "Logo ready! 🎨" });
+        toast({ title: "Logo ready!" });
       } else {
         throw new Error("Could not generate logo");
       }
@@ -99,7 +99,7 @@ export default function LogoMaker() {
     link.href = logoUrl;
     link.download = `${brandName.replace(/\s+/g, "-")}-logo.png`;
     link.click();
-    toast({ title: "Logo downloaded! ✅" });
+    toast({ title: "Logo downloaded!" });
   };
 
   return (
@@ -110,11 +110,8 @@ export default function LogoMaker() {
       </AnimatePresence>
 
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Palette className="h-6 w-6 text-primary" />
-          Free AI Logo Maker for Your Brand
-        </h1>
-        <p className="text-muted-foreground mt-1">Create a professional logo for your brand in seconds with AI</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Free AI Logo Maker for Your Brand</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Create a professional logo for your brand in seconds with AI</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -193,7 +190,7 @@ export default function LogoMaker() {
                   <img src={logoUrl} alt={`${brandName} logo`} className="max-w-full max-h-80 object-contain" />
                 </div>
                 <p className="text-xs text-muted-foreground mt-3">
-                  💡 Tip: Don't like the logo? Generate again — each time you get a new design!
+                   Tip: Don't like the logo? Generate again — each time you get a new design!
                 </p>
               </CardContent>
             </Card>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -31,7 +31,7 @@ export default function FakeReviewDetector() {
       onDelta: (text) => setResult((prev) => prev + text),
       onDone: () => {
         setLoading(false);
-        toast({ title: "Review analysis ready! 🔍" });
+        toast({ title: "Review analysis ready!" });
       },
       onError: (err) => {
         setLoading(false);
@@ -48,11 +48,8 @@ export default function FakeReviewDetector() {
       </AnimatePresence>
 
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <ShieldAlert className="h-6 w-6 text-primary" />
-          Fake Review Detector for Amazon & Flipkart
-        </h1>
-        <p className="text-muted-foreground mt-1">Detect fake reviews from competitors — AI powered analysis</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Fake Review Detector for Amazon & Flipkart</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Detect fake reviews from competitors — AI powered analysis</p>
       </div>
 
       <Card>
@@ -68,7 +65,7 @@ export default function FakeReviewDetector() {
               className="mt-1"
             />
             <p className="text-xs text-muted-foreground mt-1">
-              💡 Copy reviews from Amazon/Flipkart and paste — AI will detect which ones are fake
+               Copy reviews from Amazon/Flipkart and paste — AI will detect which ones are fake
             </p>
           </div>
           <Button onClick={analyze} disabled={loading} className="w-full" size="lg">

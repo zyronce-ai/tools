@@ -1,28 +1,18 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight, ChevronDown, Check } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { FAQSchema } from "@/components/JsonLd";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import {
-  MessageCircle, PenTool, Tags, Search, Calculator, Image,
-  Eraser, ZoomIn, FileText, Sparkles, LayoutDashboard,
-  ArrowRight, CheckCircle2, ImageDown,
-  ClipboardCheck, Volume2, Palette, TrendingUp, ShieldAlert,
-  SearchCheck, Rocket, QrCode, Star, ChevronDown, Menu, X,
-  Layers, BarChart3, Globe, Clock, Users, GlobeIcon,
-  Facebook, Twitter, Instagram, Linkedin, Youtube, Zap
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/hooks/useAuth";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ListingPreview } from "@/components/ListingPreview";
 import { PricingSection } from "@/components/PricingSection";
+import { cn } from "@/lib/utils";
 
-const fadeUp = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6 } };
-const stagger = { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.4 } };
-
-// URL mapping for tools
 const toolUrlMap: Record<string, string> = {
-  "AI ChatBot": "/chat",
+  "AI Chatbot": "/chat",
   "Product Keywords": "/keywords",
   "Competitor Analysis": "/competitor",
   "Banner Maker": "/banner",
@@ -33,342 +23,341 @@ const toolUrlMap: Record<string, string> = {
 
 const categories = [
   {
-    name: "Text & Content", icon: PenTool,
+    name: "Text and content",
     tools: [
-      { icon: MessageCircle, name: "AI ChatBot", desc: "Ecommerce expert assistant — 24/7 support" },
-      { icon: Tags, name: "Product Keywords", desc: "High-volume keyword research" },
-      { icon: ClipboardCheck, name: "Listing Scorer", desc: "AI listing quality score & fixes" },
-      { icon: SearchCheck, name: "Product SEO", desc: "SEO optimization for listings" },
-      { icon: Search, name: "Competitor Analysis", desc: "Analyze competitor listings" },
+      { name: "AI Chatbot", desc: "Ask about listings, GST and pricing in plain language" },
+      { name: "Product Keywords", desc: "Search terms ranked by monthly volume" },
+      { name: "Listing Scorer", desc: "Scores a live listing and lists what to fix" },
+      { name: "Product SEO", desc: "Title and bullet rewrites for search" },
+      { name: "Competitor Analysis", desc: "Compares your listing against a rival" },
     ],
   },
   {
-    name: "Image Tools", icon: Image,
+    name: "Images",
     tools: [
-      { icon: Image, name: "Banner Maker", desc: "Eye-catching product banners" },
-      { icon: Palette, name: "Logo Maker", desc: "Professional brand logos" },
-      { icon: Eraser, name: "BG Remover", desc: "Remove image backgrounds" },
-      { icon: ZoomIn, name: "Image Upscaler", desc: "Enhance image quality" },
-      { icon: ImageDown, name: "Image Extractor", desc: "Extract from competitors" },
-      { icon: Layers, name: "Image Compressor", desc: "Reduce image file size" },
+      { name: "Banner Maker", desc: "Marketplace banners at the right sizes" },
+      { name: "Logo Maker", desc: "Wordmark and mark files for your store" },
+      { name: "BG Remover", desc: "Clean white backgrounds for catalogue shots" },
+      { name: "Image Upscaler", desc: "Sharpens photos to the platform minimum" },
+      { name: "Image Extractor", desc: "Pulls product photos from a listing URL" },
+      { name: "Image Compressor", desc: "Shrinks files without visible loss" },
     ],
   },
   {
-    name: "Finance & Legal", icon: Calculator,
+    name: "Finance",
     tools: [
-      { icon: Calculator, name: "Pricing Calculator", desc: "Profit margin & fee analysis" },
-      { icon: FileText, name: "GST Invoice", desc: "Professional invoice generator" },
+      { name: "Pricing Calculator", desc: "Landed cost, fees and margin per unit" },
+      { name: "GST Invoice", desc: "Tax invoices with HSN codes, ready to print" },
+      { name: "Barcode Generator", desc: "EAN and QR codes for retail labels" },
     ],
   },
   {
-    name: "Research & Analysis", icon: BarChart3,
+    name: "Research",
     tools: [
-      { icon: ShieldAlert, name: "Fake Review Detector", desc: "Review authenticity check" },
-    ],
-  },
-  {
-    name: "Utility", icon: Zap,
-    tools: [
-      { icon: Volume2, name: "Text to Speech", desc: "Convert text to natural voice" },
-      { icon: QrCode, name: "Barcode Generator", desc: "Generate barcodes & QR codes" },
-      { icon: Rocket, name: "Startup Guide", desc: "Complete business start guide" },
+      { name: "Fake Review Detector", desc: "Flags review patterns worth a second look" },
+      { name: "Text to Speech", desc: "Voiceover tracks for product videos" },
+      { name: "Startup Guide", desc: "Step by step from first SKU to first sale" },
     ],
   },
 ];
 
-const benefits = [
-  { icon: Layers, title: "25+ Tools in One Platform", desc: "Everything you need to grow your ecommerce business, all in one place." },
-  { icon: Globe, title: "Works for All Platforms", desc: "Amazon, Flipkart, Shopify, Meesho — we support every marketplace." },
-  { icon: Zap, title: "AI-Powered & Always Updated", desc: "Cutting-edge AI that improves daily. No manual work needed." },
-  { icon: Clock, title: "Save Hours Every Day", desc: "Automate product research, content writing, and image editing." },
-  { icon: Users, title: "Affordable for Every Seller", desc: "From startups to enterprise — pricing for every budget." },
-  { icon: GlobeIcon, title: "Multi-Language Support", desc: "Work in Hindi, English, and more local languages." },
+const steps = [
+  { n: "01", title: "Sign in with Google", desc: "Free account, no card, one click" },
+  { n: "02", title: "Pick a tool", desc: "25 tools grouped by listings, images, finance and research" },
+  { n: "03", title: "Take the output", desc: "Copy keywords, download images, print the invoice" },
 ];
 
-const testimonials = [
-  { name: "Rahul Sharma", business: "Amazon Seller — Delhi", rating: 5, text: "NayraTools helped me optimize my listings. The keywords tool increased my sales by 3x." },
-  { name: "Priya Patel", business: "Shopify Store — Mumbai", rating: 5, text: "NayraTools optimized my product listings and boosted sales by 3x. Best tool for sellers!" },
-  { name: "Amit Kumar", business: "Flipkart Seller — Bangalore", rating: 5, text: "The Pricing Calculator shows me clear profit margins. I never sell a product at a loss now." },
+const facts = [
+  { value: "25", label: "Tools on one account" },
+  { value: "6", label: "Marketplaces supported" },
+  { value: "IN", label: "GST and HSN built in" },
+];
+
+const savings = [
+  {
+    title: "Keywords in the platform's own format",
+    desc: "Flipkart bulk upload gets double colons, single listings get commas, Amazon gets search terms under the byte limit",
+  },
+  {
+    title: "Listing fixes you can act on the same hour",
+    desc: "The scorer returns the title, bullets and image problems in order, each with what to change",
+  },
+  {
+    title: "Invoices that pass a GST check",
+    desc: "HSN codes, CGST and SGST split, and a print layout your buyer can file",
+  },
+  {
+    title: "Product details typed once",
+    desc: "Name, fabric and platform carry across keyword, SEO and listing tools on the same account",
+  },
 ];
 
 const faqs = [
-  { q: "What is NayraTools?", a: "NayraTools is an all-in-one AI-powered platform with 25+ tools designed specifically for ecommerce sellers. From content writing to image editing, pricing analysis to competitor research — everything you need in one place." },
-  { q: "Is there a free plan?", a: "Yes! Our Free plan gives you access to AI ChatBot, Product Keywords, and basic image tools with limited monthly requests. Upgrade to Pro when you need more." },
-  { q: "Which marketplaces do you support?", a: "We support all major Indian and global marketplaces including Amazon, Flipkart, Meesho, Myntra, Shopify, JioMart, and more. Our tools work across any platform." },
-  { q: "Can I use it in Hindi?", a: "Absolutely! NayraTools supports multiple languages including Hindi, English, and Hinglish. Our AI ChatBot can respond in your preferred language." },
-  { q: "How is this different from ChatGPT?", a: "Unlike generic AI chatbots, NayraTools is purpose-built for ecommerce. Our tools are specialized for product keywords, competitor analysis, pricing, GST invoices, and more — with marketplace-specific knowledge." },
-  { q: "Can I cancel anytime?", a: "Yes, you can cancel your subscription anytime with no penalties. Your data stays with you, and you can export everything before canceling." },
+  {
+    q: "What is NayraTools",
+    a: "NayraTools is a set of 25 working tools for ecommerce sellers: keyword research, listing scoring, image editing, GST invoices, pricing and competitor checks. Each tool does one job and gives you an output you can use.",
+  },
+  {
+    q: "Is there a free plan",
+    a: "Yes. The Free plan covers the AI chatbot, product keywords and the basic image tools with a monthly limit on requests. Paid plans raise the limit and open the listing and competitor tools.",
+  },
+  {
+    q: "Which marketplaces are supported",
+    a: "Amazon India, Flipkart, Meesho, Myntra, JioMart and Shopify. Keyword output follows the format each marketplace expects, including Flipkart bulk upload.",
+  },
+  {
+    q: "Can I work in Hindi",
+    a: "Yes. The AI chatbot answers in Hindi, English and Hinglish, and the listing tools accept product details in either language.",
+  },
+  {
+    q: "How is this different from a general chatbot",
+    a: "The tools are built around marketplace tasks: keyword volumes, listing scores, GST invoices with HSN codes and pricing that accounts for platform fees. A general chatbot answers questions, these produce files and figures you can use.",
+  },
+  {
+    q: "Can I cancel anytime",
+    a: "Yes. Cancel from your profile at any time. Your saved content stays available and can be exported before the plan ends.",
+  },
 ];
 
-const footerLinks = {
-  product: [
-    { label: "AI ChatBot", to: "/chat" },
-    { label: "Pricing Calculator", to: "/pricing-calculator" },
-    { label: "Startup Guide", to: "/startup-guide" },
-  ],
-  company: [
-    { label: "About Us", to: "/about" },
-    { label: "Blog", to: "/blog" },
-    { label: "Contact", to: "/contact" },
-  ],
-  legal: [
-    { label: "Terms & Conditions", to: "/terms" },
-    { label: "Privacy Policy", to: "/privacy-policy" },
-  ],
-};
 
 const LandingPage = () => {
   const { user } = useAuth();
   const ctaLink = user ? "/chat" : "/login";
-  const ctaText = user ? "Go to Dashboard" : "Get Started Free";
-  const heroCtaText = user ? "Go to Dashboard" : "Start Free";
-  const bottomCtaText = user ? "Go to Dashboard" : "Start Free Trial";
-  const [navOpen, setNavOpen] = useState(false);
+  const ctaText = user ? "Open dashboard" : "Start free";
   const [activeCategory, setActiveCategory] = useState(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <>
-    <SEO title="AI Ecommerce Tools for Sellers" description="Free AI-powered ecommerce tools for Amazon, Flipkart & Shopify sellers. Product listing optimizer, keyword research, banner maker, competitor analysis & more." path="/" />
-    <FAQSchema questions={faqs.map(f => ({ question: f.q, answer: f.a }))} />
-    <main className="min-h-screen bg-white">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-200">
-                <Sparkles className="h-5 w-5 text-white" />
+    <div className="min-h-screen bg-background">
+      <SEO
+        title="Ecommerce tools for Indian sellers"
+        description="Keyword research, listing scoring, image tools and GST invoices for Amazon, Flipkart and Meesho sellers. 25 tools on one free account."
+        path="/"
+      />
+      <FAQSchema questions={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+
+      <SiteHeader />
+
+      <main>
+        {/* Hero: asymmetric split, text left, a real listing draft right */}
+        <section className="border-b border-border">
+          <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24 lg:gap-20">
+            <div>
+              <p className="font-mono text-xs text-muted-foreground">25 tools · Amazon · Flipkart · Meesho</p>
+              <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mt-5 leading-[1.06] tracking-[-0.02em] sm:text-[46px] lg:text-[56px]">The working bench for your marketplace listings</h1>
+              <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground">
+                Research keywords, score a listing, clean up product photos and print a GST invoice without
+                opening five different sites. Built for sellers who ship every day
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link to={ctaLink}>
+                  <Button size="lg" className="gap-2">
+                    {ctaText}
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Button>
+                </Link>
+                <Link
+                  to="/pricing"
+                  className="flex h-11 items-center rounded-lg px-3 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                >
+                  See what it costs
+                </Link>
               </div>
-              <span className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Inter', sans-serif" }}>NayraTools</span>
-            </Link>
-            <nav className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors">Features</a>
-              <a href="#pricing" className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors">Pricing</a>
-              <Link to="/blog" className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors">Blog</Link>
-              <Link to="/about" className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors">About Us</Link>
-              <Link to="/contact" className="text-sm font-medium text-gray-600 hover:text-orange-600 transition-colors">Contact</Link>
-            </nav>
-            <div className="flex items-center gap-3">
-                <Link to={ctaLink}><Button className="hidden md:inline-flex bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-200 hover:shadow-orange-300 transition-all">{ctaText} <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
-              <button className="md:hidden p-2" onClick={() => setNavOpen(!navOpen)}>{navOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
+
+              <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-6">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="font-mono text-xl text-foreground tnum">{fact.value}</dt>
+                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">{fact.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="md:pl-2">
+              <ListingPreview />
             </div>
           </div>
-        </div>
-        <AnimatePresence>{navOpen && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="md:hidden border-t border-gray-100 bg-white overflow-hidden"><div className="px-4 py-4 space-y-3"><Link to="/chat" className="block text-sm font-medium text-gray-700 py-2" onClick={() => setNavOpen(false)}>Features</Link><a href="#pricing" className="block text-sm font-medium text-gray-700 py-2" onClick={() => setNavOpen(false)}>Pricing</a><Link to="/blog" className="block text-sm font-medium text-gray-700 py-2" onClick={() => setNavOpen(false)}>Blog</Link><Link to="/about" className="block text-sm font-medium text-gray-700 py-2" onClick={() => setNavOpen(false)}>About Us</Link><Link to="/contact" className="block text-sm font-medium text-gray-700 py-2" onClick={() => setNavOpen(false)}>Contact</Link><Link to={ctaLink}><Button className="w-full bg-orange-500 hover:bg-orange-600 text-white mt-2">{ctaText}</Button></Link></div></motion.div>}</AnimatePresence>
-      </header>
+        </section>
 
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-orange-50 via-white to-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-100/40 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 md:pt-28 md:pb-32">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
-              <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 rounded-full px-4 py-1.5 text-sm font-medium mb-6">🚀 25+ AI Tools for Ecommerce Sellers</div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6" style={{ fontFamily: "'Inter', sans-serif" }}>
-                One AI Platform.<br />Every Tool Your<br /><span className="text-orange-500">Ecommerce Business</span> Needs.
-              </h1>
-              <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">From product listings to competitor analysis, image editing to pricing — NayraTools gives you 25+ AI-powered tools to grow your online business.</p>
-              <div className="flex flex-wrap gap-4">
-                <Link to={ctaLink}><Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white shadow-xl shadow-orange-200 hover:shadow-orange-300 px-8 py-6 text-base">{heroCtaText} <ArrowRight className="ml-2 h-5 w-5" /></Button></Link>
-                <Link to="/startup-guide"><Button size="lg" variant="outline" className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-6 text-base">Watch Demo</Button></Link>
-              </div>
-              <div className="flex items-center gap-4 mt-10 pt-6 border-t border-gray-100">
-                <div className="flex -space-x-2"><div className="h-8 w-8 rounded-full bg-gradient-to-br from-orange-300 to-orange-500 border-2 border-white" /><div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-300 to-blue-500 border-2 border-white" /><div className="h-8 w-8 rounded-full bg-gradient-to-br from-green-300 to-green-500 border-2 border-white" /><div className="h-8 w-8 rounded-full bg-gradient-to-br from-purple-300 to-purple-500 border-2 border-white" /></div>
-                <p className="text-sm text-gray-500">Trusted by <span className="font-semibold text-gray-900">10,000+</span> sellers worldwide</p>
-              </div>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.2 }} className="relative">
-              <div className="relative bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-8 bg-gray-50 border-b border-gray-100 flex items-center gap-1.5 px-4"><div className="h-2.5 w-2.5 rounded-full bg-red-400" /><div className="h-2.5 w-2.5 rounded-full bg-yellow-400" /><div className="h-2.5 w-2.5 rounded-full bg-green-400" /></div>
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  <div className="bg-orange-50 rounded-xl p-4"><div className="h-2 w-16 bg-orange-200 rounded mb-3" /><div className="h-2 w-full bg-orange-100 rounded mb-2" /><div className="h-2 w-3/4 bg-orange-100 rounded" /></div>
-                  <div className="bg-blue-50 rounded-xl p-4"><div className="h-2 w-16 bg-blue-200 rounded mb-3" /><div className="h-2 w-full bg-blue-100 rounded mb-2" /><div className="h-2 w-3/4 bg-blue-100 rounded" /></div>
-                  <div className="bg-green-50 rounded-xl p-4"><div className="h-2 w-16 bg-green-200 rounded mb-3" /><div className="h-2 w-full bg-green-100 rounded mb-2" /><div className="h-2 w-3/4 bg-green-100 rounded" /></div>
-                  <div className="bg-purple-50 rounded-xl p-4"><div className="h-2 w-16 bg-purple-200 rounded mb-3" /><div className="h-2 w-full bg-purple-100 rounded mb-2" /><div className="h-2 w-3/4 bg-purple-100 rounded" /></div>
-                </div>
-                <div className="mt-4 h-8 bg-gray-100 rounded-lg flex items-center px-3"><div className="h-2 w-32 bg-gray-300 rounded" /></div>
-              </div>
-              <div className="absolute -bottom-4 -right-4 h-24 w-24 bg-orange-500/10 rounded-full blur-3xl" />
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* TOOLS SHOWCASE */}
-      <section className="py-20 md:py-28 bg-gray-50" id="features">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Everything You Need to Sell More</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">25+ AI-powered tools across 5 categories — purpose-built for ecommerce sellers.</p>
-          </motion.div>
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {categories.map((cat, i) => (
-              <button key={cat.name} onClick={() => setActiveCategory(i)} className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${activeCategory === i ? "bg-orange-500 text-white shadow-lg shadow-orange-200" : "bg-white text-gray-600 hover:bg-orange-50 border border-gray-200"}`}><cat.icon className="h-4 w-4" />{cat.name}</button>
-            ))}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div key={activeCategory} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Tools */}
+        <section id="tools" className="border-b border-border">
+          <div className="mx-auto max-w-[1240px] px-6 py-16 md:py-24">
+            <div className="max-w-2xl">
+              <h2 className="text-[28px] font-medium leading-tight tracking-[-0.01em] text-foreground md:text-[34px]">
+                Every tool in one account
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Grouped by the job you are doing, not by how the AI works
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-foreground/80">
+                Supports Amazon India, Flipkart, Meesho, Myntra, JioMart and Shopify.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-1.5 border-b border-border pb-3">
+              {categories.map((cat, i) => (
+                <button
+                  key={cat.name}
+                  onClick={() => setActiveCategory(i)}
+                  className={cn(
+                    "h-8 rounded-md px-3 text-[13px] transition-colors duration-150",
+                    activeCategory === i
+                      ? "bg-foreground font-medium text-background"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  )}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {categories[activeCategory].tools.map((tool) => (
-                <Link key={tool.name} to={toolUrlMap[tool.name] || `/${tool.name.toLowerCase().replace(/[&\s]+/g, "-").replace(/--+/g, "-").replace(/^-|-$/g, "")}`} className="group bg-white rounded-xl p-5 border border-gray-100 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-100/30 transition-all duration-300">
-                  <div className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-lg bg-orange-50 group-hover:bg-orange-100 flex items-center justify-center flex-shrink-0 transition-colors"><tool.icon className="h-5 w-5 text-orange-600" /></div>
-                    <div><h3 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">{tool.name}</h3><p className="text-sm text-gray-500 mt-0.5">{tool.desc}</p></div>
+                <Link
+                  key={tool.name}
+                  to={
+                    toolUrlMap[tool.name] ||
+                    `/${tool.name.toLowerCase().replace(/[&\s]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "")}`
+                  }
+                  className="group flex items-start justify-between gap-4 border-b border-border/70 py-4 transition-colors duration-150 hover:border-foreground/30"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground">{tool.name}</p>
+                    <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{tool.desc}</p>
                   </div>
+                  <ArrowRight
+                    className="mt-1 h-4 w-4 flex-shrink-0 text-muted-foreground/50 transition-colors duration-150 group-hover:text-primary"
+                    strokeWidth={1.5}
+                  />
                 </Link>
               ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
-            <p className="text-lg text-gray-600">Three simple steps to transform your ecommerce business.</p>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-16 left-[16.66%] right-[16.66%] h-0.5 bg-gradient-to-r from-orange-200 via-orange-400 to-orange-200" />
-            {[
-              { step: "01", icon: Users, title: "Create Free Account", desc: "Sign up in 30 seconds. No credit card required." },
-              { step: "02", icon: LayoutDashboard, title: "Pick Your Tool", desc: "Choose from 25+ AI tools for your task." },
-              { step: "03", icon: TrendingUp, title: "Generate & Grow", desc: "Get AI-powered results and boost sales." },
-            ].map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.15 }} className="text-center relative">
-                <div className="h-16 w-16 rounded-2xl bg-orange-100 flex items-center justify-center mx-auto mb-6 relative z-10 shadow-lg shadow-orange-100"><item.icon className="h-7 w-7 text-orange-600" /></div>
-                <div className="text-5xl font-black text-orange-100 absolute top-0 right-0 -z-10">{item.step}</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-500">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS */}
-      <section className="py-20 md:py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose NayraTools?</h2>
-            <p className="text-lg text-gray-600">Built by sellers, for sellers. Here's why thousands trust us.</p>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {benefits.map((b, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="bg-white rounded-xl p-6 border border-gray-100 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/20 transition-all duration-300 group">
-                <div className="h-12 w-12 rounded-xl bg-orange-50 group-hover:bg-orange-100 flex items-center justify-center mb-4 transition-colors"><b.icon className="h-6 w-6 text-orange-600" /></div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{b.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{b.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Loved by Sellers</h2>
-            <p className="text-lg text-gray-600">Hear from real ecommerce sellers using NayraTools.</p>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }} className="bg-gray-50 rounded-xl p-6 border border-gray-100 relative">
-                <div className="flex items-center gap-1 mb-4">{Array.from({ length: t.rating }).map((_, j) => <Star key={j} className="h-4 w-4 fill-orange-400 text-orange-400" />)}</div>
-                <p className="text-gray-700 mb-6 text-sm leading-relaxed">"{t.text}"</p>
-                <div className="flex items-center gap-3 mt-auto">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm">{t.name[0]}</div>
-                  <div><p className="font-semibold text-gray-900 text-sm">{t.name}</p><p className="text-xs text-gray-500">{t.business}</p></div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <PricingSection />
-
-      {/* FAQ */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeUp} className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-          </motion.div>
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <div key={i} className="border border-gray-200 rounded-xl overflow-hidden">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors">
-                  <span className="font-medium text-gray-900 pr-4">{faq.q}</span>
-                  <ChevronDown className={`h-5 w-5 text-gray-400 flex-shrink-0 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
-                </button>
-                <AnimatePresence>{openFaq === i && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><div className="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">{faq.a}</div></motion.div>}</AnimatePresence>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-500 to-orange-600 py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-orange-400/40 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute -bottom-20 -right-20 h-64 w-64 bg-orange-300/20 rounded-full blur-3xl" />
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div {...fadeUp}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Grow Your Ecommerce Business?</h2>
-            <p className="text-orange-100 text-lg mb-8">Join 10,000+ sellers who trust NayraTools to save time and increase sales.</p>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input type="email" placeholder="Enter your email" className="flex-1 px-5 py-3.5 rounded-xl border-0 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-orange-300 focus:outline-none shadow-lg" />
-              <Link to={ctaLink}><Button className="bg-white text-orange-600 hover:bg-orange-50 px-8 py-3.5 text-base font-semibold shadow-xl">{bottomCtaText}</Button></Link>
             </div>
-            <p className="text-orange-200 text-sm mt-4">No credit card required • 30-day free trial</p>
-          </motion.div>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* FOOTER */}
-      <footer className="bg-gray-900 text-gray-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-            <div className="col-span-2 md:col-span-2">
-              <Link to="/" className="flex items-center gap-2.5 mb-4">
-                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center"><Sparkles className="h-4 w-4 text-white" /></div>
-                <span className="text-lg font-bold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>NayraTools</span>
-              </Link>
-              <p className="text-sm text-gray-400 mb-6 max-w-xs">The all-in-one AI platform for ecommerce sellers. 25+ tools to grow your business.</p>
-              <div className="flex gap-3">
-                {[Facebook, Twitter, Instagram, Linkedin, Youtube].map((Icon, i) => (
-                  <a key={i} href="#" className="h-9 w-9 rounded-lg bg-gray-800 hover:bg-orange-500 flex items-center justify-center transition-colors"><Icon className="h-4 w-4" /></a>
+        {/* How it works */}
+        <section className="border-b border-border bg-card">
+          <div className="mx-auto max-w-[1240px] px-6 py-16 md:py-24">
+            <div className="grid gap-10 md:grid-cols-[0.9fr_1.4fr] md:gap-16">
+              <div>
+                <h2 className="text-[28px] font-medium leading-tight tracking-[-0.01em] text-foreground md:text-[34px]">
+                  Three steps, then you are selling
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  No setup, no spreadsheets to import
+                </p>
+              </div>
+              <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+                {steps.map((step) => (
+                  <li key={step.n} className="bg-card p-5">
+                    <span className="font-mono text-xs text-primary tnum">{step.n}</span>
+                    <h3 className="mt-3 text-sm font-medium text-foreground">{step.title}</h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{step.desc}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+
+        {/* What it saves */}
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-[1240px] px-6 py-16 md:py-24">
+            <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
+              <div>
+                <h2 className="text-[28px] font-medium leading-tight tracking-[-0.01em] text-foreground md:text-[34px]">
+                  One account instead of a stack of subscriptions
+                </h2>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+                  Each tool replaces a separate site sellers usually pay for, and they share the same product
+                  details so nothing is typed twice
+                </p>
+              </div>
+
+              <ul className="divide-y divide-border border-y border-border">
+                {savings.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3 py-4">
+                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" strokeWidth={1.75} />
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{item.title}</p>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <PricingSection />
+
+        {/* FAQ */}
+        <section className="border-t border-border">
+          <div className="mx-auto max-w-[1240px] px-6 py-16 md:py-24">
+            <div className="grid gap-10 md:grid-cols-[0.8fr_1.6fr] md:gap-16">
+              <div>
+                <h2 className="text-[28px] font-medium leading-tight tracking-[-0.01em] text-foreground md:text-[34px]">
+                  Questions sellers ask
+                </h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  Still unsure? Write to us from the contact page
+                </p>
+              </div>
+
+              <div className="border-t border-border">
+                {faqs.map((faq, i) => (
+                  <div key={faq.q} className="border-b border-border">
+                    <button
+                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                      className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                      aria-expanded={openFaq === i}
+                    >
+                      <span className="text-sm font-medium text-foreground">{faq.q}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200",
+                          openFaq === i && "rotate-180",
+                        )}
+                        strokeWidth={1.5}
+                      />
+                    </button>
+                    {openFaq === i && (
+                      <p className="pb-4 pr-8 text-[13px] leading-relaxed text-muted-foreground">{faq.a}</p>
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
-            {[
-              { title: "Product", links: footerLinks.product },
-              { title: "Company", links: footerLinks.company },
-              { title: "Legal", links: footerLinks.legal },
-            ].map((col) => (
-              <div key={col.title}>
-                <h2 className="text-sm font-semibold text-white mb-4 uppercase tracking-wider">{col.title}</h2>
-                <ul className="space-y-3">
-                  {col.links.map((link) => (
-                    <li key={link.label}><Link to={link.to} className="text-sm text-gray-400 hover:text-orange-400 transition-colors">{link.label}</Link></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
-        </div>
-        <div className="border-t border-gray-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-gray-500">&copy; {new Date().getFullYear()} NayraTools. All rights reserved.</p>
-            <p className="text-sm text-gray-600">Made with ❤️ for ecommerce sellers everywhere</p>
-            <p className="text-sm text-gray-600">v4.6.0</p>
+        </section>
+
+        {/* Close */}
+        <section className="border-t border-border bg-foreground">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+            <div>
+              <h2 className="max-w-lg text-[26px] font-medium leading-tight tracking-[-0.01em] text-background md:text-[32px]">
+                Start with the free plan and keep the files
+              </h2>
+              <p className="mt-2 text-sm text-background/60">
+                No card, no trial timer. Paid plans only change the monthly limit
+              </p>
+            </div>
+            <Link to={ctaLink} className="flex-shrink-0">
+              <Button size="lg" className="gap-2 bg-background text-foreground hover:bg-background/90">
+                {ctaText}
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Button>
+            </Link>
           </div>
-        </div>
-      </footer>
-    </main>
-    </>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
   );
 };
 

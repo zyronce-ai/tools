@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Loader2, UploadCloud, FileText, Scissors, Trash2, CheckCircle2 } from "lucide-react";
+import { Loader2, UploadCloud, FileText, Trash2, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -104,7 +104,7 @@ export default function LabelCropper() {
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      toast({ title: "PDF downloaded successfully! ✅" });
+      toast({ title: "PDF downloaded successfully!" });
     } catch (err: any) {
       toast({ title: err?.message || "Processing failed", variant: "destructive" });
     } finally {
@@ -117,11 +117,8 @@ export default function LabelCropper() {
       <SEO title="Flipkart Label Cropper & Sorter" description="Upload Flipkart shipping label PDFs, crop them to 4x6 thermal sticker size, and sort pages by courier, NPP, sold by, or parcel size. Free tool for Flipkart sellers." path="/label-cropper" />
 
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Scissors className="h-6 w-6 text-primary" />
-          Flipkart Label Cropper & Sorter
-        </h1>
-        <p className="text-muted-foreground mt-1">
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Flipkart Label Cropper & Sorter</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">
           Crop labels to 4x6 thermal sticker size, sort by courier / NPP / sold by, and download a print-ready PDF
         </p>
       </div>
@@ -130,7 +127,7 @@ export default function LabelCropper() {
       <Card>
         <CardContent className="p-5">
           <div
-            className={`relative rounded-xl border-2 border-dashed p-10 text-center transition-all cursor-pointer ${
+            className={`relative rounded-xl border-2 border-dashed p-10 text-center transition-colors cursor-pointer ${
               dragOver
                 ? "border-primary bg-primary/10 scale-[1.01]"
                 : "border-border bg-muted/20 hover:border-primary/50"
@@ -298,7 +295,7 @@ export default function LabelCropper() {
       <Button
         onClick={handleProceed}
         disabled={loading || !file}
-        className="w-full h-12 text-base font-semibold bg-[#FF6B35] hover:brightness-110 text-white"
+        className="w-full h-12 text-base font-semibold bg-primary hover:brightness-110 text-white"
       >
         {loading ? (
           <>
@@ -314,7 +311,7 @@ export default function LabelCropper() {
       </Button>
 
       <div className="bg-muted/30 rounded-lg p-4 text-xs text-muted-foreground space-y-1">
-        <p>💡 <strong>How it works:</strong></p>
+        <p> <strong>How it works:</strong></p>
         <p>• Each A4 page is cropped to a 4x6 inch thermal sticker area (top-left region)</p>
         <p>• Sorting happens on the page sequence before the PDF is recompiled</p>
         <p>• The output PDF is downloaded directly to your device — print-ready</p>

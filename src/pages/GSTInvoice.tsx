@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,8 +52,8 @@ export default function GSTInvoice() {
       <SEO title="GST Invoice Generator" description="Generate GST-compliant invoices for your business" path="/invoice" />
       <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><FileText className="h-6 w-6 text-primary" />{"GST Invoice Generator"}</h1>
-        <p className="text-muted-foreground mt-1">{"Enter product details to create and print a GST invoice"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"GST Invoice Generator"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Enter product details to create and print a GST invoice"}</p>
       </div>
 
       {!showPreview ? (

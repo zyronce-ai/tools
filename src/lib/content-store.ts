@@ -80,16 +80,16 @@ export const platformLabels: Record<Platform, string> = {
 };
 
 export const toneLabels: Record<Tone, string> = {
-  funny: "😄 Funny",
-  professional: "💼 Professional",
-  casual: "😎 Casual",
-  motivational: "🔥 Motivational",
-  educational: "📚 Educational",
+  funny: "Funny",
+  professional: "Professional",
+  casual: "Casual",
+  motivational: "Motivational",
+  educational: "Educational",
 };
 
 export const platformIcons: Record<Platform, string> = {
-  youtube: "🎬",
-  instagram: "📸",
-  blog: "✍️",
-  twitter: "🐦",
+  youtube: "",
+  instagram: "",
+  blog: "",
+  twitter: "",
 };

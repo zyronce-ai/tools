@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { User, Camera, Loader2, Save } from "lucide-react";
+import { Camera, Loader2, Save } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Profile = () => {
@@ -57,7 +57,7 @@ const Profile = () => {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ avatar_url: url }),
       });
-      toast({ title: "Profile picture updated! ✅" });
+      toast({ title: "Profile picture updated!" });
     } catch (err: any) {
       toast({ title: "Upload failed", description: err.message, variant: "destructive" });
     } finally {
@@ -81,7 +81,7 @@ const Profile = () => {
         .upsert({ id: user.id, full_name: fullName, avatar_url: avatarUrl, updated_at: new Date().toISOString() })
         .eq("id", user.id);
 
-      toast({ title: "Profile updated successfully! ✅" });
+      toast({ title: "Profile updated successfully!" });
     } catch (err: any) {
       toast({ title: "Update failed", description: err.message, variant: "destructive" });
     } finally {
@@ -97,11 +97,8 @@ const Profile = () => {
     <main className="max-w-2xl mx-auto space-y-6">
       <SEO title="Profile" description="Manage your account profile and preferences" path="/profile" />
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <User className="h-7 w-7 text-primary" />
-          My Profile
-        </h1>
-        <p className="text-muted-foreground mt-1">Manage your account details</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">My Profile</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Manage your account details</p>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>

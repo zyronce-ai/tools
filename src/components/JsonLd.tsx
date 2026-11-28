@@ -1,48 +1,23 @@
 import { Helmet } from "react-helmet-async";
 
 const SITE = "https://tool.nayratrendz.in";
-const ORG = "NayraTools";
+const ORG_ID = `${SITE}/#organization`;
 
+/** Kept for call sites that still import it. The canonical Organization lives
+ *  in EntityGraphSchema; this is a reference to the same @id, not a duplicate. */
 export function OrganizationSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: ORG,
-    url: SITE,
-    logo: `${SITE}/og-image.svg`,
-    description: "AI-powered ecommerce toolkit for online sellers",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      url: `${SITE}/contact`,
-    },
-    sameAs: [],
-  };
   return (
     <Helmet>
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@id": ORG_ID })}</script>
     </Helmet>
   );
 }
 
+/** Kept for call sites that still import it. Canonical WebSite is in the graph. */
 export function WebSiteSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: ORG,
-    url: SITE,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE}/chat?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
   return (
     <Helmet>
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@id": `${SITE}/#website` })}</script>
     </Helmet>
   );
 }
@@ -75,7 +50,7 @@ export function ArticleSchema({
   description,
   image,
   datePublished,
-  author = ORG,
+  author = "NayraTools",
 }: {
   title: string;
   description: string;
@@ -90,8 +65,8 @@ export function ArticleSchema({
     description,
     image: image ? `${SITE}${image}` : `${SITE}/og-image.svg`,
     datePublished,
-    author: { "@type": "Organization", name: author },
-    publisher: { "@type": "Organization", name: ORG, logo: `${SITE}/og-image.svg` },
+    author: { "@type": "Organization", "@id": ORG_ID },
+    publisher: { "@type": "Organization", "@id": ORG_ID },
   };
   return (
     <Helmet>

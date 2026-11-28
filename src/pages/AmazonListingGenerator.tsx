@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Upload, Copy, Download, X, Image as ImageIcon } from "lucide-react";
+import { Loader2, Copy, Download, X, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 
 interface ListingData {
@@ -188,7 +188,7 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
 
       <div className="max-w-4xl mx-auto p-6">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Amazon Listing Generator</h1>
+          <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-2">Amazon Listing Generator</h1>
           <p className="text-gray-600">Create optimized product listings for Amazon in minutes</p>
         </div>
 
@@ -346,11 +346,11 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                     {listingData.titleKeywords && listingData.titleKeywords.length > 0 && (
                       <div>
                         <p className="text-sm font-medium text-gray-700 mb-2">Title Keywords Used:</p>
-                        <ul className="text-sm text-gray-600 space-y-1">
+                        <div className="text-sm text-gray-600 space-y-1">
                           {listingData.titleKeywords.map((kw, i) => (
-                            <li key={i}>• {kw}</li>
+                            <div key={i}>{kw}</div>
                           ))}
-                        </ul>
+                        </div>
                       </div>
                     )}
                   </CardContent>
@@ -371,10 +371,10 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {listingData.bulletPoints.map((bp, i) => (
-                        <div key={i} className="text-gray-700">
-                          <p className="text-sm">{bp}</p>
+                        <div key={i} className="text-gray-700 text-sm leading-relaxed">
+                          {bp}
                         </div>
                       ))}
                     </div>
@@ -423,7 +423,7 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                   </CardHeader>
                   <CardContent>
                     <p className="text-gray-700 break-words font-mono text-sm bg-gray-50 p-3 rounded">{listingData.backendKeywords}</p>
-                    <p className="text-xs text-gray-500 mt-2">Space-separated keywords (no commas/semicolons)</p>
+                    <p className="text-xs text-gray-500 mt-2">Semicolon-separated keywords (max 500 characters)</p>
                   </CardContent>
                 </Card>
 
@@ -437,7 +437,7 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                       {listingData.imageUrls.map((url, i) => (
                         <li key={i} className="flex items-start gap-3">
                           <span className="font-semibold text-orange-600 min-w-[24px]">{i + 1}.</span>
-                          <code className="text-sm bg-gray-50 px-2 py-1 rounded">{url}</code>
+                          <span className="text-sm text-gray-700 break-all">{url}</span>
                         </li>
                       ))}
                     </ul>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -60,8 +60,8 @@ export default function PricingCalculator() {
       <SEO title="Pricing Calculator" description="Calculate optimal pricing for your ecommerce products" path="/pricing-calculator" />
       <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Calculator className="h-6 w-6 text-primary" />{"Ecommerce Pricing Calculator with GST, Commission & Profit Margin"}</h1>
-        <p className="text-muted-foreground mt-1">{"Calculate platform commission, shipping & profit margin"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"Ecommerce Pricing Calculator with GST, Commission & Profit Margin"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Calculate platform commission, shipping & profit margin"}</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -119,11 +119,11 @@ export default function PricingCalculator() {
                   {suggestions.map((s) => (
                     <button key={s.margin} onClick={() => setSellingPrice(String(s.price))} className="p-3 rounded-lg border hover:border-primary transition-colors text-left">
                       <div className="text-xs text-muted-foreground">{s.margin}% Profit</div>
-                      <div className="text-lg font-bold">₹{s.price}</div>
+                      <div className="text-base font-medium">₹{s.price}</div>
                     </button>
                   ))}
                 </div>
-                <p className="text-xs text-muted-foreground mt-3">{"👆 Click to set selling price, then Calculate"}</p>
+                <p className="text-xs text-muted-foreground mt-3">{"Click to set selling price, then Calculate"}</p>
               </CardContent>
             </Card>
           )}

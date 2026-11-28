@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Loader2, Bot, User, Plus, Trash2, MessageCircle, ImagePlus, X, Sparkles, Copy, Check } from "lucide-react";
+import { Send, Loader2, Bot, User, Plus, Trash2, MessageCircle, ImagePlus, X, Copy, Check, Package, IndianRupee, Trophy, ImageIcon } from "lucide-react";
 import { ChatMessage, Conversation, getConversations, saveConversation, deleteConversation } from "@/lib/content-store";
 import { streamFromEdge } from "@/lib/ai-stream";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,10 +20,10 @@ function extractText(content: string | any[]): string {
 function generateTitle(msg: string) { return msg.length > 30 ? msg.slice(0, 30) + "…" : msg; }
 
 const quickActions = [
-  { icon: "📦", label: "Write listing" },
-  { icon: "💰", label: "GST help" },
-  { icon: "🏆", label: "Beat competitor" },
-  { icon: "🖼️", label: "Banner copy" },
+  { icon: Package, label: "Write listing" },
+  { icon: IndianRupee, label: "GST help" },
+  { icon: Trophy, label: "Beat competitor" },
+  { icon: ImageIcon, label: "Banner copy" },
 ];
 
 export default function ChatBot() {
@@ -166,8 +166,8 @@ export default function ChatBot() {
                   {conversations.length === 0 && <p className="text-xs text-muted-foreground/60 text-center py-8">No history yet</p>}
                   {conversations.map((conv) => (
                     <div key={conv.id} className={cn(
-                      "group flex items-center gap-2 rounded-lg px-3 py-2 cursor-pointer transition-all text-sm",
-                      conv.id === activeId ? "bg-[#FF6B35]/10 text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      "group flex items-center gap-2 rounded-lg px-3 py-2 cursor-pointer transition-colors text-sm",
+                      conv.id === activeId ? "bg-primary/10 text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     )} onClick={() => { switchTo(conv); setHistoryOpen(false); }}>
                       <MessageCircle className="h-3.5 w-3.5 flex-shrink-0 opacity-50" />
                       <span className="truncate flex-1 text-xs">{conv.title}</span>
@@ -188,19 +188,19 @@ export default function ChatBot() {
               <MessageCircle className="h-4 w-4" />
             </button>
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-[#7C3AED] flex items-center justify-center">
-                <Bot className="h-4 w-4 text-white" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card">
+                <Bot className="h-4 w-4 text-foreground" strokeWidth={1.5} />
               </div>
               <div>
-                <h1 className="text-sm font-semibold text-foreground">AI Chatbot for Ecommerce Sellers</h1>
+                <h1 className="text-[15px] font-medium leading-tight text-foreground">AI Chatbot</h1>
                 <p className="text-[11px] text-muted-foreground">Apka AI Business Partner</p>
               </div>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-muted-foreground bg-card border border-border px-2.5 py-1 rounded-full">
-              <Sparkles className="h-3 w-3 text-[#7C3AED]" />
-              Powered by AI
+            <span className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] text-muted-foreground sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[hsl(152_46%_38%)]" />
+              online
             </span>
             <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground hidden md:flex" onClick={startNewChat}>
               <Plus className="h-4 w-4" />
@@ -211,15 +211,10 @@ export default function ChatBot() {
         <ScrollArea className="flex-1 px-4 md:px-6 py-4" ref={scrollRef}>
           {!hasMessages && !loading ? (
             <div className="flex flex-col items-center justify-center h-full text-center max-w-lg mx-auto">
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="h-20 w-20 rounded-2xl bg-[#FF6B35] flex items-center justify-center mb-6 shadow-2xl shadow-[#FF6B35]/20 animate-pulse-glow"
-              >
-                <Bot className="h-10 w-10 text-white" />
-              </motion.div>
-              <h2 className="text-xl font-heading font-bold text-foreground mb-2">Apka AI Business Partner</h2>
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-card">
+                <Bot className="h-5 w-5 text-foreground" strokeWidth={1.5} />
+              </div>
+              <h2 className="mb-2 font-heading text-lg font-medium text-foreground">Apka AI Business Partner</h2>
               <p className="text-sm text-muted-foreground mb-8 max-w-sm">
                 Product listings, GST queries, competitor analysis — sab kuch ek jagah
               </p>
@@ -231,9 +226,9 @@ export default function ChatBot() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.08 }}
                     onClick={() => send(action.label)}
-                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground hover:border-[#FF6B35]/40 hover:bg-[#FF6B35]/5 transition-all text-left"
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-card border border-border text-sm text-foreground hover:border-primary/40 hover:bg-primary/5 transition-colors text-left"
                   >
-                    <span className="text-lg">{action.icon}</span>
+                    <action.icon className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" strokeWidth={1.5} />
                     <span className="text-xs leading-tight">{action.label}</span>
                   </motion.button>
                 ))}
@@ -251,43 +246,44 @@ export default function ChatBot() {
                     className={cn("flex gap-3", msg.role === "user" ? "justify-end" : "justify-start")}
                   >
                     {msg.role === "assistant" && (
-                      <div className="h-8 w-8 rounded-xl bg-[#7C3AED]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Bot className="h-4 w-4 text-[#7C3AED]" />
+                      <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-border bg-card">
+                        <Bot className="h-3.5 w-3.5 text-foreground" strokeWidth={1.5} />
                       </div>
                     )}
                     <div className={cn(
-                      "max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed relative group",
+                      "relative max-w-[75%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed group",
                       msg.role === "user"
-                        ? "bg-[#FF6B35] text-white rounded-br-md"
-                        : "bg-card border border-border border-l-[#7C3AED] border-l-2 rounded-bl-md"
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border bg-card"
                     )}>
                       {msg.role === "assistant" ? (
-                        <div className="prose prose-sm max-w-none prose-p:text-muted-foreground prose-p:leading-relaxed prose-headings:text-foreground prose-strong:text-foreground prose-code:text-[#7C3AED] prose-code:bg-card prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-card prose-pre:border prose-pre:border-border prose-a:text-[#FF6B35]">
+                        <div className="prose prose-sm max-w-none prose-p:text-foreground/85 prose-p:leading-relaxed prose-headings:text-foreground prose-strong:text-foreground prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:text-foreground prose-pre:border prose-pre:border-border prose-pre:bg-secondary prose-a:text-primary">
                           <ReactMarkdown>{msg.content as string}</ReactMarkdown>
                         </div>
                       ) : (
                         <div>{renderMessageContent(msg.content)}</div>
                       )}
                       <div className={cn(
-                        "flex items-center gap-2 mt-1.5",
+                        "mt-1.5 flex items-center gap-2",
                         msg.role === "user" ? "justify-end" : "justify-between"
                       )}>
-                        <span className="text-[10px] opacity-50">{
+                        <span className="font-mono text-[10px] opacity-50">{
                           activeId ? new Date(conversations.find(c => c.id === activeId)?.updatedAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
                         }</span>
                         {msg.role === "assistant" && (
                           <button
                             onClick={() => copyText(msg.content as string, i)}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
+                            className="text-muted-foreground opacity-0 transition-opacity duration-150 hover:text-foreground group-hover:opacity-100"
+                            aria-label="Copy reply"
                           >
-                            {copiedId === i ? <Check className="h-3 w-3 text-green-400" /> : <Copy className="h-3 w-3" />}
+                            {copiedId === i ? <Check className="h-3 w-3 text-primary" strokeWidth={2} /> : <Copy className="h-3 w-3" strokeWidth={1.5} />}
                           </button>
                         )}
                       </div>
                     </div>
                     {msg.role === "user" && (
-                      <div className="h-8 w-8 rounded-xl bg-[#FF6B35]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <User className="h-4 w-4 text-[#FF6B35]" />
+                      <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-border bg-card">
+                        <User className="h-3.5 w-3.5 text-foreground" strokeWidth={1.5} />
                       </div>
                     )}
                   </motion.div>
@@ -295,14 +291,13 @@ export default function ChatBot() {
               </AnimatePresence>
               {loading && messages[messages.length - 1]?.role !== "assistant" && (
                 <div className="flex gap-3">
-                  <div className="h-8 w-8 rounded-xl bg-[#7C3AED]/10 flex items-center justify-center">
-                    <Bot className="h-4 w-4 text-[#7C3AED]" />
+                  <div className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card">
+                    <Bot className="h-3.5 w-3.5 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <div className="bg-card border border-border border-l-[#7C3AED] border-l-2 rounded-2xl rounded-bl-md px-4 py-3">
-                    <div className="flex gap-1.5">
-                      <span className="h-2 w-2 bg-[#7C3AED] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <span className="h-2 w-2 bg-[#7C3AED] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <span className="h-2 w-2 bg-[#7C3AED] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <div className="rounded-lg border border-l-2 border-border border-l-primary bg-card px-4 py-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="barcode h-2 w-8 text-muted-foreground/50" aria-hidden />
+                      <span className="font-mono text-[10px] text-muted-foreground">Working</span>
                     </div>
                   </div>
                 </div>
@@ -316,13 +311,13 @@ export default function ChatBot() {
             {attachedImage && (
               <div className="relative inline-block mb-2">
                 <img src={attachedImage} alt="Preview of selected product image" className="h-16 rounded-lg border border-border" />
-                <button type="button" className="absolute -top-1.5 -right-1.5 bg-[#FF6B35] text-white rounded-full h-5 w-5 flex items-center justify-center shadow-lg" onClick={() => setAttachedImage(null)}><X className="h-3 w-3" /></button>
+                <button type="button" className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-foreground text-background" onClick={() => setAttachedImage(null)} aria-label="Remove image"><X className="h-3 w-3" strokeWidth={2} /></button>
               </div>
             )}
-            <div className="flex items-center gap-2 bg-card border border-border rounded-2xl px-3 py-1.5 focus-within:border-[#FF6B35]/50 focus-within:ring-1 focus-within:ring-[#FF6B35]/20 transition-all">
+            <div className="flex items-center gap-2 rounded-lg border border-input bg-card px-3 py-1.5 transition-colors duration-150 focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-ring/25">
               <input type="file" accept="image/*" className="hidden" ref={fileInputRef} onChange={handleFileSelect} />
-              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={loading} className="h-8 w-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-all flex-shrink-0">
-                <ImagePlus className="h-4 w-4" />
+              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={loading} className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground" aria-label="Attach image">
+                <ImagePlus className="h-4 w-4" strokeWidth={1.5} />
               </button>
               <input
                 ref={inputRef}
@@ -330,24 +325,25 @@ export default function ChatBot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onPaste={handlePaste}
-                placeholder="Ask me anything..."
+                placeholder="Ask about a listing, GST or pricing"
                 disabled={loading}
-                className="flex-1 bg-transparent border-0 outline-none text-sm text-foreground placeholder:text-muted-foreground/60 py-2 focus:ring-0"
+                className="flex-1 border-0 bg-transparent py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:ring-0"
               />
               <button
                 type="submit"
                 disabled={loading || (!input.trim() && !attachedImage)}
                 className={cn(
-                  "h-8 w-8 rounded-xl flex items-center justify-center transition-all flex-shrink-0",
+                  "flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md transition-colors duration-150",
                   loading || (!input.trim() && !attachedImage)
-                    ? "bg-muted text-muted-foreground"
-                    : "bg-[#FF6B35] text-white hover:scale-105 active:scale-95"
+                    ? "bg-secondary text-muted-foreground"
+                    : "bg-primary text-primary-foreground active:scale-[0.985]"
                 )}
+                aria-label="Send message"
               >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} /> : <Send className="h-4 w-4" strokeWidth={1.5} />}
               </button>
             </div>
-            <p className="text-[11px] text-muted-foreground/40 text-center mt-1.5">Press Ctrl+K for quick tools</p>
+            <p className="mt-1.5 text-center text-[11px] text-muted-foreground/60">Press Ctrl+K for quick tools</p>
           </form>
         </div>
       </div>

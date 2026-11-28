@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { ArrowLeft, Sparkles, Target, Users, Zap } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -25,9 +25,9 @@ const AboutUs = () => (
           <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
             <Sparkles className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-2xl font-bold">NayraTools</span>
+          <span className="text-[22px] font-medium tracking-[-0.01em]">NayraTools</span>
         </div>
-        <h1 className="text-3xl font-bold mb-4">About Us</h1>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-4">About Us</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           NayraTools is an all-in-one AI-powered ecommerce toolkit built for Indian online sellers. We help you save time, boost sales, and grow your business with 18+ powerful tools.
         </p>
@@ -35,7 +35,7 @@ const AboutUs = () => (
 
       <div className="space-y-8">
         <div>
-          <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
+          <h2 className="text-[22px] font-medium tracking-[-0.01em] mb-3">Our Mission</h2>
           <p className="text-muted-foreground leading-relaxed">
             We believe every seller — whether beginner or experienced — deserves access to powerful tools that were previously only available to big brands. Our mission is to democratize ecommerce technology and make AI-powered tools accessible to everyone.
           </p>
@@ -56,16 +56,16 @@ const AboutUs = () => (
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold mb-3">What We Offer</h2>
+          <h2 className="text-[22px] font-medium tracking-[-0.01em] mb-3">What We Offer</h2>
           <p className="text-muted-foreground leading-relaxed">
             From AI content writing and keyword research to image editing, logo design, GST invoicing, and barcode generation — NayraTools has everything you need under one roof. No multiple subscriptions, no complex setups.
           </p>
         </div>
 
-        <div className="mt-8 p-8 rounded-2xl bg-card border border-border/50 text-center">
-          <h2 className="text-2xl font-bold mb-4">Meet the Founder</h2>
+        <div className="mt-8 p-8 rounded-xl bg-card border border-border/50 text-center">
+          <h2 className="text-[22px] font-medium tracking-[-0.01em] mb-4">Meet the Founder</h2>
           <div className="mx-auto h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-            <span className="text-3xl font-bold text-primary">CP</span>
+            <span className="text-[26px] font-medium tracking-[-0.01em] text-primary">CP</span>
           </div>
           <h3 className="text-xl font-semibold mb-1">Chetan Parihar</h3>
           <p className="text-sm text-primary font-medium mb-4">Founder & Entrepreneur</p>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -43,7 +43,7 @@ export default function ProductSEO() {
       onDelta: (text) => setResult((prev) => prev + text),
       onDone: () => {
         setLoading(false);
-        toast({ title: "SEO analysis ready! 📊" });
+        toast({ title: "SEO analysis ready!" });
       },
       onError: (err) => {
         setLoading(false);
@@ -60,11 +60,8 @@ export default function ProductSEO() {
       </AnimatePresence>
 
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Search className="h-6 w-6 text-primary" />
-          Product SEO Analyzer & Optimizer for Amazon, Flipkart & Ecommerce
-        </h1>
-        <p className="text-muted-foreground mt-1">Check your listing's SEO score and improve it</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Product SEO Analyzer & Optimizer for Amazon, Flipkart & Ecommerce</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Check your listing's SEO score and improve it</p>
       </div>
 
       <Card>

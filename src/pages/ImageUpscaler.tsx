@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -135,8 +135,8 @@ export default function ImageUpscaler() {
         )}
       </AnimatePresence>
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground">{"AI Image Upscaler"}</h1>
-        <p className="text-muted-foreground mt-1">{"Upscale your product images to 4K quality with AI — runs entirely in your browser, no limits"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"AI Image Upscaler"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Upscale your product images to 4K quality with AI, runs entirely in your browser, no limits"}</p>
       </div>
 
       <Card>
@@ -213,7 +213,7 @@ export default function ImageUpscaler() {
                 className="absolute top-0 bottom-0 w-0.5 bg-primary shadow-lg z-10"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-xl">
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-float">
                   <span className="text-primary-foreground text-xs font-bold">⇔</span>
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default function ImageUpscaler() {
                 {"AFTER (4K)"}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground text-center mt-3">{"👆 Drag the slider to compare before & after"}</p>
+            <p className="text-xs text-muted-foreground text-center mt-3">{"Drag the slider to compare before & after"}</p>
           </CardContent>
         </Card>
       )}

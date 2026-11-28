@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +23,7 @@ const ContentHistory = () => {
     return true;
   });
 
-  const handleCopy = (content: string) => { navigator.clipboard.writeText(content); toast({ title: "Copied! 📋" }); };
+  const handleCopy = (content: string) => { navigator.clipboard.writeText(content); toast({ title: "Copied!" }); };
   const handleDelete = (id: string) => { deleteContent(id); setItems(getContentHistory()); toast({ title: "Deleted!" }); };
 
   return (
@@ -31,8 +31,8 @@ const ContentHistory = () => {
       <SEO title="Content History" description="View your saved AI-generated content history" path="/history" />
       <div className="max-w-3xl mx-auto space-y-6">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl font-bold flex items-center gap-2"><History className="h-7 w-7 text-chart-3" />{"Content History"}</h1>
-        <p className="text-muted-foreground mt-1">{"View your previously generated content here"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"Content History"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"View your previously generated content here"}</p>
       </motion.div>
 
       <div className="flex flex-col sm:flex-row gap-3">

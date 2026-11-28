@@ -1,21 +1,20 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
-import { ArrowLeft, Calendar, Tag, User, ChevronRight, TrendingUp, BookOpen, Sparkles, Search } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Tag, TrendingUp, BookOpen, Sparkles, Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const categories = [
-  { id: "all", label: "All Posts", icon: BookOpen },
-  { id: "ecommerce-tips", label: "Ecommerce Tips", icon: TrendingUp },
-  { id: "amazon-seller", label: "Amazon Seller Tips", icon: Sparkles },
-  { id: "meesho-seller", label: "Meesho Seller Guide", icon: Tag },
-  { id: "product-research", label: "Product Research", icon: Search },
+  { id: "all", label: "All posts", icon: BookOpen },
+  { id: "ecommerce-tips", label: "Ecommerce tips", icon: TrendingUp },
+  { id: "amazon-seller", label: "Amazon seller tips", icon: Sparkles },
+  { id: "meesho-seller", label: "Meesho seller guide", icon: Tag },
+  { id: "product-research", label: "Product research", icon: Search },
 ];
 
 const blogPosts = [
@@ -311,10 +310,6 @@ export function getBlogPost(id: string) {
   return blogPosts.find((p) => p.id === id);
 }
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
-const fadeIn = { hidden: { opacity: 0 }, visible: { opacity: 1 } };
-const scaleUp = { hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } };
-
 const Blog = () => {
   const { user } = useAuth();
   const [activeCategory, setActiveCategory] = useState("all");
@@ -330,267 +325,174 @@ const Blog = () => {
 
   const featuredPosts = blogPosts.filter(p => p.featured);
   const regularPosts = filteredPosts.filter(p => !p.featured || activeCategory !== "all" || searchQuery !== "");
+  const listPosts = activeCategory === "all" && searchQuery === "" ? regularPosts.filter((p) => !p.featured) : regularPosts;
 
   return (
     <>
     <SEO title="Ecommerce Blog" description="Ecommerce selling tips, AI tool guides, and product listing strategies for Amazon, Flipkart & Shopify sellers in India" path="/blog" />
     <main className="min-h-screen bg-background text-foreground">
-      {/* Navbar */}
-      <nav className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center shadow-md">
-              <BookOpen className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-tight block leading-tight">NayraTools</span>
-              <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-widest">Blog</span>
-            </div>
-          </Link>
-          <div className="flex items-center gap-3">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/">Home</Link>
-            </Button>
-            <Button asChild size="sm" className="shadow-md">
-              <Link to={user ? "/chat" : "/login"}>{user ? "Go to Dashboard" : "Start Free →"}</Link>
-            </Button>
+      <SiteHeader />
+
+      {/* Hero */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-6 py-14 md:py-20">
+          <p className="font-mono text-xs text-muted-foreground">Writing · {blogPosts.length} articles</p>
+          <h1 className="mt-4 max-w-2xl text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-foreground md:text-[42px]">
+            Notes on selling online in India
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+            What we have learned about listings, keywords, pricing and GST while building tools for
+            Amazon, Flipkart and Meesho sellers
+          </p>
+
+          <div className="relative mt-8 max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.5} />
+            <Input
+              placeholder="Search articles"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="h-10 pl-9"
+            />
           </div>
-        </div>
-      </nav>
-
-      {/* Hero Section - Premium */}
-      <section className="relative overflow-hidden py-20 md:py-28">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/10" />
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.6 }}>
-            <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-sm font-medium">
-              <Sparkles className="h-3.5 w-3.5 mr-1.5" />
-              Expert Ecommerce Insights
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-              Grow Your Online
-              <br />
-              <span className="text-primary relative">
-                Business Smarter
-                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none">
-                  <path d="M2 8C50 2 100 2 150 6C200 10 250 4 298 8" stroke="hsl(var(--primary))" strokeWidth="3" strokeLinecap="round" opacity="0.4"/>
-                </svg>
-              </span>
-            </h1>
-            <p className="mt-6 text-muted-foreground max-w-2xl mx-auto text-lg md:text-xl leading-relaxed">
-              Expert guides, actionable tips, and proven strategies to scale your ecommerce business on Amazon, Meesho & more.
-            </p>
-          </motion.div>
-
-          {/* Search Bar */}
-          <motion.div 
-            initial="hidden" animate="visible" variants={fadeUp} 
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="mt-10 max-w-xl mx-auto"
-          >
-            <div className="relative group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
-              <Input
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 pr-4 h-13 text-base rounded-2xl border-2 border-border bg-card shadow-lg focus:border-primary/50 focus:shadow-xl transition-all"
-              />
-            </div>
-          </motion.div>
         </div>
       </section>
 
-      {/* Categories - Pill Style */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-12">
-        <motion.div 
-          initial="hidden" animate="visible" variants={fadeIn} 
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="flex flex-wrap gap-2 justify-center"
-        >
-          {categories.map((cat) => {
-            const Icon = cat.icon;
-            return (
-              <Button
-                key={cat.id}
-                variant={activeCategory === cat.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setActiveCategory(cat.id)}
-                className={`rounded-full px-5 gap-1.5 transition-all duration-300 ${
-                  activeCategory === cat.id 
-                    ? "shadow-md shadow-primary/25 scale-105" 
-                    : "hover:shadow-sm hover:scale-[1.02]"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {cat.label}
-              </Button>
-            );
-          })}
-        </motion.div>
-      </div>
-
-      {/* Featured Posts - Large Cards (only show when no filter/search) */}
-      {activeCategory === "all" && searchQuery === "" && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ delay: 0.2, duration: 0.5 }}>
-            <div className="flex items-center gap-2 mb-8">
-              <div className="h-8 w-1.5 rounded-full bg-primary" />
-              <h2 className="text-2xl font-bold">Featured Articles</h2>
-            </div>
-          </motion.div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {featuredPosts.map((post, i) => (
-              <motion.div
-                key={post.id}
-                initial="hidden"
-                animate="visible"
-                variants={scaleUp}
-                transition={{ delay: 0.3 + i * 0.15, duration: 0.5 }}
-              >
-                <Link to={`/blog/${post.id}`} className="block group">
-                  <Card className="overflow-hidden border-2 border-transparent hover:border-primary/20 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 h-full">
-                    <div className="grid grid-cols-1 md:grid-cols-2 h-full">
-                      <div className="aspect-video md:aspect-auto overflow-hidden relative">
-                        <img
-                          src={post.image}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent md:bg-gradient-to-r" />
-                        <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground shadow-lg">
-                          ⭐ Featured
-                        </Badge>
-                      </div>
-                      <CardContent className="p-6 md:p-8 flex flex-col justify-center">
-                        <Badge variant="secondary" className="text-xs w-fit mb-3">
-                          {categories.find((c) => c.id === post.category)?.label}
-                        </Badge>
-                        <h3 className="font-bold text-xl md:text-2xl leading-snug group-hover:text-primary transition-colors duration-300 mb-3">
-                          {post.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{post.excerpt}</p>
-                        <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5" /> {post.date}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <BookOpen className="h-3.5 w-3.5" /> {post.readTime}
-                          </span>
-                        </div>
-                        <div className="mt-4 text-primary font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
-                          Read Article <ChevronRight className="h-4 w-4" />
-                        </div>
-                      </CardContent>
-                    </div>
-                  </Card>
-                </Link>
-              </motion.div>
-            ))}
+      {/* Categories */}
+      <div className="border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-6 py-3">
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              const active = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] transition-colors duration-150 ${
+                    active
+                      ? "bg-foreground font-medium text-background"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
         </div>
-      )}
+      </div>
 
-      {/* All Posts Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ delay: 0.2 }}>
-          <div className="flex items-center gap-2 mb-8">
-            <div className="h-8 w-1.5 rounded-full bg-primary" />
-            <h2 className="text-2xl font-bold">
-              {activeCategory === "all" && searchQuery === "" ? "All Articles" : "Results"}
-            </h2>
-            <span className="ml-2 text-sm text-muted-foreground bg-muted/20 px-2.5 py-0.5 rounded-full">
-              {(activeCategory === "all" && searchQuery === "" ? regularPosts.filter(p => !p.featured) : regularPosts).length} posts
-            </span>
-          </div>
-        </motion.div>
-
-        {(activeCategory === "all" && searchQuery === "" ? regularPosts.filter(p => !p.featured) : regularPosts).length === 0 ? (
-          <motion.div initial="hidden" animate="visible" variants={fadeIn} className="text-center py-20">
-            <Search className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-40" />
-            <h3 className="text-xl font-semibold mb-2">No articles found</h3>
-            <p className="text-muted-foreground">Try a different search or category</p>
-          </motion.div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(activeCategory === "all" && searchQuery === "" ? regularPosts.filter(p => !p.featured) : regularPosts).map((post, i) => (
-              <motion.div
-                key={post.id}
-                initial="hidden"
-                animate="visible"
-                variants={scaleUp}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-              >
-                <Link to={`/blog/${post.id}`} className="block group h-full">
-                  <Card className="overflow-hidden border border-border hover:border-primary/30 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 h-full flex flex-col">
-                    <div className="aspect-[16/10] overflow-hidden relative">
+      {/* Featured */}
+      {activeCategory === "all" && searchQuery === "" && featuredPosts.length > 0 && (
+        <section className="border-b border-border">
+          <div className="mx-auto max-w-[1240px] px-6 py-10 md:py-14">
+            <h2 className="text-xs font-medium text-muted-foreground">Featured</h2>
+            <div className="mt-4 grid gap-6 lg:grid-cols-2">
+              {featuredPosts.map((post) => (
+                <Link key={post.id} to={`/blog/${post.id}`} className="group">
+                  <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-150 hover:border-foreground/25">
+                    <div className="aspect-[16/9] overflow-hidden border-b border-border bg-secondary">
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-                    <CardContent className="p-5 flex flex-col flex-1">
-                      <Badge variant="secondary" className="text-[11px] w-fit mb-3">
-                        {categories.find((c) => c.id === post.category)?.label}
-                      </Badge>
-                      <h3 className="font-bold text-lg leading-snug line-clamp-2 group-hover:text-primary transition-colors duration-300 mb-2">
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded border border-border px-1.5 py-px font-mono text-[10px] text-muted-foreground">
+                          {categories.find((c) => c.id === post.category)?.label}
+                        </span>
+                        <span className="font-mono text-[10px] text-muted-foreground">{post.readTime}</span>
+                      </div>
+                      <h3 className="mt-3 text-[17px] font-medium leading-snug text-foreground group-hover:text-primary">
                         {post.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">{post.excerpt}</p>
-                      <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
-                        <div className="flex items-center gap-3">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5" /> {post.date}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <BookOpen className="h-3.5 w-3.5" /> {post.readTime}
-                          </span>
-                        </div>
-                        <span className="text-primary flex items-center gap-0.5 font-semibold group-hover:gap-1.5 transition-all">
-                          Read <ChevronRight className="h-3.5 w-3.5" />
-                        </span>
+                      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+                        <span className="font-mono text-[10px] text-muted-foreground">{post.date}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground transition-colors duration-150 group-hover:text-primary" strokeWidth={1.5} />
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </article>
                 </Link>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
-        )}
-      </div>
+        </section>
+      )}
 
-      {/* Newsletter CTA */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ duration: 0.5 }}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Boost Your Sales? 🚀
+      {/* All posts */}
+      <section>
+        <div className="mx-auto max-w-[1240px] px-6 py-10 md:py-14">
+          <div className="flex items-baseline justify-between border-b border-border pb-3">
+            <h2 className="text-xs font-medium text-muted-foreground">
+              {activeCategory === "all" && searchQuery === "" ? "All articles" : "Results"}
             </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              Start using NayraTools' free AI-powered tools and take your ecommerce business to the next level.
-            </p>
-            <Button asChild size="lg" className="shadow-xl shadow-primary/20 text-base px-8 h-12 rounded-xl">
-              <Link to={user ? "/chat" : "/login"}>{user ? "Go to Dashboard" : "Start Using Tools Free →"}</Link>
-            </Button>
-          </motion.div>
+            <span className="font-mono text-[10px] text-muted-foreground tnum">{listPosts.length}</span>
+          </div>
+
+          {listPosts.length === 0 ? (
+            <div className="py-16 text-center">
+              <p className="text-sm font-medium text-foreground">No articles found</p>
+              <p className="mt-1 text-[13px] text-muted-foreground">Try a different search or category</p>
+            </div>
+          ) : (
+            <div className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {listPosts.map((post) => (
+                <Link key={post.id} to={`/blog/${post.id}`} className="group">
+                  <article className="flex h-full flex-col border-b border-border/70 py-5">
+                    <div className="aspect-[16/10] overflow-hidden rounded-lg border border-border bg-secondary">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="mt-3 flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        {categories.find((c) => c.id === post.category)?.label}
+                      </span>
+                      <span className="text-muted-foreground/40">·</span>
+                      <span className="font-mono text-[10px] text-muted-foreground">{post.readTime}</span>
+                    </div>
+                    <h3 className="mt-2 text-[15px] font-medium leading-snug text-foreground group-hover:text-primary">
+                      {post.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-muted-foreground">
+                      {post.excerpt}
+                    </p>
+                    <span className="mt-3 font-mono text-[10px] text-muted-foreground">{post.date}</span>
+                  </article>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/50 py-8">
-        <div className="max-w-7xl mx-auto px-4 text-center text-sm text-muted-foreground">
-          © 2026 NayraTools. All rights reserved.
+      {/* Close */}
+      <section className="border-t border-border bg-foreground">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-6 py-12 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="max-w-lg text-[24px] font-medium leading-tight tracking-[-0.01em] text-background">
+              Put these ideas to work on your next listing
+            </h2>
+            <p className="mt-2 text-sm text-background/60">Free plan, no card needed</p>
+          </div>
+          <Link to={user ? "/chat" : "/login"} className="flex-shrink-0">
+            <Button size="lg" className="gap-2 bg-background text-foreground hover:bg-background/90">
+              {user ? "Open dashboard" : "Start free"}
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </Button>
+          </Link>
         </div>
-      </footer>
+      </section>
+
+      <SiteFooter />
     </main>
     </>
   );

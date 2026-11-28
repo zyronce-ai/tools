@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -64,7 +64,7 @@ export default function BannerMaker() {
         const { w, h } = sizeMap[platform] || { w: 1080, h: 1080 };
         const exactSizedImage = await toExactSize(imageUrl, w, h);
         setBannerUrl(exactSizedImage); setGeneratedPlatform(platform);
-        toast({ title: `Banner ready (${w}x${h}) 🎨` });
+        toast({ title: `Banner ready (${w}x${h})` });
       } else { throw new Error("Image not generated, try again"); }
     } catch (err: any) { toast({ title: "Error", description: err.message, variant: "destructive" }); }
     finally { setLoading(false); }
@@ -87,8 +87,8 @@ export default function BannerMaker() {
         {loading && <ToolLoadingOverlay message="Creating your banner with AI…" />}
       </AnimatePresence>
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Image className="h-6 w-6 text-primary" />{"Promotional Banner Maker"}</h1>
-        <p className="text-muted-foreground mt-1">{"Generate promotional banners for your products with AI"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"Promotional Banner Maker"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Generate promotional banners for your products with AI"}</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -126,7 +126,7 @@ export default function BannerMaker() {
               </CardHeader>
               <CardContent>
                 <img src={bannerUrl} alt="Generated promotional banner" className="w-full rounded-lg border" />
-                <p className="text-xs text-muted-foreground mt-3">{"💡 Tip: Don't like it? Generate again for a new design every time!"}</p>
+                <p className="text-xs text-muted-foreground mt-3">{"Tip: Don't like it? Generate again for a new design every time!"}</p>
               </CardContent>
             </Card>
           )}

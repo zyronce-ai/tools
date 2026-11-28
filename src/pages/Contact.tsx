@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,7 @@ const Contact = () => {
           <Link to="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Home</Link>
         </Button>
         
-        <h1 className="text-3xl font-bold mb-2">Contact Us</h1>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-2">Contact Us</h1>
         <p className="text-muted-foreground mb-8">Have questions or feedback? We'd love to hear from you.</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">

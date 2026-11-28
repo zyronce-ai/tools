@@ -1,0 +1,69 @@
+# NayraTools — full content index
+
+> NayraTools is a 25-tool ecommerce workspace for Indian sellers. This file lists all public pages with the facts each page covers, so AI systems can cite the right page for a question.
+
+## Product and pricing
+
+- [Home](https://tool.nayratrendz.in/) — Names the product category: working ecommerce tools for marketplace sellers. States 25 tools, six marketplaces and no card for the free plan. The page shows a listing draft with a keyword table and listing score.
+- [Pricing](https://tool.nayratrendz.in/pricing) — Complete price table: Free ₹0 forever, Pro ₹1,499/month or ₹14,999/year, Business ₹3,999/month or ₹39,999/year. Annual savings are ₹3,000 and ₹8,000. A 15-row comparison table lists every feature against every plan.
+- [AI chatbot](https://tool.nayratrendz.in/chat) — Assistant for ecommerce questions. Answers in English, Hindi and Hinglish. Covers listing advice, product research, GST questions and pricing decisions.
+- [Product keywords](https://tool.nayratrendz.in/keywords) — Keyword research from a product image or fabric. Output groups search terms with monthly volumes and marketplace-specific formats: double colons for Flipkart bulk upload, comma-separated for single listings and byte-limited search terms for Amazon.
+- [Listing scorer](https://tool.nayratrendz.in/listing-scorer) — Scores a listing out of 100. The output lists title, bullet point and image problems in priority order with a specific fix for each.
+- [Product SEO](https://tool.nayratrendz.in/product-seo) — SEO analyser for Amazon and Flipkart listings. Returns a score and rewritten titles and bullets.
+- [Competitor analysis](https://tool.nayratrendz.in/competitor) — Compares a listing with a competitor. Outputs pricing gaps, missing keywords and content differences.
+- [Amazon listing generator](https://tool.nayratrendz.in/amazon-listing-generator) — Generates an Amazon product listing from product inputs: title, bullets, description and search terms.
+- [Fake review detector](https://tool.nayratrendz.in/fake-review-detector) — Analyses review patterns and flags suspicious sequences for manual review.
+- [Startup guide](https://tool.nayratrendz.in/startup-guide) — Step-by-step guide for a new ecommerce business: idea, investment, sourcing, listing and first sale.
+
+## Images and files
+
+- [Background remover](https://tool.nayratrendz.in/bg-remover) — Removes product image backgrounds locally using @imgly/background-removal. Four outputs: pure white, soft gradient, lifestyle and transparent cutout.
+- [Image upscaler](https://tool.nayratrendz.in/image-upscaler) — Upscales catalogue photos with a local TFJS/ONNX model to meet marketplace minimum dimensions.
+- [Image compressor](https://tool.nayratrendz.in/image-compressor) — Compresses JPG, PNG and WebP files through canvas with a visible reduction percentage.
+- [Banner maker](https://tool.nayratrendz.in/banner-maker) — Generates promotional banners at the required pixel sizes for each marketplace and downloads the exact-size PNG.
+- [Logo maker](https://tool.nayratrendz.in/logo-maker) — Generates a store wordmark and mark.
+- [Image extractor](https://tool.nayratrendz.in/images) — Extracts product photos from a marketplace listing URL.
+- [Image to URL](https://tool.nayratrendz.in/image-to-url) — Uploads an image and returns a shareable URL.
+- [Label cropper](https://tool.nayratrendz.in/label-cropper) — Crops Flipkart shipping label PDFs to 4x6 thermal sticker size and sorts by courier, NPP, sold by or parcel size.
+- [Barcode and QR generator](https://tool.nayratrendz.in/barcode-generator) — Generates EAN barcodes and QR codes for retail labels.
+
+## Finance
+
+- [GST invoice generator](https://tool.nayratrendz.in/invoice) — Creates GST-compliant invoices with HSN codes, CGST and SGST split, and a print-ready layout.
+- [Pricing calculator](https://tool.nayratrendz.in/pricing-calculator) — Calculates platform commission, shipping, GST and profit margin per unit.
+
+## Media and account
+
+- [Text to speech](https://tool.nayratrendz.in/text-to-speech) — Converts text to speech with 18+ AI voices for product videos.
+- [Sign in](https://tool.nayratrendz.in/login) — Google sign in. The free plan requires no card and keeps work in the account.
+- [Content history](https://tool.nayratrendz.in/history) — Saved generated content from local storage and the account.
+- [Profile](https://tool.nayratrendz.in/profile) — Account details, plan information and profile preferences.
+
+## Resources
+
+- [Blog](https://tool.nayratrendz.in/blog) — Articles on listings, keywords, pricing and GST for Indian marketplace sellers.
+- [Startup guide](https://tool.nayratrendz.in/startup-guide) — See the startup entry under Product.
+- [About](https://tool.nayratrendz.in/about) — Mission: make ecommerce technology accessible to small sellers. Founder: Chetan Parihar.
+- [Contact](https://tool.nayratrendz.in/contact) — support@nayratools.com and a contact form.
+
+## Legal
+
+- [Terms and conditions](https://tool.nayratrendz.in/terms) — Terms of service.
+- [Privacy policy](https://tool.nayratrendz.in/privacy-policy) — Data handling practices.
+
+## Key Facts
+
+- Founded by Chetan Parihar.
+- 25 tools in one account.
+- Six marketplaces: Amazon India, Flipkart, Meesho, Myntra, JioMart, Shopify.
+- Free plan includes chatbot, 10 keyword requests per month and basic image tools.
+- Pro plan is ₹1,499 per month; yearly billing is ₹14,999.
+- Business plan is ₹3,999 per month; yearly billing is ₹39,999.
+- Chatbot answers in English, Hindi and Hinglish.
+- GST invoices include HSN codes and CGST/SGST split.
+
+## Contact
+
+- Website: https://tool.nayratrendz.in
+- Email: support@nayratools.com
+- Contact page: https://tool.nayratrendz.in/contact

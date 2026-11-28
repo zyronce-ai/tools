@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,10 +14,10 @@ import { SEO } from "@/components/SEO";
 import { removeBackground as removeBg } from "@imgly/background-removal";
 
 const bgOptions = [
-  { value: "white", label: "⬜ Pure White - E-commerce Ready" },
-  { value: "gradient", label: "🌫️ Soft Gradient - Professional" },
-  { value: "lifestyle", label: "🏡 Lifestyle Setting - Marketing" },
-  { value: "transparent", label: "🔲 Clean Cutout - Transparent" },
+  { value: "white", label: "Pure White - E-commerce Ready" },
+  { value: "gradient", label: "Soft Gradient - Professional" },
+  { value: "lifestyle", label: "Lifestyle Setting - Marketing" },
+  { value: "transparent", label: "Clean Cutout - Transparent" },
 ];
 
 export default function BackgroundRemover() {
@@ -83,7 +83,7 @@ export default function BackgroundRemover() {
         const { data, error } = await supabase.functions.invoke("bg-remover", { body: { imageBase64: originalImage, backgroundType } });
         if (error) throw new Error(error.message || "Background remove failed");
         const imageUrl = data?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
-        if (imageUrl) { setResultImage(imageUrl); toast({ title: "Background removed! ✨" }); }
+        if (imageUrl) { setResultImage(imageUrl); toast({ title: "Background removed!" }); }
         else { throw new Error("Image not processed, try again"); }
         return;
       }
@@ -102,7 +102,7 @@ export default function BackgroundRemover() {
         });
       }
       setResultImage(finalImage);
-      toast({ title: "Background removed! ✨" });
+      toast({ title: "Background removed!" });
     } catch (err: any) {
       const msg = String(err?.message || "Unknown error");
       const networkHint = msg.toLowerCase().includes("failed to fetch") || msg.toLowerCase().includes("network");
@@ -120,8 +120,8 @@ export default function BackgroundRemover() {
         {loading && <ToolLoadingOverlay message={backgroundType === "lifestyle" ? "AI is generating a lifestyle background…" : "Removing background in your browser (first run downloads the AI model, may take a bit longer)…"} />}
       </AnimatePresence>
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Eraser className="h-6 w-6 text-primary" />{"AI Background Remover"}</h1>
-        <p className="text-muted-foreground mt-1">{"Remove product image background — apply white, gradient or lifestyle backgrounds"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"AI Background Remover"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Remove product image background — apply white, gradient or lifestyle backgrounds"}</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -153,10 +153,10 @@ export default function BackgroundRemover() {
           {loading && (<Card className="flex items-center justify-center h-64"><div className="text-center space-y-3"><Loader2 className="h-10 w-10 animate-spin mx-auto text-primary" /><p className="text-muted-foreground">{"AI is removing the background..."}</p></div></Card>)}
           {resultImage && !loading && (
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between"><CardTitle className="text-lg">{"Result ✨"}</CardTitle><Button variant="outline" size="sm" onClick={downloadResult}><Download className="h-4 w-4 mr-1" /> {"Download"}</Button></CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between"><CardTitle className="text-lg">{"Result"}</CardTitle><Button variant="outline" size="sm" onClick={downloadResult}><Download className="h-4 w-4 mr-1" /> {"Download"}</Button></CardHeader>
               <CardContent>
                 <img src={resultImage} alt="Result" className="w-full rounded-lg border bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSIjZjBmMGYwIi8+PHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmMGYwZjAiLz48L3N2Zz4=')]" />
-                <p className="text-xs text-muted-foreground mt-3">{"💡 Don't like it? Change background type and try again!"}</p>
+                <p className="text-xs text-muted-foreground mt-3">{"Don't like it? Change background type and try again!"}</p>
               </CardContent>
             </Card>
           )}

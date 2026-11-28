@@ -9,6 +9,7 @@
     "prebuild": "npx tsx scripts/generate-sitemap.ts",
     "build": "vite build",
     "build:dev": "vite build --mode development",
+    "geo:update": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/update-content.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",

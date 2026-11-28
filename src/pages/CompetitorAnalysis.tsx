@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,7 +45,7 @@ export default function CompetitorAnalysis() {
     } finally { setLoading(false); }
   };
 
-  const copyResult = () => { navigator.clipboard.writeText(result); setCopied(true); setTimeout(() => setCopied(false), 2000); toast({ title: "Copied! ✅" }); };
+  const copyResult = () => { navigator.clipboard.writeText(result); setCopied(true); setTimeout(() => setCopied(false), 2000); toast({ title: "Copied!" }); };
 
   return (
     <main>
@@ -55,8 +55,8 @@ export default function CompetitorAnalysis() {
         {loading && !result && <ToolLoadingOverlay message="Analyzing competitors…" />}
       </AnimatePresence>
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Search className="h-6 w-6 text-primary" />{"Competitor Analysis Tool for Ecommerce Sellers"}</h1>
-        <p className="text-muted-foreground mt-1">{"Analyze product market — pricing, keywords, competition level"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"Competitor Analysis Tool for Ecommerce Sellers"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Analyze product market — pricing, keywords, competition level"}</p>
       </div>
 
       <Card>

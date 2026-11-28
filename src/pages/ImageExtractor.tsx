@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,7 @@ const ImageExtractor = () => {
       if (error) throw error;
       if (!data.success) throw new Error(data.error);
       setResult(data);
-      toast({ title: `${data.totalFound} images & ${data.totalVideos || 0} videos found! 🎉` });
+      toast({ title: `${data.totalFound} images & ${data.totalVideos || 0} videos found! ` });
     } catch (err: any) {
       toast({ title: "Error", description: err.message || "Failed to extract images", variant: "destructive" });
     } finally { setLoading(false); }
@@ -52,7 +52,7 @@ const ImageExtractor = () => {
       await downloadImage(result.images[i], i);
       await new Promise((r) => setTimeout(r, 300));
     }
-    toast({ title: "All images downloading! 📥" });
+    toast({ title: "All images downloading!" });
   };
 
   const downloadVideo = async (videoUrl: string, index: number) => {
@@ -73,10 +73,7 @@ const ImageExtractor = () => {
       <SEO title="Image Extractor" description="Extract text and data from images using AI" path="/images" />
       <div className="max-w-5xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl font-bold flex items-center gap-2 mb-1">
-          <ImageDown className="h-7 w-7 text-accent" />
-          {"Image Extractor"}
-        </h1>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-1">{"Image Extractor"}</h1>
         <p className="text-muted-foreground mb-3">{"Enter any website URL and extract all images"}</p>
 
         <div className="flex flex-wrap gap-2 mb-4">

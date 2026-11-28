@@ -1,12 +1,12 @@
 import { useState, useRef, useCallback } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
-import { Upload, Download, Trash2, FileImage } from "lucide-react";
+import { Upload, Download, Trash2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
 interface CompressedImage {
@@ -191,10 +191,7 @@ const ImageCompressor = () => {
     <main className="mx-auto max-w-3xl space-y-6">
       <SEO title="Image Compressor" description="Compress images without losing quality" path="/image-compressor" />
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <FileImage className="h-6 w-6 text-primary" />
-          Image Compressor
-        </h1>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Image Compressor</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Upload image, drag slider for desired compression %, then download.
         </p>
@@ -203,7 +200,7 @@ const ImageCompressor = () => {
       <Card className="space-y-4 p-5">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium">Compression Level</span>
-          <span className="text-2xl font-bold text-primary">{reductionPercent}%</span>
+          <span className="text-[22px] font-medium tracking-[-0.01em] text-primary">{reductionPercent}%</span>
         </div>
         <Slider
           value={[reductionPercent]}
@@ -246,7 +243,7 @@ const ImageCompressor = () => {
 
       {loading && (
         <Card className="space-y-3 p-6 text-center">
-          <p className="animate-pulse text-sm text-muted-foreground">Compressing image...</p>
+          <p className="font-mono text-xs text-muted-foreground tnum">Compressing image...</p>
           <Progress value={60} className="w-full" />
         </Card>
       )}
@@ -263,15 +260,15 @@ const ImageCompressor = () => {
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
                   <p className="mb-1 text-xs text-muted-foreground">Original Size</p>
-                  <p className="text-lg font-bold text-destructive">{formatSize(result.originalSize)}</p>
+                  <p className="text-base font-medium text-destructive">{formatSize(result.originalSize)}</p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs text-muted-foreground">Compressed Size</p>
-                  <p className="text-lg font-bold text-primary">{formatSize(result.compressedSize)}</p>
+                  <p className="text-base font-medium text-primary">{formatSize(result.compressedSize)}</p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs text-muted-foreground">Reduction</p>
-                  <p className="text-lg font-bold text-primary">{result.reduction.toFixed(0)}% ↓</p>
+                  <p className="text-base font-medium text-primary">{result.reduction.toFixed(0)}% ↓</p>
                 </div>
               </div>
               <Progress value={result.reduction} className="mt-4" />

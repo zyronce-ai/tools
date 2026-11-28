@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
@@ -12,7 +12,7 @@ const TermsConditions = () => (
       <Button variant="ghost" asChild className="mb-6">
         <Link to="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Home</Link>
       </Button>
-      <h1 className="text-3xl font-bold mb-6">Terms & Conditions</h1>
+      <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-6">Terms & Conditions</h1>
       <div className="prose prose-sm dark:prose-invert max-w-none space-y-6 text-muted-foreground">
         <p>Last updated: {new Date().toLocaleDateString()}</p>
         

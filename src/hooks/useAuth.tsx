@@ -1,5 +1,5 @@
 import { useState, useEffect, createContext, useContext } from "react";
-import { onAuthChange, signOut as fbSignOut, auth } from "@/lib/firebase";
+import { onAuthChange, signOut as fbSignOut } from "@/lib/firebase";
 
 interface UserData {
   id: string;

@@ -55,7 +55,7 @@ Be specific and detailed.`
       }
     }
 
-    const prompt = `You are an expert Amazon India product listing writer. Create a COMPLETE, DETAILED Amazon listing with MAXIMUM keyword integration.
+    const prompt = `You are an expert Amazon India product listing writer. Create a listing EXACTLY like the reference format below.
 
 PRODUCT INFORMATION:
 Product Name: ${productName}
@@ -64,100 +64,72 @@ Description: ${productDescription}
 Key Features: ${keyFeatures}
 ${imageAnalysis ? `\nImage Analysis: ${imageAnalysis}` : ''}
 
-Generate the listing in this EXACT format:
+CRITICAL: Use ONLY "${productName}" as the product name - NOT "RajaRam" or any example names.
+
+Generate in this EXACT format:
 
 A. FINAL AMAZON TITLE
 
-[Write a title of EXACTLY 75 characters that includes:
-- Brand name (if available)
-- Product type
-- Key material/feature
-- Important specifications
-- High-search keywords naturally integrated]
+${productName} [add key features and keywords to reach 75 characters]
 
-Character Count: [count] characters
+Character Count: 75 characters
 
 Title Keywords Used:
-[List 5-7 main keywords used in title with variations noted]
+
+[List 5-7 keywords, one per line without bullets]
+formal shirt
+white cotton shirt for men (natural variation)
 
 B. 5 AMAZON BULLET POINTS
-
-Write 5 detailed bullet points (150-200 characters each) with these EXACT labels:
-
-Fabric & Comfort: [Detailed text about material, comfort, breathability, skin-friendliness. Integrate keywords like "cotton shirt for men", "lightweight", "breathable fabric". Make it detailed and benefit-focused.]
-
-Formal & Office Ready: [Text about formal use, office wear, professional appearance. Keywords like "formal shirt for men", "office wear", "meeting shirts for men".]
-
-Design & Fit: [Text about design details, fit options, color, style. Keywords like "regular fit", "slim fit", "spread collar", design elements.]
-
-Versatile For Every Occasion: [Text about multiple use cases - office, casual, events, wedding. Keywords naturally integrated.]
-
-Care & Value / Easy Care: [Text about maintenance, care instructions, sizing, price point if relevant. Keywords about durability, easy care.]
+Fabric & Comfort: [150-200 chars about material, comfort. Heavy keyword integration like "cotton shirt for men", "cotton full sleeve shirt for men"]
+Formal & Office Ready: [150-200 chars about formal use, office wear. Keywords like "formal shirt for men", "office wear"]
+Design & Fit: [150-200 chars about design, fit, style details]
+Versatile For Every Occasion: [150-200 chars about occasions - office, casual, wedding, daily wear]
+Easy Care, Everyday Value: [150-200 chars about care, sizes, maintenance]
 
 C. AMAZON PRODUCT DESCRIPTION
 
-Write a comprehensive description (500-800 words) with these sections:
-
-<strong>[Product Name]</strong> [Opening paragraph - 2-3 sentences about what makes this product special and who it's for. Integrate keywords naturally.]
+<strong>${productName}</strong> [opening paragraph 2-3 sentences about who it's for]
 
 <u>Fabric & Comfort</u>
-[Detailed paragraph about material, texture, breathability, comfort. Use <strong>keywords</strong> for emphasis. 4-5 sentences.]
+[4-5 sentences with heavy <strong>keyword</strong> integration. Natural flow.]
 
 <u>Design & Style</u>
-[Paragraph about design, color, style elements, aesthetic appeal. Use <strong>bold</strong> for key features. 4-5 sentences.]
+[4-5 sentences about design, colors, style with <strong>keywords</strong>]
 
 <u>Fit Options</u>
-[Paragraph explaining fit types if applicable (Regular, Slim, etc.). 3-4 sentences.]
+[3-4 sentences about fit types if applicable]
 
 <u>Built for Every Occasion</u>
-[Detailed paragraph about versatility - office, casual, events, daily wear, wedding. 5-6 sentences with many use cases.]
+[5-6 sentences covering office, casual, wedding, daily, festive wear]
 
 <u>Practical Details</u>
-[Paragraph about functional features - pockets, closures, maintenance, durability. 3-4 sentences.]
+[3-4 sentences about pockets, care, durability]
 
 <u>Sizes & Pack</u>
-[Paragraph about available sizes, pack contents, price if mentioned. 2-3 sentences.]
+[2-3 sentences about sizes, pack contents]
 
-[Closing line - call to action or benefit summary.]
+[Closing line - call to action]
 
 D. BACKEND GENERIC SEARCH TERMS
-
-[Write a single line of SPACE-SEPARATED keywords (NO semicolons, NO commas). Max 500 characters.
-Include: audience terms (man, mens), style descriptors, occasions (office, meeting, wedding, daily, casual, formal), construction terms, materials. Do NOT repeat brand name. Example format: "man mens stylish office meeting wedding daily wear casual formal work everyday pocket regular slim collar"]
+[SPACE-SEPARATED keywords, NO semicolons. Max 500 chars]
+man mens stylish office meeting wedding daily wear casual button down formal occasions work everyday value pocket regular slim solid collar
 
 E. 7 SEO IMAGE FILE NAMES
-
-[Generate 7 SEO-optimized image filenames in lowercase with hyphens:
-1. [brand]-[product]-[material]-[main-feature].jpg
-2. [product]-front-view-detail.jpg
-3. [product]-[key-feature]-closeup.jpg
-4. [product]-fabric-texture-comfort.jpg
-5. [product]-fit-style-comparison.jpg
-6. [product]-occasion-use-lifestyle.jpg
-7. [product]-size-chart-specifications.jpg]
+[brand]-[product]-[feature]-[material].jpg
+[product]-front-view-detail.jpg
+[product]-[key-feature]-closeup.jpg
+[product]-fabric-texture-comfort.jpg
+[product]-fit-style-comparison.jpg
+[product]-occasion-use-lifestyle.jpg
+[product]-size-chart-specifications.jpg
 
 F. COMPLETE KEYWORD COVERAGE AUDIT
+[Create a clean table]
+Supplied Keyword	Used?	Location	Exact / Natural Variation
+[keyword from user input]	YES	Title/Bullet X/Description	Exact
 
-Create a detailed table showing how keywords are used:
-
-Keyword | Used? | Location | Type
-[For each main keyword provided in keyFeatures, show:
-- The keyword phrase
-- YES/NO
-- Where it appears (Title/Bullet 2/Description section)
-- "Exact" or "Natural variation"]
-
-CRITICAL REQUIREMENTS:
-✓ Title: EXACTLY 75 characters
-✓ Bullet points: 150-200 chars each, with specific section labels
-✓ Description: Use <strong> and <u> HTML tags for formatting
-✓ Description: Detailed with multiple subsections
-✓ Backend keywords: SPACE separated, NO semicolons
-✓ Maximum keyword density without keyword stuffing
-✓ Natural, benefit-focused writing
-✓ Professional tone for Amazon India market
-
-Return the complete listing in the exact format shown above.`;
+Generate the complete listing now.`;
 
     const messages = [
       {
@@ -178,6 +150,7 @@ Return the complete listing in the exact format shown above.`;
 
     // Read the streaming response
     const responseText = await response.text();
+    console.log("Raw response length:", responseText.length);
 
     // Parse text from SSE response
     let fullText = "";
@@ -196,6 +169,9 @@ Return the complete listing in the exact format shown above.`;
         }
       }
     }
+
+    console.log("Parsed text length:", fullText.length);
+    console.log("First 500 chars:", fullText.substring(0, 500));
 
     // Parse sections from the text
     const sections = {

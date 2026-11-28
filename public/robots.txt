@@ -1,3 +1,37 @@
+# NayraTools — AI crawler access (GEO)
+# Tier 1: AI search surfaces. Allowed.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Tier 2: AI ecosystem. Allowed.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# Standard search crawlers
 User-agent: Googlebot
 Allow: /
 
@@ -10,8 +44,17 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+# Aggressive / low-value training crawler
+User-agent: Bytespider
+Disallow: /
+
+# Everything else
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /__test-upscaler
+
+# AI usage preferences (IETF Content Signals draft)
+Content-Signal: ai-train=yes, search=yes, ai-retrieval=yes, ai-personalization=no
 
 Sitemap: https://tool.nayratrendz.in/sitemap.xml

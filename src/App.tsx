@@ -3,9 +3,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { OrganizationSchema, WebSiteSchema } from "@/components/JsonLd";
+import { EntityGraphSchema } from "@/components/EntityGraphSchema";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -71,8 +71,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <HelmetProvider>
-          <OrganizationSchema />
-          <WebSiteSchema />
+          <EntityGraphSchema />
           <BrowserRouter>
             <AuthProvider>
               <Suspense fallback={<PageLoader />}>
@@ -89,29 +88,31 @@ const App = () => (
                   <Route path="/i/*" element={<ImageView />} />
                   <Route path="/__test-upscaler" element={<ImageUpscaler />} />
 
-                  {/* Protected Dashboard Routes */}
-                  <Route path="/chat" element={<ProtectedRoute><DashboardLayout><ChatBot /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/history" element={<ProtectedRoute><DashboardLayout><ContentHistory /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/images" element={<ProtectedRoute><DashboardLayout><ImageExtractor /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/keywords" element={<ProtectedRoute><DashboardLayout><ProductKeywords /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/pricing-calculator" element={<ProtectedRoute><DashboardLayout><PricingCalculator /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/competitor" element={<ProtectedRoute><DashboardLayout><CompetitorAnalysis /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/banner" element={<ProtectedRoute><DashboardLayout><BannerMaker /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/amazon-listing-generator" element={<ProtectedRoute><DashboardLayout><AmazonListingGenerator /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/invoice" element={<ProtectedRoute><DashboardLayout><GSTInvoice /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/bg-remover" element={<ProtectedRoute><DashboardLayout><BackgroundRemover /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/listing-scorer" element={<ProtectedRoute><DashboardLayout><ListingScorer /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/image-upscaler" element={<ProtectedRoute><DashboardLayout><ImageUpscaler /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/text-to-speech" element={<ProtectedRoute><DashboardLayout><TextToSpeech /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/image-to-url" element={<ProtectedRoute><DashboardLayout><ImageToUrl /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/logo-maker" element={<ProtectedRoute><DashboardLayout><LogoMaker /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/fake-review-detector" element={<ProtectedRoute><DashboardLayout><FakeReviewDetector /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/product-seo" element={<ProtectedRoute><DashboardLayout><ProductSEO /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/startup-guide" element={<ProtectedRoute><DashboardLayout><StartupGuide /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/barcode-generator" element={<ProtectedRoute><DashboardLayout><BarcodeGenerator /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/image-compressor" element={<ProtectedRoute><DashboardLayout><ImageCompressor /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/label-cropper" element={<ProtectedRoute><DashboardLayout><LabelCropper /></DashboardLayout></ProtectedRoute>} />
-                  <Route path="/profile" element={<ProtectedRoute><DashboardLayout><Profile /></DashboardLayout></ProtectedRoute>} />
+                  {/* Protected Dashboard Routes — one layout instance, nested pages swap only */}
+                  <Route element={<ProtectedRoute><DashboardLayout><Outlet /></DashboardLayout></ProtectedRoute>}>
+                    <Route path="/chat" element={<ChatBot />} />
+                    <Route path="/history" element={<ContentHistory />} />
+                    <Route path="/images" element={<ImageExtractor />} />
+                    <Route path="/keywords" element={<ProductKeywords />} />
+                    <Route path="/pricing-calculator" element={<PricingCalculator />} />
+                    <Route path="/competitor" element={<CompetitorAnalysis />} />
+                    <Route path="/banner" element={<BannerMaker />} />
+                    <Route path="/amazon-listing-generator" element={<AmazonListingGenerator />} />
+                    <Route path="/invoice" element={<GSTInvoice />} />
+                    <Route path="/bg-remover" element={<BackgroundRemover />} />
+                    <Route path="/listing-scorer" element={<ListingScorer />} />
+                    <Route path="/image-upscaler" element={<ImageUpscaler />} />
+                    <Route path="/text-to-speech" element={<TextToSpeech />} />
+                    <Route path="/image-to-url" element={<ImageToUrl />} />
+                    <Route path="/logo-maker" element={<LogoMaker />} />
+                    <Route path="/fake-review-detector" element={<FakeReviewDetector />} />
+                    <Route path="/product-seo" element={<ProductSEO />} />
+                    <Route path="/startup-guide" element={<StartupGuide />} />
+                    <Route path="/barcode-generator" element={<BarcodeGenerator />} />
+                    <Route path="/image-compressor" element={<ImageCompressor />} />
+                    <Route path="/label-cropper" element={<LabelCropper />} />
+                    <Route path="/profile" element={<Profile />} />
+                  </Route>
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

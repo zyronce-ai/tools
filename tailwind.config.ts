@@ -7,8 +7,8 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: '2rem',
-      screens: { '2xl': '1400px' }
+      padding: "1.5rem",
+      screens: { "2xl": "1400px" }
     },
     extend: {
       colors: {
@@ -59,12 +59,24 @@ export default {
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)'
+        sm: 'calc(var(--radius) - 4px)',
+        xl: 'calc(var(--radius) + 4px)',
+        '2xl': 'calc(var(--radius) + 8px)'
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        heading: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+        sans: ['"Instrument Sans"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        heading: ['"Instrument Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+      },
+      boxShadow: {
+        // Depth is a neutral shadow only, never a colored glow.
+        hairline: '0 1px 2px hsl(var(--foreground) / 0.05)',
+        float: '0 8px 24px hsl(var(--foreground) / 0.06)',
+        panel: '0 16px 48px -12px hsl(var(--foreground) / 0.12)'
+      },
+      transitionTimingFunction: {
+        // One easing curve across the screen.
+        standard: 'cubic-bezier(0.22, 1, 0.36, 1)'
       },
       keyframes: {
         'accordion-down': {
@@ -75,27 +87,18 @@ export default {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' }
         },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '1', filter: 'brightness(1)' },
-          '50%': { opacity: '0.8', filter: 'brightness(1.2)' }
-        },
-        'slide-in': {
-          from: { opacity: '0', transform: 'translateX(-10px)' },
-          to: { opacity: '1', transform: 'translateX(0)' }
-        },
-        'spin-slow': {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' }
+        'fade-rise': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' }
         }
       },
       animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-        'slide-in': 'slide-in 0.15s ease-out',
-        'spin-slow': 'spin-slow 2s linear infinite'
+        'accordion-down': 'accordion-down 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+        'accordion-up': 'accordion-up 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+        'fade-rise': 'fade-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both'
       }
     }
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+

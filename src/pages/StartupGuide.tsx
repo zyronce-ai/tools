@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,54 +24,54 @@ const budgetOptions = [
 ];
 
 const ideaCategories: Record<string, string[]> = {
-  "🛒 E-Commerce & Reselling": [
+  "E-commerce & reselling": [
     "Online Clothing Store", "Dropshipping Business", "Reselling on Meesho/Flipkart",
     "Print on Demand T-shirts", "Amazon FBA Seller", "Wholesale Business",
   ],
-  "🍔 Food & Beverage": [
+  "Food & Beverage": [
     "Cloud Kitchen", "Food Truck Business", "Tiffin Service", "Bakery / Cake Business",
     "Chai / Coffee Shop", "Ice Cream Parlour", "Juice & Smoothie Bar", "Pickle / Papad Making",
   ],
-  "💻 IT & Digital": [
+  "IT & Digital": [
     "Digital Marketing Agency", "Web Development Agency", "App Development",
     "Social Media Management", "SEO Agency", "YouTube Channel", "Blogging",
     "Graphic Design Studio", "SaaS Product",
   ],
-  "📚 Education & Coaching": [
+  "Education & Coaching": [
     "Tuition / Online Coaching", "Skill Training Institute", "Spoken English Classes",
     "Competitive Exam Coaching", "Online Course Creator", "EdTech Startup",
   ],
-  "🏥 Health & Beauty": [
+  "Health & Beauty": [
     "Beauty & Skincare Brand", "Gym / Fitness Center", "Yoga Studio",
     "Salon / Parlour", "Ayurvedic Products", "Pharmacy / Medical Store",
   ],
-  "🏭 Manufacturing & Production": [
+  "Manufacturing & Production": [
     "Agarbatti Making", "Candle Making", "Detergent / Soap Making",
     "Paper Plate / Cup Making", "Garment Manufacturing", "Furniture Manufacturing",
     "LED Bulb Assembly", "Spice Grinding & Packaging",
   ],
-  "🚗 Automobile & Transport": [
+  "Automobile & Transport": [
     "Car Washing Center", "Bike / Car Rental", "EV Charging Station",
     "Auto Parts Shop", "Logistics & Courier Service", "Driving School",
   ],
-  "🏠 Home & Lifestyle": [
+  "Home & Lifestyle": [
     "Home Decor & Handicrafts", "Interior Design Studio", "Laundry / Dry Cleaning",
     "Event Management", "Wedding Planning", "Pest Control Service",
     "Cleaning Service", "Nursery / Plant Business",
   ],
-  "📱 Mobile & Electronics": [
+  "Mobile & Electronics": [
     "Mobile Accessories Business", "Mobile Repair Shop", "CCTV Installation",
     "Computer / Laptop Repair", "Electronics Retail Store",
   ],
-  "🌾 Agriculture & Rural": [
+  "Agriculture & Rural": [
     "Organic Farming", "Dairy Farm", "Poultry Farm", "Mushroom Farming",
     "Fish Farming", "Honey Production", "Vermicompost Business",
   ],
-  "💰 Finance & Services": [
+  "Finance & Services": [
     "Insurance Agency", "Stock Market Training", "CA / Tax Consultancy",
     "Real Estate Agency", "Franchise Business", "ATM Franchise",
   ],
-  "📸 Creative & Media": [
+  "Creative & Media": [
     "Photography / Videography", "Video Editing Service", "Podcast Studio",
     "Content Writing Agency", "Animation Studio", "Music Production",
   ],
@@ -100,7 +100,7 @@ export default function StartupGuide() {
       onDelta: (text) => setResult((prev) => prev + text),
       onDone: () => {
         setLoading(false);
-        toast({ title: "Startup guide ready! 🚀" });
+        toast({ title: "Startup guide ready!" });
       },
       onError: (err) => {
         setLoading(false);
@@ -117,11 +117,8 @@ export default function StartupGuide() {
       </AnimatePresence>
 
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Rocket className="h-6 w-6 text-primary" />
-          Business Startup Guide
-        </h1>
-        <p className="text-muted-foreground mt-1">Enter any business idea — AI will tell you how to start, how much to invest, how much to earn</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Business Startup Guide</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Enter any business idea — AI will tell you how to start, how much to invest, how much to earn</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -138,7 +135,7 @@ export default function StartupGuide() {
             </div>
 
             <div>
-              <Label className="text-xs text-muted-foreground">💡 All Industries — click a category to select</Label>
+              <Label className="text-xs text-muted-foreground"> All Industries — click a category to select</Label>
               <div className="mt-1.5 space-y-1 max-h-[300px] overflow-y-auto pr-1">
                 {Object.entries(ideaCategories).map(([category, ideas]) => (
                   <div key={category}>

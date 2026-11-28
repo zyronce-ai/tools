@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
-import { Shield, AlertTriangle, Scale, Ban, Globe, Lock } from "lucide-react";
+
+import { AlertTriangle, Scale, Ban, Globe, Lock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { SEO } from "@/components/SEO";
 
@@ -10,10 +10,7 @@ const PrivacyPolicy = () => {
     <SEO title="Privacy Policy" description="Privacy policy for NayraTools" path="/privacy-policy" />
       <main className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-3xl font-bold flex items-center gap-2 mb-6">
-            <Shield className="h-7 w-7 text-accent" />
-            Privacy Policy & Disclaimer
-          </h1>
+          <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-6">Privacy Policy & Disclaimer</h1>
 
           <div className="space-y-4">
             <Card className="p-6 border-border/50">

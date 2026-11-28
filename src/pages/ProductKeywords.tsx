@@ -1,12 +1,12 @@
 import { useState, useRef } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { streamFromEdge } from "@/lib/ai-stream";
-import { Copy, Loader2, Tags, X, ImageIcon } from "lucide-react";
+import { Copy, Loader2, X, ImageIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import ToolLoadingOverlay from "@/components/ToolLoadingOverlay";
@@ -14,7 +14,7 @@ import { SEO } from "@/components/SEO";
 
 type Platform = "flipkart" | "meesho" | "amazon" | "myntra" | "website";
 type ListingType = "single" | "bulk";
-const platformLabels: Record<Platform, string> = { flipkart: "🛒 Flipkart", meesho: "📦 Meesho", amazon: "📱 Amazon", myntra: "👗 Myntra", website: "🌐 Website" };
+const platformLabels: Record<Platform, string> = { flipkart: "Flipkart", meesho: "Meesho", amazon: "Amazon", myntra: "Myntra", website: "Website" };
 const platforms: Platform[] = ["flipkart", "meesho", "amazon", "myntra", "website"];
 const fabricOptions = ["Cotton", "Silk", "Polyester", "Rayon", "Georgette", "Chiffon", "Crepe", "Linen", "Net", "Satin", "Velvet", "Lycra", "Denim", "Wool", "Other"];
 
@@ -56,18 +56,18 @@ const ProductKeywords = () => {
         // For bulk listing, replace commas with :: in keyword sections
         if (platform === "flipkart" && listingType === "bulk" && fullContent) {
           const converted = fullContent.replace(
-            /(## 🔥.*?(?=## )|## 🧩.*?(?=## )|## 🔍.*?(?=## |$))/gs,
+            /(## .*?(?=## )|## .*?(?=## )|## .*?(?=## |$))/gs,
             (section) => section.replace(/,\s*/g, " :: ")
           );
           setOutput(converted);
         }
-        if (fullContent) toast({ title: "Keywords generated! 🏷️" });
+        if (fullContent) toast({ title: "Keywords generated!" });
       },
       onError: (err) => { toast({ title: "Error", description: err, variant: "destructive" }); setLoading(false); },
     });
   };
 
-  const copyToClipboard = () => { navigator.clipboard.writeText(output); toast({ title: "Copied! 📋" }); };
+  const copyToClipboard = () => { navigator.clipboard.writeText(output); toast({ title: "Copied!" }); };
 
   return (
     <main>
@@ -77,8 +77,8 @@ const ProductKeywords = () => {
         {loading && !output && <ToolLoadingOverlay message="Finding best keywords for your product…" />}
       </AnimatePresence>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl font-bold flex items-center gap-2"><Tags className="h-7 w-7 text-primary" />{"Product Keyword Research Tool for Amazon, Flipkart & Shopify Sellers"}</h1>
-        <p className="text-muted-foreground mt-1">{"Upload product image, select fabric, get keywords & descriptions!"}</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">{"Product Keyword Research Tool for Amazon, Flipkart & Shopify Sellers"}</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">{"Upload product image, select fabric, get keywords & descriptions!"}</p>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
@@ -109,7 +109,7 @@ const ProductKeywords = () => {
               <Label>{"Fabric"}</Label>
               <div className="flex flex-wrap gap-2">
                 {fabricOptions.map((f) => (
-                  <Button key={f} variant={fabric === f ? "default" : "outline"} size="sm" onClick={() => setFabric(f)} className="transition-all">{f}</Button>
+                  <Button key={f} variant={fabric === f ? "default" : "outline"} size="sm" onClick={() => setFabric(f)} className="transition-colors">{f}</Button>
                 ))}
               </div>
               {fabric === "Other" && <Input placeholder={"Enter custom fabric name..."} value={customFabric} onChange={(e) => setCustomFabric(e.target.value)} className="mt-2" />}
@@ -119,7 +119,7 @@ const ProductKeywords = () => {
               <Label>{"Platform"}</Label>
               <div className="flex flex-wrap gap-2">
                 {platforms.map((p) => (
-                  <Button key={p} variant={platform === p ? "default" : "outline"} size="sm" onClick={() => setPlatform(p)} className="transition-all">{platformLabels[p]}</Button>
+                  <Button key={p} variant={platform === p ? "default" : "outline"} size="sm" onClick={() => setPlatform(p)} className="transition-colors">{platformLabels[p]}</Button>
                 ))}
               </div>
             </div>
@@ -128,11 +128,11 @@ const ProductKeywords = () => {
               <div className="space-y-2">
                 <Label>Listing Type</Label>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant={listingType === "single" ? "default" : "outline"} size="sm" onClick={() => setListingType("single")} className="transition-all">
-                    📦 Single Listing
+                  <Button variant={listingType === "single" ? "default" : "outline"} size="sm" onClick={() => setListingType("single")} className="transition-colors">
+                     Single Listing
                   </Button>
-                  <Button variant={listingType === "bulk" ? "default" : "outline"} size="sm" onClick={() => setListingType("bulk")} className="transition-all">
-                    📋 Bulk Listing
+                  <Button variant={listingType === "bulk" ? "default" : "outline"} size="sm" onClick={() => setListingType("bulk")} className="transition-colors">
+                     Bulk Listing
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">
@@ -142,7 +142,7 @@ const ProductKeywords = () => {
             )}
 
             <Button onClick={generate} disabled={loading} className="w-full" size="lg">
-              {loading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : "🏷️ Generate Keywords & Description"}
+              {loading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</>) : "Generate Keywords & Description"}
             </Button>
           </CardContent>
         </Card>
@@ -151,10 +151,10 @@ const ProductKeywords = () => {
       {output && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">{"Generated Keywords & Description"}</h2>
+            <h2 className="text-base font-medium">{"Generated Keywords & Description"}</h2>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={copyToClipboard}><Copy className="h-4 w-4 mr-1" /> {"Copy"}</Button>
-              <Button variant="outline" size="sm" onClick={generate} disabled={loading}>🔄 {"Regenerate"}</Button>
+              <Button variant="outline" size="sm" onClick={generate} disabled={loading}> {"Regenerate"}</Button>
             </div>
           </div>
           {(() => {

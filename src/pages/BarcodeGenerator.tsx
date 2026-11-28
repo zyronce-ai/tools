@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { BreadcrumbSchema, FAQSchema } from "@/components/JsonLd";
+
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -81,7 +81,7 @@ export default function BarcodeGenerator() {
     a.href = qrDataUrl;
     a.download = `qr-code-${Date.now()}.png`;
     a.click();
-    toast({ title: "QR Code downloaded! ✅" });
+    toast({ title: "QR Code downloaded!" });
   };
 
   const downloadBarcode = () => {
@@ -100,7 +100,7 @@ export default function BarcodeGenerator() {
       a.href = canvas.toDataURL("image/png");
       a.download = `barcode-${Date.now()}.png`;
       a.click();
-      toast({ title: "Barcode downloaded! ✅" });
+      toast({ title: "Barcode downloaded!" });
     };
     img.src = "data:image/svg+xml;base64," + btoa(svgData);
   };
@@ -108,7 +108,7 @@ export default function BarcodeGenerator() {
   const copyToClipboard = async (text: string) => {
     await navigator.clipboard.writeText(text);
     setCopied(true);
-    toast({ title: "Copied! ✅" });
+    toast({ title: "Copied!" });
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -116,11 +116,8 @@ export default function BarcodeGenerator() {
     <main className="space-y-6 max-w-3xl mx-auto">
       <SEO title="Barcode Generator" description="Generate barcodes for your products" path="/barcode-generator" />
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <QrCode className="h-6 w-6 text-primary" />
-          Barcode & QR Code Generator
-        </h1>
-        <p className="text-muted-foreground mt-1">Generate QR codes and barcodes for products — instant download</p>
+        <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">Barcode & QR Code Generator</h1>
+        <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">Generate QR codes and barcodes for products — instant download</p>
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
@@ -171,7 +168,7 @@ export default function BarcodeGenerator() {
                 </div>
 
                 <div className="bg-muted/30 rounded-lg p-3 text-xs text-muted-foreground space-y-1">
-                  <p>💡 <strong>Use cases:</strong></p>
+                  <p> <strong>Use cases:</strong></p>
                   <p>• Put QR code on product packaging → customer goes to direct link</p>
                   <p>• WhatsApp number ka QR → easy contact</p>
                   <p>• Payment UPI QR → direct payment</p>
@@ -237,7 +234,7 @@ export default function BarcodeGenerator() {
                 </div>
 
                 <div className="bg-muted/30 rounded-lg p-3 text-xs text-muted-foreground space-y-1">
-                  <p>💡 <strong>Format Guide:</strong></p>
+                  <p> <strong>Format Guide:</strong></p>
                   <p>• <strong>Code 128</strong> — Any text/number, general purpose</p>
                   <p>• <strong>EAN-13</strong> — 13 digit number, Indian products (890...)</p>
                   <p>• <strong>EAN-8</strong> — 8 digit, small products</p>

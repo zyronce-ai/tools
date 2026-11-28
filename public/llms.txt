@@ -1,0 +1,64 @@
+# NayraTools
+
+> NayraTools provides 25 ecommerce tools for Indian sellers: keyword research, listing scoring, image editing, GST invoices and pricing on Amazon, Flipkart, Meesho and Shopify.
+
+## Docs
+
+- [NayraTools home](https://tool.nayratrendz.in/): Overview of the toolset, supported marketplaces and the free plan.
+- [Pricing](https://tool.nayratrendz.in/pricing): Three plans — Free (₹0), Pro (₹1,499/month or ₹14,999/year), Business (₹3,999/month or ₹39,999/year) — with a full feature table.
+- [Product keywords](https://tool.nayratrendz.in/keywords): Keyword research tool that groups search terms with monthly volumes for Amazon, Flipkart and Shopify sellers.
+- [Listing scorer](https://tool.nayratrendz.in/listing-scorer): Scores a product listing out of 100 and lists title, bullet and image fixes in priority order.
+- [Product SEO](https://tool.nayratrendz.in/product-seo): SEO analyser that checks marketplace listings and returns title and bullet rewrites.
+- [Competitor analysis](https://tool.nayratrendz.in/competitor): Compares a listing against a competitor to surface pricing, keyword and content gaps.
+- [AI chatbot](https://tool.nayratrendz.in/chat): Ecommerce assistant for listing, GST and pricing questions in English, Hindi and Hinglish.
+- [GST invoice](https://tool.nayratrendz.in/invoice): GST-compliant invoice generator with HSN codes and CGST/SGST split, ready to print.
+- [Pricing calculator](https://tool.nayratrendz.in/pricing-calculator): Calculator for platform commission, shipping, GST and profit margin per unit.
+- [Background remover](https://tool.nayratrendz.in/bg-remover): Removes product image backgrounds in the browser; white, gradient, transparent and lifestyle options.
+- [Image upscaler](https://tool.nayratrendz.in/image-upscaler): Upscales catalogue images to marketplace minimums with a local model.
+- [Image compressor](https://tool.nayratrendz.in/image-compressor): Compresses images without visible quality loss.
+- [Label cropper](https://tool.nayratrendz.in/label-cropper): Crops Flipkart shipping label PDFs to 4x6 thermal sticker size and sorts them by courier.
+- [Barcode and QR generator](https://tool.nayratrendz.in/barcode-generator): Generates product barcodes and QR codes for labels.
+- [Image to URL](https://tool.nayratrendz.in/image-to-url): Uploads an image and returns a shareable URL.
+- [Text to speech](https://tool.nayratrendz.in/text-to-speech): Converts product copy into speech using 18+ AI voices.
+
+## Resources
+
+- [Blog](https://tool.nayratrendz.in/blog): Articles on listing strategy, keyword research and ecommerce operations for Indian sellers.
+- [Startup guide](https://tool.nayratrendz.in/startup-guide): Step-by-step guide from first SKU to first sale for new ecommerce businesses.
+- [Fake review detector](https://tool.nayratrendz.in/fake-review-detector): Flags review patterns that warrant a second look.
+- [Amazon listing generator](https://tool.nayratrendz.in/amazon-listing-generator): Generates Amazon listings from product inputs.
+- [Banner maker](https://tool.nayratrendz.in/banner-maker): Generates marketplace banners at the required sizes.
+- [Logo maker](https://tool.nayratrendz.in/logo-maker): Generates a wordmark and mark for a store.
+- [Image extractor](https://tool.nayratrendz.in/images): Extracts product photos from a marketplace listing URL.
+
+## About
+
+- [About NayraTools](https://tool.nayratrendz.in/about): Company mission and founder information. Founded by Chetan Parihar for Indian online sellers.
+- [Contact](https://tool.nayratrendz.in/contact): Support email and contact form for the NayraTools team.
+
+## Legal
+
+- [Terms and conditions](https://tool.nayratrendz.in/terms): Terms of service for NayraTools.
+- [Privacy policy](https://tool.nayratrendz.in/privacy-policy): How NayraTools handles user data.
+
+## Account
+
+- [Sign in](https://tool.nayratrendz.in/login): Google sign in for NayraTools. The free plan needs no card.
+- [Content history](https://tool.nayratrendz.in/history): Saved generated content from the account.
+- [Profile](https://tool.nayratrendz.in/profile): Account details and plan information.
+
+## Key Facts
+
+- Product: 25 tools on one account, grouped into listings, images, finance and research.
+- Marketplaces: Amazon India, Flipkart, Meesho, Myntra, JioMart and Shopify.
+- Free plan: chatbot, 10 keyword requests a month and basic image tools, no card required.
+- Paid plans: Pro and Business raise monthly limits and unlock competitor, listing and team tools.
+- Founder: Chetan Parihar.
+- Website language: English, Hindi and Hinglish support in the AI chatbot.
+- Industry: Ecommerce seller tools / SaaS.
+
+## Contact
+
+- Website: https://tool.nayratrendz.in
+- Email: support@nayratools.com
+- Support: https://tool.nayratrendz.in/contact

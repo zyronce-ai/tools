@@ -1,12 +1,13 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Suspense, useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { AppSidebar } from "@/components/AppSidebar";
 import { UserProfileDropdown } from "@/components/UserProfileDropdown";
-import { Bell, Search, Crown, Sparkles, Menu, Sun, Moon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Search, Crown, Menu, Sun, Moon } from "lucide-react";
 import { PricingModal } from "@/components/PricingModal";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { useTheme } from "@/components/ThemeProvider";
+import { BrandMark } from "@/components/BrandMark";
 
 const breadcrumbNames: Record<string, string> = {
   "chat": "AI Chat",
@@ -46,73 +47,89 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     breadcrumbItems.push({ name: breadcrumbNames[firstSegment], path: `/${firstSegment}` });
   }
 
+  // Tool change par mobile sidebar band kar do, par layout khud remount na ho
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [location.pathname]);
+
   return (
     <>
     <BreadcrumbSchema items={breadcrumbItems} />
-    <div className={`${theme === "dark" ? "dashboard-dark dark" : ""} min-h-screen flex bg-background text-foreground`}>
-      <div className="hidden md:flex">
+      <div className={`${theme === "dark" ? "dashboard-dark dark" : ""} flex min-h-screen bg-background text-foreground`}>
+      <div className="sticky top-0 hidden h-screen flex-shrink-0 md:flex">
         <AppSidebar />
       </div>
 
       {sidebarOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <div className="absolute left-0 top-0 bottom-0 w-60 animate-slide-in">
-            <AppSidebar />
+          <div className="absolute inset-0 bg-foreground/40 backdrop-blur-[2px]" onClick={() => setSidebarOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-[248px] animate-fade-rise border-r border-border bg-sidebar">
+            <AppSidebar forceExpanded />
           </div>
         </div>
       )}
 
-      <div className="flex-1 flex flex-col min-w-0 max-h-screen">
-        <header className="h-14 flex items-center gap-3 px-4 border-b border-sidebar-border bg-card/80 backdrop-blur-md sticky top-0 z-30 flex-shrink-0">
-          <button className="md:hidden p-1.5 -ml-1.5 rounded-lg hover:bg-muted text-muted-foreground" onClick={() => setSidebarOpen(true)}>
-            <Menu className="h-5 w-5" />
+      <div className="flex min-w-0 max-h-screen flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-14 flex-shrink-0 items-center gap-3 border-b border-border bg-background/90 px-4 backdrop-blur-md md:px-6">
+          <button
+            className="-ml-1.5 flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground md:hidden"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open navigation"
+          >
+            <Menu className="h-4 w-4" strokeWidth={1.5} />
           </button>
 
-          <div className="hidden md:flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-lg bg-[#FF6B35] flex items-center justify-center">
-              <Sparkles className="h-3.5 w-3.5 text-white" />
-            </div>
-            <span className="font-heading text-sm font-bold text-foreground">NayraTools</span>
+          <div className="hidden items-center gap-2.5 md:flex">
+            <BrandMark size="sm" />
+            <span className="font-heading text-sm font-semibold tracking-tight text-foreground">NayraTools</span>
           </div>
 
-          <div className="hidden sm:flex items-center flex-1 max-w-md mx-auto relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <div className="relative mx-auto hidden max-w-md flex-1 items-center sm:flex">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.5} />
             <input
               type="text"
-              placeholder="Search tools..."
-              className="w-full h-9 pl-9 pr-4 rounded-xl bg-card border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+              placeholder="Search tools"
+              className="h-9 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-sm text-foreground transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-ring/25"
             />
           </div>
 
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="ml-auto flex items-center gap-1.5">
             <button
               onClick={(e) => toggleTheme(e)}
-              className="h-9 w-9 rounded-xl bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all"
+              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
               title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              aria-label="Toggle theme"
             >
-              {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              {theme === "light" ? <Moon className="h-4 w-4" strokeWidth={1.5} /> : <Sun className="h-4 w-4" strokeWidth={1.5} />}
             </button>
-            <button className="h-9 w-9 rounded-xl bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all relative">
-              <Bell className="h-4 w-4" />
-              <span className="absolute -top-0.5 -right-0.5 h-4 w-4 bg-[#FF6B35] rounded-full text-[9px] font-bold text-white flex items-center justify-center">3</span>
-            </button>
-            <button onClick={() => setPricingOpen(true)}>
-              <Button className="hidden sm:flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#FF6B35] text-white text-xs font-semibold hover:brightness-110 transition-all">
-                <Crown className="h-3.5 w-3.5" />
-                Upgrade to Pro
-              </Button>
+            <button
+              onClick={() => setPricingOpen(true)}
+              className="hidden h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 sm:flex"
+            >
+              <Crown className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Upgrade
             </button>
             <UserProfileDropdown />
           </div>
         </header>
 
-        <main className="flex-1 overflow-auto p-0">
-          {children}
+        <main className="flex-1 overflow-auto px-4 py-6 md:px-6 md:py-8">
+          <div className="mx-auto w-full max-w-[1440px]">
+            <Suspense
+              fallback={
+                <div className="flex min-h-[40vh] items-center justify-center">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                </div>
+              }
+            >
+              {children}
+            </Suspense>
+          </div>
         </main>
       </div>
       <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} />
     </div>
+
     </>
   );
 }
