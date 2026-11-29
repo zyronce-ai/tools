@@ -12,13 +12,26 @@ import { PricingSection } from "@/components/PricingSection";
 import { cn } from "@/lib/utils";
 
 const toolUrlMap: Record<string, string> = {
-  "AI Chatbot": "/chat",
-  "Product Keywords": "/keywords",
-  "Competitor Analysis": "/competitor",
-  "Banner Maker": "/banner",
-  "Image Extractor": "/images",
-  "GST Invoice": "/invoice",
-  "Barcode Generator": "/barcode-generator",
+  "AI Chatbot": "/tools/ai-chatbot",
+  "Product Keywords": "/tools/product-keywords",
+  "Listing Scorer": "/tools/listing-scorer",
+  "Product SEO": "/tools/product-seo",
+  "Competitor Analysis": "/tools/competitor-analysis",
+  "Banner Maker": "/tools/banner-maker",
+  "Logo Maker": "/tools/logo-maker",
+  "BG Remover": "/tools/background-remover",
+  "Image Upscaler": "/tools/image-upscaler",
+  "Image Compressor": "/tools/image-compressor",
+  "Image Extractor": "/tools/image-extractor",
+  "Image to URL": "/tools/image-to-url",
+  "GST Invoice": "/tools/gst-invoice",
+  "Pricing Calculator": "/tools/pricing-calculator",
+  "Barcode Generator": "/tools/barcode-generator",
+  "Label Cropper": "/tools/label-cropper",
+  "Amazon Listing Generator": "/tools/amazon-listing-generator",
+  "Fake Review Detector": "/tools/fake-review-detector",
+  "Text to Speech": "/tools/text-to-speech",
+  "Startup Guide": "/tools/startup-guide",
 };
 
 const categories = [

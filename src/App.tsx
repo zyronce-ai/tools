@@ -46,6 +46,7 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Profile = lazy(() => import("./pages/Profile"));
 const ImageView = lazy(() => import("./pages/ImageView"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
+const ToolPreviewPage = lazy(() => import("./pages/ToolPreviewPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
@@ -87,6 +88,7 @@ const App = () => (
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                   <Route path="/pricing" element={<PricingPage />} />
+                  <Route path="/tools/:slug" element={<ToolPreviewPage />} />
                   <Route path="/i/*" element={<ImageView />} />
                   <Route path="/__test-upscaler" element={<ImageUpscaler />} />
 

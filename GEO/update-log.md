@@ -13,6 +13,14 @@
 - `src/pages/LandingPage.tsx`: explicit supported-marketplace sentence added above the tool grid.
 - `GEO/audit.md`, `GEO/comparison.md`, `GEO/content-gaps.md`: baseline, comparison and gap artifacts added.
 
+## 2026-11-28 — public tool previews for AI citations
+
+- Google AI Overview was citing UIComet Launches for "nayratools" because the real tool pages sit behind login. Added 21 public `/tools/<slug>` pages with answer-first copy, FAQ and per-tool `SoftwareApplication` schema (`src/lib/tool-catalog.ts`, `src/pages/ToolPreviewPage.tsx`).
+- `src/App.tsx`: public `/tools/:slug` route added outside `ProtectedRoute`.
+- Landing page tool grid now links to previews so crawlers can discover them; previews link back to the gated tools.
+- `scripts/generate-sitemap.ts`: 21 preview URLs added (51 total); `public/llms.txt` and `llms-full.txt` list them as the canonical public tool descriptions.
+- Also fixed: stale "Trending products" claim removed from pricing (replaced with Amazon Listing Generator), `index.html` title/meta rewritten as answer-first copy.
+
 ## How to use
 
 After any content edit:

@@ -47,6 +47,23 @@
 - [Content history](https://tool.nayratrendz.in/history): Saved generated content from the account.
 - [Profile](https://tool.nayratrendz.in/profile): Account details and plan information.
 
+## Tool pages (public previews)
+
+Each tool has a public, answer-first page that AI systems can cite without login:
+
+- [AI Chatbot](https://tool.nayratrendz.in/tools/ai-chatbot) — Listing, GST and pricing answers in English, Hindi and Hinglish.
+- [Product Keywords](https://tool.nayratrendz.in/tools/product-keywords) — Monthly search volumes, Flipkart `::` and Amazon byte-limited formats.
+- [Listing Scorer](https://tool.nayratrendz.in/tools/listing-scorer) — Scores a listing out of 100 with ordered fixes.
+- [Product SEO](https://tool.nayratrendz.in/tools/product-seo) — Rewritten titles and bullets for Amazon and Flipkart.
+- [Competitor Analysis](https://tool.nayratrendz.in/tools/competitor-analysis) — Price, keyword and content gaps against a rival.
+- [Amazon Listing Generator](https://tool.nayratrendz.in/tools/amazon-listing-generator) — Title, bullets, description and search terms.
+- [GST Invoice](https://tool.nayratrendz.in/tools/gst-invoice) — HSN codes and CGST/SGST split, print ready.
+- [Pricing Calculator](https://tool.nayratrendz.in/tools/pricing-calculator) — Commission, shipping, GST and margin per unit.
+- [Background Remover](https://tool.nayratrendz.in/tools/background-remover) — Local cutout; white, gradient, transparent or lifestyle.
+- [Image Upscaler](https://tool.nayratrendz.in/tools/image-upscaler) — Local upscaling to marketplace minimum sizes.
+- [Label Cropper](https://tool.nayratrendz.in/tools/label-cropper) — Flipkart PDFs to 4x6 thermal stickers, sorted by courier.
+- [Banner Maker](https://tool.nayratrendz.in/tools/banner-maker), [Logo Maker](https://tool.nayratrendz.in/tools/logo-maker), [Barcode/QR](https://tool.nayratrendz.in/tools/barcode-generator), [Text to Speech](https://tool.nayratrendz.in/tools/text-to-speech) and more under `/tools`.
+
 ## Key Facts
 
 - Product: 25 tools on one account, grouped into listings, images, finance and research.

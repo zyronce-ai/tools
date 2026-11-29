@@ -42,6 +42,29 @@ const entries: SitemapEntry[] = [
   { path: "/text-to-speech", changefreq: "weekly", priority: "0.5" },
   { path: "/history", changefreq: "monthly", priority: "0.3" },
   { path: "/profile", changefreq: "monthly", priority: "0.3" },
+  // Public, crawlable tool previews (AI Overview can cite these without login)
+  { path: "/tools/ai-chatbot", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/product-keywords", changefreq: "weekly", priority: "0.8" },
+  { path: "/tools/listing-scorer", changefreq: "weekly", priority: "0.8" },
+  { path: "/tools/product-seo", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/competitor-analysis", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/amazon-listing-generator", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/fake-review-detector", changefreq: "weekly", priority: "0.6" },
+  { path: "/tools/startup-guide", changefreq: "weekly", priority: "0.6" },
+  { path: "/tools/banner-maker", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/logo-maker", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/background-remover", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/image-upscaler", changefreq: "weekly", priority: "0.6" },
+  { path: "/tools/image-compressor", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/image-extractor", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/image-to-url", changefreq: "monthly", priority: "0.5" },
+  { path: "/tools/label-cropper", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/barcode-generator", changefreq: "monthly", priority: "0.6" },
+  { path: "/tools/gst-invoice", changefreq: "weekly", priority: "0.8" },
+  { path: "/tools/pricing-calculator", changefreq: "weekly", priority: "0.7" },
+  { path: "/tools/text-to-speech", changefreq: "weekly", priority: "0.6" },
+  { path: "/tools/content-history", changefreq: "monthly", priority: "0.4" },
+
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {
