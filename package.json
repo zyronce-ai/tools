@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "npx tsx scripts/generate-sitemap.ts",
     "build": "vite build",
+    "postbuild": "npx tsx scripts/prerender-tools.ts",
     "build:dev": "vite build --mode development",
     "geo:update": "npx tsx scripts/generate-sitemap.ts && npx tsx scripts/update-content.ts",
     "lint": "eslint .",
