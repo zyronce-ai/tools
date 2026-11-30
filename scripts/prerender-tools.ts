@@ -24,7 +24,17 @@ const jsonLd = (tool: Tool) =>
         name: "NayraTools",
         url: site,
         logo: `${site}/og-image.svg`,
-        founder: { "@type": "Person", name: "Chetan Parihar" },
+        founder: {
+          "@type": "Person",
+          "@id": `${site}/#founder`,
+          name: "Chetan Parihar",
+          alternateName: "zyronce",
+          sameAs: [
+            "https://www.f6s.com/companies/zyronce",
+            "https://github.com/zyronce-ai",
+            "https://www.producthunt.com/products/nayratools",
+          ],
+        },
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",
@@ -32,6 +42,11 @@ const jsonLd = (tool: Tool) =>
           url: `${site}/contact`,
           availableLanguage: ["en", "hi"],
         },
+        sameAs: [
+          "https://github.com/zyronce-ai/tools",
+          "https://www.producthunt.com/products/nayratools",
+          "https://launches.uicomet.com/nayratools-47Ej8mR",
+        ],
       },
       {
         "@type": "SoftwareApplication",

@@ -67,6 +67,8 @@ const entries: SitemapEntry[] = [
 
 ];
 
+export const allSitemapPaths = entries.map((e) => e.path);
+
 function generateSitemap(entries: SitemapEntry[]) {
   const now = new Date().toISOString();
   const urls = entries.map((e) =>

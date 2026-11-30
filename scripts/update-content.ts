@@ -10,38 +10,26 @@
 
 import { writeFileSync, readFileSync, existsSync } from "fs";
 import { resolve } from "path";
+import { allSitemapPaths } from "./generate-sitemap";
 
 const SITE = "https://tool.nayratrendz.in";
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY;
 
-const entries = [
-  "/",
-  "/pricing",
-  "/blog",
-  "/about",
-  "/contact",
-  "/chat",
-  "/keywords",
-  "/listing-scorer",
-  "/product-seo",
-  "/competitor",
-  "/bg-remover",
-  "/invoice",
-];
-
 function writeUpdatedSitemap() {
+  // Keep this in sync with scripts/generate-sitemap.ts so a GEO update never
+  // shrinks the sitemap back to the old 12-entry list.
   const now = new Date().toISOString();
   const body = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-    ...entries.map(
+    ...allSitemapPaths.map(
       (path) =>
         `  <url><loc>${SITE}${path}</loc><lastmod>${now}</lastmod></url>`,
     ),
     `</urlset>`,
   ].join("\n");
   writeFileSync(resolve("public/sitemap.xml"), body);
-  console.log(`sitemap refreshed: ${entries.length} URLs, lastmod ${now}`);
+  console.log(`sitemap refreshed: ${allSitemapPaths.length} URLs, lastmod ${now}`);
 }
 
 async function pingIndexNow() {
@@ -52,7 +40,7 @@ async function pingIndexNow() {
   const payload = {
     host: "tool.nayratrendz.in",
     key: INDEXNOW_KEY,
-    urlList: entries.map((path) => `${SITE}${path}`),
+    urlList: allSitemapPaths.map((path) => `${SITE}${path}`),
   };
   try {
     const res = await fetch("https://api.indexnow.org/indexnow", {
@@ -90,7 +78,7 @@ function checkLlmsIndex() {
     return;
   }
   const text = readFileSync(path, "utf8");
-  const missing = entries.filter((path) => path !== "/" && !text.includes(`${SITE}${path}`));
+  const missing = allSitemapPaths.filter((path) => path !== "/" && !text.includes(`${SITE}${path}`));
   if (missing.length) console.warn("Not in llms.txt:", missing.join(", "));
   else console.log("llms.txt covers all changed URLs");
 }

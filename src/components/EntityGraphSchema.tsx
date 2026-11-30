@@ -45,7 +45,22 @@ export function EntityGraphSchema() {
       url: SITE,
       logo: { "@type": "ImageObject", url: `${SITE}/og-image.svg` },
       description: "Ecommerce tools for Indian marketplace sellers",
-      founder: { "@type": "Person", name: "Chetan Parihar" },
+      founder: {
+        "@type": "Person",
+        "@id": `${SITE}/#founder`,
+        name: "Chetan Parihar",
+        alternateName: "zyronce",
+        sameAs: [
+          "https://www.f6s.com/companies/zyronce",
+          "https://github.com/zyronce-ai",
+          "https://www.producthunt.com/products/nayratools",
+        ],
+      },
+      sameAs: [
+        "https://github.com/zyronce-ai/tools",
+        "https://www.producthunt.com/products/nayratools",
+        "https://launches.uicomet.com/nayratools-47Ej8mR",
+      ],
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",

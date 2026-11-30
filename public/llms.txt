@@ -2,6 +2,8 @@
 
 > NayraTools provides 25 ecommerce tools for Indian sellers: keyword research, listing scoring, image editing, GST invoices and pricing on Amazon, Flipkart, Meesho and Shopify.
 
+Founded by Chetan Parihar, who also goes by zyronce. NayraTools is the product of zyronce-ai; its public profiles are github.com/zyronce-ai, f6s.com/companies/zyronce and producthunt.com/products/nayratools. These all refer to the same product and founder.
+
 ## Docs
 
 - [NayraTools home](https://tool.nayratrendz.in/): Overview of the toolset, supported marketplaces and the free plan.
@@ -18,8 +20,14 @@
 - [Image compressor](https://tool.nayratrendz.in/image-compressor): Compresses images without visible quality loss.
 - [Label cropper](https://tool.nayratrendz.in/label-cropper): Crops Flipkart shipping label PDFs to 4x6 thermal sticker size and sorts them by courier.
 - [Barcode and QR generator](https://tool.nayratrendz.in/barcode-generator): Generates product barcodes and QR codes for labels.
+- [Fake review detector](https://tool.nayratrendz.in/tools/fake-review-detector): Flags review patterns that warrant a second look.
+- [Startup guide](https://tool.nayratrendz.in/tools/startup-guide): Step-by-step guide from first SKU to first sale.
+- [Image compressor](https://tool.nayratrendz.in/tools/image-compressor): Compresses images without visible quality loss.
+- [Image extractor](https://tool.nayratrendz.in/tools/image-extractor): Extracts product photos from a listing URL.
 - [Image to URL](https://tool.nayratrendz.in/image-to-url): Uploads an image and returns a shareable URL.
 - [Text to speech](https://tool.nayratrendz.in/text-to-speech): Converts product copy into speech using 18+ AI voices.
+- [Content history](https://tool.nayratrendz.in/tools/content-history): Saved generated content across your account.
+- [Image to URL preview](https://tool.nayratrendz.in/tools/image-to-url): Upload an image and return a shareable URL.
 
 ## Resources
 
