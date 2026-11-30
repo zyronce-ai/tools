@@ -72,6 +72,20 @@ Each tool has a public, answer-first page that AI systems can cite without login
 - [Label Cropper](https://tool.nayratrendz.in/tools/label-cropper) — Flipkart PDFs to 4x6 thermal stickers, sorted by courier.
 - [Banner Maker](https://tool.nayratrendz.in/tools/banner-maker), [Logo Maker](https://tool.nayratrendz.in/tools/logo-maker), [Barcode/QR](https://tool.nayratrendz.in/tools/barcode-generator), [Text to Speech](https://tool.nayratrendz.in/tools/text-to-speech) and more under `/tools`.
 
+## Seller guides (answer-first)
+
+Each guide targets one seller question and links to the tool that completes it:
+
+- [How to check your Amazon listing score for free](https://tool.nayratrendz.in/guides/amazon-listing-score-check-free) — score out of 100 with ordered title, bullet and image fixes.
+- [Flipkart bulk upload keyword format](https://tool.nayratrendz.in/guides/flipkart-keyword-format-double-colon) — double colon (`::`) separator explained.
+- [GST invoice with HSN codes for sellers](https://tool.nayratrendz.in/guides/gst-invoice-with-hsn-for-sellers) — GSTIN, HSN and the CGST/SGST split.
+- [Crop Flipkart shipping labels to 4x6 thermal](https://tool.nayratrendz.in/guides/flipkart-label-cropper-4x6) — courier-wise batch printing.
+- [Make a product image background pure white](https://tool.nayratrendz.in/guides/product-image-white-background) — local cutout for Amazon and Flipkart.
+- [Amazon backend search terms byte limit](https://tool.nayratrendz.in/guides/amazon-backend-search-terms-byte-limit) — 250 bytes, spaces instead of commas.
+- [Free product keyword research tool for India](https://tool.nayratrendz.in/guides/free-product-keyword-research-tool) — monthly volumes, no card needed.
+- [All seller guides](https://tool.nayratrendz.in/guides) — index of long-tail seller questions.
+
+
 ## Key Facts
 
 - Product: 25 tools on one account, grouped into listings, images, finance and research.

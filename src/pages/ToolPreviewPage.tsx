@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { getToolBySlug, toolCatalog } from "@/lib/tool-catalog";
+import { guideCatalog } from "@/lib/guide-catalog";
 import NotFound from "./NotFound";
 
 /** Public, crawlable tool description. The real tool is behind login; this
@@ -17,6 +18,7 @@ const ToolPreviewPage = () => {
   if (!tool) return <NotFound />;
 
   const related = toolCatalog.filter((t) => t.category === tool.category && t.slug !== tool.slug).slice(0, 3);
+  const guides = guideCatalog.filter((g) => g.toolSlug === tool.slug).slice(0, 4);
   const facts = [
     ["What you get", tool.output],
     ["Who it is for", tool.audience],
@@ -135,6 +137,30 @@ const ToolPreviewPage = () => {
                       className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/50 group-hover:text-primary"
                       strokeWidth={1.5}
                     />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {guides.length > 0 && (
+          <section className="border-b border-border">
+            <div className="mx-auto max-w-[1240px] px-6 py-14">
+              <h2 className="border-b border-border pb-3 text-xs font-medium text-muted-foreground">
+                Guides using this tool
+              </h2>
+              <div className="mt-2 grid gap-x-10 sm:grid-cols-2">
+                {guides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    to={`/guides/${guide.slug}`}
+                    className="group flex items-start justify-between gap-4 border-b border-border/70 py-4"
+                  >
+                    <span className="text-[13px] font-medium leading-snug text-foreground group-hover:text-primary">
+                      {guide.title}
+                    </span>
+                    <ArrowRight className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/50 group-hover:text-primary" strokeWidth={1.5} />
                   </Link>
                 ))}
               </div>

@@ -1,5 +1,6 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
+import { guideCatalog } from "../src/lib/guide-catalog";
 
 const BASE_URL = "https://tool.nayratrendz.in";
 
@@ -65,6 +66,13 @@ const entries: SitemapEntry[] = [
   { path: "/tools/text-to-speech", changefreq: "weekly", priority: "0.6" },
   { path: "/tools/content-history", changefreq: "monthly", priority: "0.4" },
 
+  // Guides: one page per long-tail question (answer-first, static HTML)
+  { path: "/guides", changefreq: "weekly", priority: "0.7" },
+  ...guideCatalog.map((g) => ({
+    path: `/guides/${g.slug}`,
+    changefreq: "weekly" as const,
+    priority: "0.8",
+  })),
 ];
 
 export const allSitemapPaths = entries.map((e) => e.path);
