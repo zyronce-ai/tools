@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, History, Tags, SearchCheck, ClipboardCheck, Search, ShieldAlert, Image, Palette, Eraser, ZoomIn, FileImage, Upload, FileText, Calculator, QrCode, Rocket, Volume2, ImageDown, ChevronDown, Crown, Scissors, Package, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { MessageCircle, History, Tags, SearchCheck, ClipboardCheck, Search, ShieldAlert, Image, Palette, Eraser, ZoomIn, FileImage, Upload, FileText, Calculator, QrCode, Rocket, Volume2, ImageDown, ChevronDown, Crown, Scissors, Package, PanelLeftClose, PanelLeftOpen, Camera } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "react-router-dom";
@@ -33,6 +33,7 @@ const toolGroups: ToolGroup[] = [
     items: [
       { title: "Banner Maker", url: "/banner", icon: Image },
       { title: "Logo Maker", url: "/logo-maker", icon: Palette },
+      { title: "AI Model Photoshoot", url: "/ai-model-photoshoot", icon: Camera },
       { title: "BG Remover", url: "/bg-remover", icon: Eraser },
       { title: "Image Upscaler", url: "/image-upscaler", icon: ZoomIn },
       { title: "Image Compressor", url: "/image-compressor", icon: FileImage },

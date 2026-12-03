@@ -159,6 +159,21 @@ export const toolCatalog: ToolEntry[] = [
     ],
   },
   {
+    slug: "ai-model-photoshoot",
+    name: "AI Model Photoshoot",
+    category: "Images",
+    appPath: "/ai-model-photoshoot",
+    answer: "NayraTools AI Model Photoshoot places your product on an AI-generated model for catalogue and social photos.",
+    detail: "Upload a product photo, choose the product type, model, pose and setting, and get a model photo without booking a shoot.",
+    output: "A downloadable model photo of your product.",
+    audience: "Fashion, jewellery and accessory sellers who need on-model images.",
+    marketplace: "Amazon India, Flipkart, Meesho, Myntra, Instagram",
+    faqs: [
+      { q: "Will the product look the same?", a: "The prompt tells the model to keep the product's colour, print and design. Check the result before uploading, since AI can change small details." },
+      { q: "Are the models real people?", a: "No. The models are AI-generated and do not depict any real person." },
+    ],
+  },
+  {
     slug: "background-remover",
     name: "Product Background Remover",
     category: "Images",

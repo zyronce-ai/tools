@@ -17,6 +17,7 @@ const tools = [
   { name: "Startup Guide", path: "/startup-guide", desc: "Step by step from first SKU to first sale" },
   { name: "Banner Maker", path: "/banner", desc: "Marketplace banners at required sizes" },
   { name: "Logo Maker", path: "/logo-maker", desc: "Store wordmark and mark files" },
+  { name: "AI Model Photoshoot", path: "/ai-model-photoshoot", desc: "Product photos worn or held by an AI model" },
   { name: "Background Remover", path: "/bg-remover", desc: "Removes product image backgrounds locally" },
   { name: "Image Upscaler", path: "/image-upscaler", desc: "Upscales catalogue images to minimum sizes" },
   { name: "Image Compressor", path: "/image-compressor", desc: "Compresses JPG, PNG and WebP" },

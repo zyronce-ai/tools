@@ -33,6 +33,7 @@ const ImageUpscaler = lazy(() => import("./pages/ImageUpscaler"));
 const TextToSpeech = lazy(() => import("./pages/TextToSpeech"));
 const ImageToUrl = lazy(() => import("./pages/ImageToUrl"));
 const LogoMaker = lazy(() => import("./pages/LogoMaker"));
+const AIModelPhotoshoot = lazy(() => import("./pages/AIModelPhotoshoot"));
 const FakeReviewDetector = lazy(() => import("./pages/FakeReviewDetector"));
 const ProductSEO = lazy(() => import("./pages/ProductSEO"));
 const StartupGuide = lazy(() => import("./pages/StartupGuide"));
@@ -113,6 +114,7 @@ const App = () => (
                     <Route path="/text-to-speech" element={<TextToSpeech />} />
                     <Route path="/image-to-url" element={<ImageToUrl />} />
                     <Route path="/logo-maker" element={<LogoMaker />} />
+                    <Route path="/ai-model-photoshoot" element={<AIModelPhotoshoot />} />
                     <Route path="/fake-review-detector" element={<FakeReviewDetector />} />
                     <Route path="/product-seo" element={<ProductSEO />} />
                     <Route path="/startup-guide" element={<StartupGuide />} />

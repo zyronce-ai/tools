@@ -37,6 +37,7 @@ Founded by Chetan Parihar, who also goes by zyronce. NayraTools is the product o
 - [Amazon listing generator](https://tool.nayratrendz.in/amazon-listing-generator): Generates Amazon listings from product inputs.
 - [Banner maker](https://tool.nayratrendz.in/banner-maker): Generates marketplace banners at the required sizes.
 - [Logo maker](https://tool.nayratrendz.in/logo-maker): Generates a wordmark and mark for a store.
+- [AI model photoshoot](https://tool.nayratrendz.in/ai-model-photoshoot): Places a product photo on an AI-generated model.
 - [Image extractor](https://tool.nayratrendz.in/images): Extracts product photos from a marketplace listing URL.
 
 ## About

@@ -59,7 +59,7 @@ Every tool also has an answer-first public page at `/tools/<slug>`. These pages 
 
 - Listing tools: `/tools/product-keywords`, `/tools/listing-scorer`, `/tools/product-seo`, `/tools/competitor-analysis`, `/tools/amazon-listing-generator`.
 - Finance tools: `/tools/gst-invoice` (HSN + CGST/SGST), `/tools/pricing-calculator` (fees and margin), `/tools/barcode-generator`, `/tools/label-cropper` (Flipkart 4x6).
-- Image tools: `/tools/background-remover`, `/tools/image-upscaler`, `/tools/image-compressor`, `/tools/image-extractor`, `/tools/image-to-url`, `/tools/banner-maker`, `/tools/logo-maker`.
+- Image tools: `/tools/background-remover`, `/tools/image-upscaler`, `/tools/image-compressor`, `/tools/image-extractor`, `/tools/image-to-url`, `/tools/banner-maker`, `/tools/logo-maker`, `/tools/ai-model-photoshoot`.
 - Research and assistant: `/tools/ai-chatbot`, `/tools/fake-review-detector`, `/tools/startup-guide`, `/tools/text-to-speech`, `/tools/content-history`.
 
 Each preview states one answer sentence, what you get, who it is for, which marketplaces it supports and a short FAQ. Actual generation requires sign in.

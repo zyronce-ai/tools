@@ -20,6 +20,7 @@ const toolUrlMap: Record<string, string> = {
   "Banner Maker": "/tools/banner-maker",
   "Logo Maker": "/tools/logo-maker",
   "BG Remover": "/tools/background-remover",
+  "AI Model Photoshoot": "/tools/ai-model-photoshoot",
   "Image Upscaler": "/tools/image-upscaler",
   "Image Compressor": "/tools/image-compressor",
   "Image Extractor": "/tools/image-extractor",
@@ -50,6 +51,7 @@ const categories = [
     tools: [
       { name: "Banner Maker", desc: "Marketplace banners at the right sizes" },
       { name: "Logo Maker", desc: "Wordmark and mark files for your store" },
+      { name: "AI Model Photoshoot", desc: "Your product on an AI model, no shoot needed" },
       { name: "BG Remover", desc: "Clean white backgrounds for catalogue shots" },
       { name: "Image Upscaler", desc: "Sharpens photos to the platform minimum" },
       { name: "Image Extractor", desc: "Pulls product photos from a listing URL" },

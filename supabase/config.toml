@@ -46,6 +46,9 @@ verify_jwt = false
 [functions.bg-remover]
 verify_jwt = false
 
+[functions.ai-model-photoshoot]
+verify_jwt = false
+
 [functions.listing-scorer]
 verify_jwt = false
 
