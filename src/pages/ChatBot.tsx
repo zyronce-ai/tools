@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Loader2, Bot, User, Plus, Trash2, MessageCircle, ImagePlus, X, Copy, Check, Package, IndianRupee, Trophy, ImageIcon } from "lucide-react";
+import { Send, Loader2, Bot, User, Plus, Trash2, MessageCircle, ImagePlus, X, Copy, Check, Package, IndianRupee, Trophy, ImageIcon, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ChatMessage, Conversation, getConversations, saveConversation, deleteConversation } from "@/lib/content-store";
 import { streamFromEdge } from "@/lib/ai-stream";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,6 +19,34 @@ function extractText(content: string | any[]): string {
   return text;
 }
 function generateTitle(msg: string) { return msg.length > 30 ? msg.slice(0, 30) + "…" : msg; }
+
+// In-app paths the bot is allowed to link to. Keep in sync with the tool list in supabase/functions/chat/index.ts.
+const INTERNAL_PATHS = new Set([
+  "/amazon-listing-generator", "/keywords", "/listing-scorer", "/product-seo", "/competitor", "/fake-review-detector",
+  "/ai-model-photoshoot", "/bg-remover", "/image-upscaler", "/image-compressor", "/banner", "/logo-maker", "/images", "/image-to-url",
+  "/invoice", "/pricing-calculator", "/barcode-generator", "/label-cropper",
+  "/startup-guide", "/text-to-speech", "/history", "/pricing", "/profile", "/chat",
+]);
+
+function ChatLink({ href, children }: { href?: string; children?: React.ReactNode }) {
+  if (!href) return <span>{children}</span>;
+  let url: URL;
+  try { url = new URL(href, window.location.origin); } catch { return <span>{children}</span>; }
+  if (url.origin === window.location.origin) {
+    if (!INTERNAL_PATHS.has(url.pathname)) return <span>{children}</span>;
+    return (
+      <Link
+        to={url.pathname + url.search}
+        className="not-prose mx-0.5 inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/5 px-2 py-0.5 text-[13px] font-medium text-primary no-underline transition-colors hover:bg-primary/10"
+      >
+        {children}
+        <ArrowRight className="h-3 w-3" strokeWidth={2} />
+      </Link>
+    );
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return <span>{children}</span>;
+  return <a href={url.href} target="_blank" rel="noopener noreferrer nofollow">{children}</a>;
+}
 
 const quickActions = [
   { icon: Package, label: "Write listing" },
@@ -258,7 +287,7 @@ export default function ChatBot() {
                     )}>
                       {msg.role === "assistant" ? (
                         <div className="prose prose-sm max-w-none prose-p:text-foreground/85 prose-p:leading-relaxed prose-headings:text-foreground prose-strong:text-foreground prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:text-foreground prose-pre:border prose-pre:border-border prose-pre:bg-secondary prose-a:text-primary">
-                          <ReactMarkdown>{msg.content as string}</ReactMarkdown>
+                          <ReactMarkdown components={{ a: ({ href, children }) => <ChatLink href={href}>{children}</ChatLink> }}>{msg.content as string}</ReactMarkdown>
                         </div>
                       ) : (
                         <div>{renderMessageContent(msg.content)}</div>
