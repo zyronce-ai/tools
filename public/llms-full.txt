@@ -19,7 +19,7 @@ Founded by Chetan Parihar (also known as zyronce). NayraTools is built by zyronc
 
 ## Images and files
 
-- [Background remover](https://tool.nayratrendz.in/bg-remover) — Removes product image backgrounds locally using @imgly/background-removal. Four outputs: pure white, soft gradient, lifestyle and transparent cutout.
+- [Background remover](https://tool.nayratrendz.in/bg-remover) — Removes product image backgrounds locally using @imgly/background-removal. Backgrounds: transparent, colour, gradient, blurred original or a custom image. Exports at original, 1:1 or 4:5 size, with batch download.
 - [Image upscaler](https://tool.nayratrendz.in/image-upscaler) — Upscales catalogue photos with a local TFJS/ONNX model to meet marketplace minimum dimensions.
 - [Image compressor](https://tool.nayratrendz.in/image-compressor) — Compresses JPG, PNG and WebP files through canvas with a visible reduction percentage.
 - [Banner maker](https://tool.nayratrendz.in/banner-maker) — Generates promotional banners at the required pixel sizes for each marketplace and downloads the exact-size PNG.

@@ -90,7 +90,7 @@ export const guideCatalog: GuideEntry[] = [
     keyword: "product image white background marketplace",
     title: "How to make a product image background pure white",
     answer: "Marketplaces such as Amazon and Flipkart expect a pure white background on catalogue images. NayraTools Background Remover cuts out the product locally in your browser and composites it onto white with one click.",
-    detail: "White background images are processed entirely in the browser, so no product photo is uploaded to a server. You can also choose a soft gradient, a lifestyle setting or a transparent cutout for other uses.",
+    detail: "White background images are processed entirely in the browser, so no product photo is uploaded to a server. You can also choose a colour, gradient, blurred or custom image background, or a transparent cutout.",
     steps: [
       "Open Background Remover and upload a product photo.",
       "Select Pure White as the background type.",

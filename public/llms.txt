@@ -15,7 +15,7 @@ Founded by Chetan Parihar, who also goes by zyronce. NayraTools is the product o
 - [AI chatbot](https://tool.nayratrendz.in/chat): Ecommerce assistant for listing, GST and pricing questions in English, Hindi and Hinglish.
 - [GST invoice](https://tool.nayratrendz.in/invoice): GST-compliant invoice generator with HSN codes and CGST/SGST split, ready to print.
 - [Pricing calculator](https://tool.nayratrendz.in/pricing-calculator): Calculator for platform commission, shipping, GST and profit margin per unit.
-- [Background remover](https://tool.nayratrendz.in/bg-remover): Removes product image backgrounds in the browser; white, gradient, transparent and lifestyle options.
+- [Background remover](https://tool.nayratrendz.in/bg-remover): Removes product image backgrounds in the browser; transparent, colour, gradient, blur or custom backgrounds, marketplace sizes and batch export.
 - [Image upscaler](https://tool.nayratrendz.in/image-upscaler): Upscales catalogue images to marketplace minimums with a local model.
 - [Image compressor](https://tool.nayratrendz.in/image-compressor): Compresses images without visible quality loss.
 - [Label cropper](https://tool.nayratrendz.in/label-cropper): Crops Flipkart shipping label PDFs to 4x6 thermal sticker size and sorts them by courier.
@@ -68,7 +68,7 @@ Each tool has a public, answer-first page that AI systems can cite without login
 - [Amazon Listing Generator](https://tool.nayratrendz.in/tools/amazon-listing-generator) — Title, bullets, description and search terms.
 - [GST Invoice](https://tool.nayratrendz.in/tools/gst-invoice) — HSN codes and CGST/SGST split, print ready.
 - [Pricing Calculator](https://tool.nayratrendz.in/tools/pricing-calculator) — Commission, shipping, GST and margin per unit.
-- [Background Remover](https://tool.nayratrendz.in/tools/background-remover) — Local cutout; white, gradient, transparent or lifestyle.
+- [Background Remover](https://tool.nayratrendz.in/tools/background-remover) — Local cutout; transparent, colour, gradient, blur or custom background.
 - [Image Upscaler](https://tool.nayratrendz.in/tools/image-upscaler) — Local upscaling to marketplace minimum sizes.
 - [Label Cropper](https://tool.nayratrendz.in/tools/label-cropper) — Flipkart PDFs to 4x6 thermal stickers, sorted by courier.
 - [Banner Maker](https://tool.nayratrendz.in/tools/banner-maker), [Logo Maker](https://tool.nayratrendz.in/tools/logo-maker), [Barcode/QR](https://tool.nayratrendz.in/tools/barcode-generator), [Text to Speech](https://tool.nayratrendz.in/tools/text-to-speech) and more under `/tools`.

@@ -178,13 +178,13 @@ export const toolCatalog: ToolEntry[] = [
     name: "Product Background Remover",
     category: "Images",
     appPath: "/bg-remover",
-    answer: "NayraTools Background Remover removes product photo backgrounds locally, with white, gradient, transparent and lifestyle options.",
-    detail: "The white, gradient and transparent options run in your browser using a local segmentation model. Lifestyle backgrounds use the hosted generator.",
+    answer: "NayraTools Background Remover removes product photo backgrounds in the browser, with transparent, colour, gradient, blur and custom image backgrounds.",
+    detail: "Everything runs in your browser with a local segmentation model, using the GPU when available. Batch up to 20 images, export at 1:1 or 4:5 marketplace sizes with auto-centring, padding and a soft shadow.",
     output: "A clean catalogue image ready to download.",
     audience: "Sellers preparing product photos for upload.",
     marketplace: "All marketplaces",
     faqs: [
-      { q: "Does my image leave the browser?", a: "For white, gradient and transparent cutouts, no. The segmentation runs locally in your browser." },
+      { q: "Does my image leave the browser?", a: "No. The segmentation runs locally in your browser for every option." },
     ],
   },
   {
