@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import { useAuth } from "@/hooks/useAuth";
 import { signInWithGoogle } from "@/lib/firebase";
@@ -10,18 +10,22 @@ import { BrandLogo } from "@/components/BrandMark";
 const Login = () => {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
+  const [params] = useSearchParams();
+  // Only allow same-site paths, never a full URL, so ?next= can't redirect off-site.
+  const nextRaw = params.get("next") || "";
+  const next = /^\/(?!\/)[\w\-/?=&#.%]*$/.test(nextRaw) ? nextRaw : "/chat";
 
   useEffect(() => {
     if (!authLoading && user) {
-      navigate("/chat", { replace: true });
+      navigate(next, { replace: true });
     }
-  }, [authLoading, user, navigate]);
+  }, [authLoading, user, navigate, next]);
 
   const handleGoogleLogin = async () => {
     try {
       await signInWithGoogle();
       toast.success("Signed in");
-      navigate("/chat");
+      navigate(next);
     } catch (error: any) {
       console.error("Login error:", error);
       toast.error(error?.message || "Google sign in failed");
@@ -83,7 +87,7 @@ const Login = () => {
 
             <dl className="mt-8 space-y-2.5 border-t border-border pt-6">
               {[
-                ["Free plan", "Chatbot, keywords and basic image tools"],
+                ["Free plan", "50 credits a month, browser tools unlimited"],
                 ["No card", "Paid plans only raise the monthly limit"],
                 ["Your files", "Keywords and invoices stay on your account"],
               ].map(([term, desc]) => (

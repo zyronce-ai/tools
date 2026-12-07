@@ -1,3 +1,4 @@
+import { edgeJson } from "@/lib/edge";
 import { useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { Camera, Download, Loader2, Upload } from "lucide-react";
@@ -6,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import ToolLoadingOverlay from "@/components/ToolLoadingOverlay";
 import { SEO } from "@/components/SEO";
 
@@ -120,10 +120,7 @@ export default function AIModelPhotoshoot() {
     if (!productImage) { toast({ title: "Upload a product photo first", variant: "destructive" }); return; }
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("ai-model-photoshoot", {
-        body: { imageBase64: productImage, productType, gender, age, build, pose, setting },
-      });
-      if (error) throw new Error(error.message || "Photoshoot failed");
+      const data = await edgeJson("ai-model-photoshoot", { imageBase64: productImage, productType, gender, age, build, pose, setting });
       if (data?.error) throw new Error(data.error);
       const imageUrl = data?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
       if (!imageUrl) throw new Error("No image came back, please try again");

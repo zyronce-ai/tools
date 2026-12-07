@@ -1,6 +1,6 @@
+import { edgeJson } from "@/lib/edge";
 import { useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,8 +23,7 @@ const ImageExtractor = () => {
     if (!url.trim() || loading) return;
     setLoading(true); setResult(null);
     try {
-      const { data, error } = await supabase.functions.invoke("extract-images", { body: { url: url.trim() } });
-      if (error) throw error;
+      const data = await edgeJson("extract-images", { url: url.trim() });
       if (!data.success) throw new Error(data.error);
       setResult(data);
       toast({ title: `${data.totalFound} images & ${data.totalVideos || 0} videos found! ` });

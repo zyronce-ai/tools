@@ -1,7 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { callAI, corsHeaders, handleAIError, handleResponseErrors } from "../_shared/ai-call.ts";
 
-serve(async (req) => {
+serve(withGuard("product-keywords", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -113,4 +114,4 @@ Generate PRO-LEVEL, marketplace-ready keywords and a HIGH-CONVERTING description
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

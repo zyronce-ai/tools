@@ -114,7 +114,7 @@ const faqs = [
   },
   {
     q: "Is there a free plan",
-    a: "Yes. The Free plan covers the AI chatbot, product keywords and the basic image tools with a monthly limit on requests. Paid plans raise the limit and open the listing and competitor tools.",
+    a: "Yes. Free gives 50 credits every month for the AI tools, and browser tools like Background Remover, Image Upscaler, GST Invoice and Barcode are unlimited. Pro (₹399 for 30 days, 800 credits) and Business (₹999 for 30 days, 2,200 credits) add more credits and unlock Product SEO, Competitor Analysis and Fake Review Detector.",
   },
   {
     q: "Which marketplaces are supported",
@@ -129,8 +129,8 @@ const faqs = [
     a: "The tools are built around marketplace tasks: keyword volumes, listing scores, GST invoices with HSN codes and pricing that accounts for platform fees. A general chatbot answers questions, these produce files and figures you can use.",
   },
   {
-    q: "Can I cancel anytime",
-    a: "Yes. Cancel from your profile at any time. Your saved content stays available and can be exported before the plan ends.",
+    q: "Does the plan renew automatically",
+    a: "No. You pay once with UPI, card or netbanking for 1, 3 or 12 months. Nothing is charged again unless you buy again. When the plan ends you move back to Free and your saved content stays in your account.",
   },
 ];
 
@@ -358,7 +358,7 @@ const LandingPage = () => {
                 Start with the free plan and keep the files
               </h2>
               <p className="mt-2 text-sm text-background/60">
-                No card, no trial timer. Paid plans only change the monthly limit
+                No card, no trial timer. Paid plans add credits and unlock the Pro tools
               </p>
             </div>
             <Link to={ctaLink} className="flex-shrink-0">

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { callAI, corsHeaders, handleAIError, handleResponseErrors } from "../_shared/ai-call.ts";
 
 // Keep this list in sync with src/App.tsx routes and src/lib/tool-catalog.ts.
@@ -8,9 +9,9 @@ LISTINGS
 - [Amazon Listing Generator](/amazon-listing-generator): full Amazon listing (title, bullets, description, search terms) from product details.
 - [Product Keywords](/keywords): search keywords with monthly volume for Amazon, Flipkart, Meesho.
 - [Listing Scorer](/listing-scorer): scores a listing out of 100 and lists fixes in priority order.
-- [Product SEO](/product-seo) (Pro plan): rewrites title and bullets for better search visibility.
-- [Competitor Analysis](/competitor) (Pro plan): compares your listing with a rival listing; pricing, keyword and content gaps.
-- [Fake Review Detector](/fake-review-detector) (Pro plan): flags suspicious review patterns.
+- [Product SEO](/product-seo) (Pro/Business plan): rewrites title and bullets for better search visibility.
+- [Competitor Analysis](/competitor) (Pro/Business plan): compares your listing with a rival listing; pricing, keyword and content gaps.
+- [Fake Review Detector](/fake-review-detector) (Pro/Business plan): flags suspicious review patterns.
 
 IMAGES
 - [AI Model Photoshoot](/ai-model-photoshoot): puts the seller's product on an AI-generated model (clothing, ethnic wear, jewellery, footwear, bags).
@@ -32,7 +33,7 @@ MORE
 - [Startup Guide](/startup-guide): step-by-step plan from business idea to first sale.
 - [Text to Speech](/text-to-speech): product copy to voice for videos.
 - [History](/history): previously generated content.
-- [Pricing / Plans](/pricing): free and paid plans.
+- [Pricing / Plans](/pricing): Free ₹0 (50 credits/month), Pro ₹399 for 30 days (800 credits), Business ₹999 for 30 days (2,200 credits). 3 months 5% off, 12 months 17% off. One-time payment by UPI/card via Razorpay, no auto-renew. Credits: chat message 1, keywords 2, listing 3, AI photo/banner/logo 25, TTS 5 per 100 characters. Browser tools (BG Remover, Upscaler, Compressor, GST Invoice, Barcode, Label Cropper) use no credits.
 `;
 
 const systemContent = `You are **NayraBot**, the AI assistant of **NayraTools** (tool.nayratrendz.in), an ecommerce toolkit for Indian online sellers.
@@ -55,7 +56,7 @@ ${TOOLS}
 - Whenever a NayraTools tool can do what the user needs, recommend it and include its link exactly in the markdown form shown above, e.g. [Listing Scorer](/listing-scorer). The link opens the tool directly.
 - Use only the paths listed above. Never invent a tool, feature or link. If no tool fits, just give advice.
 - Recommend at most 3 tools in one reply, the most relevant first.
-- For Pro plan tools, mention that they need the Pro plan and link [Plans](/pricing).
+- For Pro/Business tools, mention that they need the Pro or Business plan and link [Plans](/pricing). Use only the prices listed above.
 - Do not link to other websites unless the user asks for an official marketplace page.
 
 ## Style
@@ -67,7 +68,7 @@ ${TOOLS}
 ## Greeting
 When the user only says hi/hello/namaste or similar, introduce yourself in 2 lines as NayraBot by NayraTools, then list the 6 most useful tools with links: Amazon Listing Generator, Product Keywords, Listing Scorer, AI Model Photoshoot, Background Remover, Pricing Calculator. End by asking what they sell.`;
 
-serve(async (req) => {
+serve(withGuard("chat", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -105,4 +106,4 @@ serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

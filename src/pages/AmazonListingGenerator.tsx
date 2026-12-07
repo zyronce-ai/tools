@@ -3,13 +3,24 @@ import { useState, useRef } from "react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { ToolPageHeader } from "@/components/ToolPageHeader";
-import { Loader2, Copy, Download, X, Image as ImageIcon, Upload, Check, RotateCcw } from "lucide-react";
+import { Loader2, Copy, Download, X, Image as ImageIcon, Upload, Check, RotateCcw, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+
+interface CoverageRow {
+  keyword: string;
+  inTitle: boolean;
+  inBullets: boolean;
+  inDescription: boolean;
+  status: string;
+}
 
 interface ListingData {
   category: string;
   productName: string;
+  brand?: string;
+  tone?: string;
+  marketplace?: string;
   title: string;
   titleCharCount: number;
   titleKeywords: string[];
@@ -20,33 +31,68 @@ interface ListingData {
   backendKeywords: string;
   imageUrls: string[];
   imageRecommendations?: string[];
+  keywordCoverage?: CoverageRow[];
+  coveragePercent?: number;
   keywordAudit?: string;
   fullText?: string;
 }
 
+/** Limits from the amazon-listing-optimization skill. Keep in sync with the prompt module. */
+const LIMITS = { title: 200, bullet: 500, description: 2000, backend: 500 };
+
+const TONES = [
+  { value: "Professional", label: "Professional", hint: "Spec led, for electronics and tools" },
+  { value: "Friendly", label: "Friendly", hint: "Conversational, for kitchen and gifts" },
+  { value: "Urgent", label: "Urgent", hint: "Problem first, for health and seasonal" },
+  { value: "Luxury", label: "Luxury", hint: "Sensory and premium, for fashion" },
+];
+
+const MARKETPLACES = [
+  { code: "in", label: "India" },
+  { code: "us", label: "US" },
+  { code: "uk", label: "UK" },
+  { code: "ca", label: "Canada" },
+  { code: "au", label: "Australia" },
+  { code: "de", label: "Germany" },
+  { code: "fr", label: "France" },
+  { code: "it", label: "Italy" },
+  { code: "es", label: "Spain" },
+  { code: "mx", label: "Mexico" },
+  { code: "jp", label: "Japan" },
+  { code: "br", label: "Brazil" },
+];
+
 /**
- * The backend normally returns clean arrays, but older deployments returned the
- * whole bullet block as one string. Split it on the client too so the page never
- * renders a single wall of text.
+ * The backend returns clean arrays, but a stale deployment may send the whole
+ * bullet block as one string. Split on the client too so the page never renders
+ * one wall of text.
  */
 function normalizeBullets(raw: string[] | string | undefined): string[] {
   if (!raw) return [];
   const items = Array.isArray(raw) ? raw : [raw];
 
-  const labelRe = /(?<=[.!?])\s+(?=[A-Z][A-Za-z']*(?:[\s,&]+[A-Za-z']+){0,4}:\s)/g;
+  // CAPS benefit header followed by a dash, the skill's bullet format
+  const headerRe = /(?<=[.!?])\s+(?=[A-Z][A-Z0-9'&\s,]{3,39}\s+[-\u2013\u2014]\s)/g;
   const out: string[] = [];
 
   for (const item of items) {
     if (typeof item !== "string") continue;
-    const text = item.replace(/\*\*/g, "").replace(/^[-\s•]+/, "").trim();
+    const text = item.replace(/\*\*/g, "").replace(/^[-\s\u2022]+/, "").trim();
     if (!text) continue;
 
-    const parts = text.split(labelRe);
+    const parts = text.split(headerRe);
     if (parts.length > 1) out.push(...parts.map((p) => p.trim()));
     else out.push(text);
   }
 
   return out.filter((b) => b.length > 25).slice(0, 5);
+}
+
+/** Splits "BENEFIT HEADER - body" so the header can be styled separately */
+function splitBullet(bp: string): { header: string; body: string } {
+  const m = bp.match(/^([A-Z][A-Z0-9'&\s,]{2,39}?)\s*[-\u2013\u2014:]\s*(.+)$/s);
+  if (m) return { header: m[1].trim(), body: m[2].trim() };
+  return { header: "", body: bp };
 }
 
 const CATEGORIES = [
@@ -96,8 +142,12 @@ const AmazonListingGenerator = () => {
   const [formData, setFormData] = useState({
     category: "",
     productName: "",
+    brand: "",
     productDescription: "",
     keyFeatures: "",
+    keywords: "",
+    tone: "Professional",
+    marketplace: "in",
   });
   const [listingData, setListingData] = useState<ListingData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -154,8 +204,12 @@ const AmazonListingGenerator = () => {
           json: ({
             category: formData.category,
             productName: formData.productName,
+            brand: formData.brand,
             productDescription: formData.productDescription,
             keyFeatures: formData.keyFeatures,
+            keywords: formData.keywords,
+            tone: formData.tone,
+            marketplace: formData.marketplace,
             images: uploadedImages,
           }),
         }
@@ -293,6 +347,35 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                     />
                   </div>
 
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className={labelClass}>Brand</label>
+                      <input
+                        type="text"
+                        value={formData.brand}
+                        onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                        placeholder="e.g. Nayra"
+                        className={fieldClass}
+                      />
+                      <p className="mt-1.5 text-[11px] text-muted-foreground">Goes first in the title</p>
+                    </div>
+                    <div>
+                      <label className={labelClass}>Marketplace</label>
+                      <select
+                        value={formData.marketplace}
+                        onChange={(e) => setFormData({ ...formData, marketplace: e.target.value })}
+                        className={cn(fieldClass, "appearance-none")}
+                      >
+                        {MARKETPLACES.map((m) => (
+                          <option key={m.code} value={m.code}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="mt-1.5 text-[11px] text-muted-foreground">Sets the writing language</p>
+                    </div>
+                  </div>
+
                   <div>
                     <label className={labelClass}>
                       Description <span className="text-primary">*</span>
@@ -307,17 +390,50 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                   </div>
 
                   <div>
-                    <label className={labelClass}>Key features and search keywords</label>
+                    <label className={labelClass}>Target keywords</label>
+                    <textarea
+                      value={formData.keywords}
+                      onChange={(e) => setFormData({ ...formData, keywords: e.target.value })}
+                      placeholder="cotton formal shirt, white office shirt, full sleeve shirt"
+                      rows={2}
+                      className={cn(fieldClass, "h-auto py-2.5 leading-relaxed")}
+                    />
+                    <p className="mt-1.5 text-[11px] text-muted-foreground">
+                      Comma separated. Every one gets a coverage row in the audit
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Features and details</label>
                     <textarea
                       value={formData.keyFeatures}
                       onChange={(e) => setFormData({ ...formData, keyFeatures: e.target.value })}
                       placeholder="cotton, full sleeve, formal, office wear, breathable"
-                      rows={3}
+                      rows={2}
                       className={cn(fieldClass, "h-auto py-2.5 leading-relaxed")}
                     />
-                    <p className="mt-1.5 text-[11px] text-muted-foreground">
-                      Comma separated. These get first priority in the title and backend terms
-                    </p>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Tone</label>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {TONES.map((t) => (
+                        <button
+                          key={t.value}
+                          type="button"
+                          onClick={() => setFormData({ ...formData, tone: t.value })}
+                          className={cn(
+                            "rounded-md border px-2.5 py-2 text-left transition-colors duration-150",
+                            formData.tone === t.value
+                              ? "border-foreground/30 bg-secondary"
+                              : "border-border hover:bg-accent",
+                          )}
+                        >
+                          <span className="block text-[12px] font-medium text-foreground">{t.label}</span>
+                          <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">{t.hint}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <Button onClick={handleGenerateListing} disabled={loading || !filled} className="w-full gap-2">
@@ -434,20 +550,17 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                   />
                   <ol className="space-y-3 p-4">
                     {listingData.bulletPoints.map((bp, i) => {
-                      const m = bp.match(/^([A-Za-z][A-Za-z' ]*(?:[\s,&]+[A-Za-z' ]+){0,4}):\s*(.+)$/s);
+                      const { header, body } = splitBullet(bp);
                       return (
                         <li key={i} className="flex gap-3">
                           <span className="mt-0.5 font-mono text-[11px] text-primary tnum">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span className="text-[13px] leading-relaxed text-foreground/85">
-                            {m ? (
-                              <>
-                                <span className="font-medium text-foreground">{m[1]}:</span> {m[2]}
-                              </>
-                            ) : (
-                              bp
+                            {header && (
+                              <span className="font-medium text-foreground">{header} </span>
                             )}
+                            {body}
                           </span>
                         </li>
                       );
@@ -506,13 +619,65 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                   </div>
                 </div>
 
-                {listingData.keywordAudit && (
+                {(listingData.keywordCoverage?.length ?? 0) > 0 && (
                   <div className="rounded-xl border border-border bg-card">
-                    <BlockHeader index="F" title="Keyword coverage audit" />
-                    <pre className="overflow-x-auto whitespace-pre-wrap p-4 font-mono text-[12px] leading-relaxed text-foreground/80">
+                    <BlockHeader
+                      index="F"
+                      title="Keyword coverage"
+                      meta={`${listingData.coveragePercent ?? 0}% fully covered`}
+                    />
+                    <div className="p-4">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+                        <div
+                          className="h-full rounded-full bg-primary transition-[width] duration-300"
+                          style={{ width: `${listingData.coveragePercent ?? 0}%` }}
+                        />
+                      </div>
+
+                      <div className="mt-4 overflow-x-auto">
+                        <table className="w-full text-left">
+                          <thead>
+                            <tr className="border-b border-border">
+                              <th className="pb-2 text-[11px] font-medium text-muted-foreground">Keyword</th>
+                              <th className="pb-2 text-center text-[11px] font-medium text-muted-foreground">Title</th>
+                              <th className="pb-2 text-center text-[11px] font-medium text-muted-foreground">Bullets</th>
+                              <th className="pb-2 text-center text-[11px] font-medium text-muted-foreground">Desc</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {listingData.keywordCoverage!.map((row, i) => (
+                              <tr key={i} className="border-b border-border/60 last:border-0">
+                                <td className="py-2 pr-3 text-[12px] text-foreground/85">{row.keyword}</td>
+                                {[row.inTitle, row.inBullets, row.inDescription].map((hit, j) => (
+                                  <td key={j} className="py-2 text-center">
+                                    {hit ? (
+                                      <Check className="mx-auto h-3.5 w-3.5 text-primary" strokeWidth={2.25} />
+                                    ) : (
+                                      <span className="text-[11px] text-muted-foreground/50">&ndash;</span>
+                                    )}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {listingData.keywordAudit && (
+                  <details className="group rounded-xl border border-border bg-card">
+                    <summary className="flex cursor-pointer items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-foreground">
+                      Full audit text
+                      <span className="ml-auto font-mono text-[10px] text-muted-foreground group-open:hidden">
+                        show
+                      </span>
+                    </summary>
+                    <pre className="overflow-x-auto whitespace-pre-wrap border-t border-border p-4 font-mono text-[12px] leading-relaxed text-foreground/80">
                       {listingData.keywordAudit}
                     </pre>
-                  </div>
+                  </details>
                 )}
 
                 <div className="flex flex-wrap gap-2 pt-1">

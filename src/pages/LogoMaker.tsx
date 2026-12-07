@@ -1,3 +1,4 @@
+import { edgeFetch } from "@/lib/edge";
 import { useState } from "react";
 
 import { SEO } from "@/components/SEO";
@@ -60,13 +61,8 @@ export default function LogoMaker() {
     setLoading(true);
     setLogoUrl("");
     try {
-      const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/logo-maker`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({
+      const resp = await edgeFetch("logo-maker", {
+        json: ({
           brandName,
           industry,
           style,

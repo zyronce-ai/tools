@@ -1,3 +1,4 @@
+import { edgeFetch } from "@/lib/edge";
 import { useState, useRef } from "react";
 import { SEO } from "@/components/SEO";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,7 +9,6 @@ import { Loader2, UploadCloud, FileText, Trash2, CheckCircle2 } from "lucide-rea
 import { useToast } from "@/hooks/use-toast";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export default function LabelCropper() {
   const { toast } = useToast();
@@ -80,11 +80,7 @@ export default function LabelCropper() {
       form.append("crop_top", String(cropTop));
       form.append("crop_bottom", String(cropBottom));
 
-      const resp = await fetch(`${SUPABASE_URL}/functions/v1/label-cropper`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${SUPABASE_KEY}` },
-        body: form,
-      });
+      const resp = await edgeFetch("label-cropper", { body: form });
 
       if (!resp.ok) {
         let errMsg = `Request failed (${resp.status})`;

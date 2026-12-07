@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { UserProfileDropdown } from "@/components/UserProfileDropdown";
 import { Search, Crown, Menu, Sun, Moon } from "lucide-react";
 import { PricingModal } from "@/components/PricingModal";
+import type { UpgradeDetail } from "@/lib/edge";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { useTheme } from "@/components/ThemeProvider";
 import { BrandMark } from "@/components/BrandMark";
@@ -40,6 +41,18 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [pricingOpen, setPricingOpen] = useState(false);
+  const [pricingReason, setPricingReason] = useState<string | null>(null);
+
+  // Any tool that runs out of credits or needs Pro opens the plans popup.
+  useEffect(() => {
+    const onUpgrade = (e: Event) => {
+      const d = (e as CustomEvent<UpgradeDetail>).detail;
+      setPricingReason(d?.message || null);
+      setPricingOpen(true);
+    };
+    window.addEventListener("nayra:upgrade", onUpgrade);
+    return () => window.removeEventListener("nayra:upgrade", onUpgrade);
+  }, []);
   const { theme, toggleTheme } = useTheme();
   const pathSegments = location.pathname.split("/").filter(Boolean);
   const firstSegment = pathSegments[0] || "";
@@ -128,7 +141,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           </div>
         </main>
       </div>
-      <PricingModal open={pricingOpen} onClose={() => setPricingOpen(false)} />
+      <PricingModal open={pricingOpen} reason={pricingReason} onClose={() => { setPricingOpen(false); setPricingReason(null); }} />
     </div>
 
     </>

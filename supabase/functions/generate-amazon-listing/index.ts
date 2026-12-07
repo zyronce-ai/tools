@@ -1,14 +1,18 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { withGuard } from "../_shared/guard.ts";
 import { parseListing } from "./parse.ts";
-
+import { buildListingPrompt, LIMITS, parseKeywords } from "./prompt.ts";
 import { corsHeaders, callAI, callAIImage, handleAIError } from "../_shared/ai-call.ts";
 
 interface ListingRequest {
   category: string;
   productName: string;
+  brand?: string;
   productDescription: string;
   keyFeatures: string;
+  keywords?: string[] | string;
+  tone?: string;
+  marketplace?: string;
   images: string[];
 }
 
@@ -18,7 +22,10 @@ serve(withGuard("generate-amazon-listing", async (req) => {
   }
 
   try {
-    const { category, productName, productDescription, keyFeatures, images } = await req.json() as ListingRequest;
+    const body = await req.json() as ListingRequest;
+    const { category, productName, productDescription, keyFeatures, images } = body;
+    const tone = body.tone || "Professional";
+    const marketplace = body.marketplace || "in";
 
     // If images provided, analyze them with vision API
     let imageAnalysis = "";
@@ -58,92 +65,29 @@ Be specific and detailed.`
       }
     }
 
-    const prompt = `You are an expert Amazon India product listing writer. Create a listing EXACTLY like the reference format below.
-
-PRODUCT INFORMATION:
-Product Name: ${productName}
-Category: ${category}
-Description: ${productDescription}
-Key Features: ${keyFeatures}
-${imageAnalysis ? `\nImage Analysis: ${imageAnalysis}` : ''}
-
-CRITICAL: Use ONLY "${productName}" as the product name - NOT "RajaRam" or any example names.
-
-Generate in this EXACT format:
-
-A. FINAL AMAZON TITLE
-
-${productName} [add key features and keywords to reach 75 characters]
-
-Character Count: 75 characters
-
-Title Keywords Used:
-[5-7 keywords, ONE PER LINE, no bullets, no dashes, no numbering, no bold]
-formal shirt
-white cotton shirt for men
-
-B. 5 AMAZON BULLET POINTS
-Write each bullet on its OWN line, starting with "- " and then "Label: text".
-Never put two bullets on the same line. Never use markdown bold in this section.
-- Fabric & Comfort: [150-200 chars about material, comfort. Heavy keyword integration like "cotton shirt for men", "cotton full sleeve shirt for men"]
-- Formal & Office Ready: [150-200 chars about formal use, office wear. Keywords like "formal shirt for men", "office wear"]
-- Design & Fit: [150-200 chars about design, fit, style details]
-- Versatile For Every Occasion: [150-200 chars about occasions - office, casual, wedding, daily wear]
-- Easy Care, Everyday Value: [150-200 chars about care, sizes, maintenance]
-
-C. AMAZON PRODUCT DESCRIPTION
-
-<strong>${productName}</strong> [opening paragraph 2-3 sentences about who it's for]
-
-<u>Fabric & Comfort</u>
-[4-5 sentences with heavy <strong>keyword</strong> integration. Natural flow.]
-
-<u>Design & Style</u>
-[4-5 sentences about design, colors, style with <strong>keywords</strong>]
-
-<u>Fit Options</u>
-[3-4 sentences about fit types if applicable]
-
-<u>Built for Every Occasion</u>
-[5-6 sentences covering office, casual, wedding, daily, festive wear]
-
-<u>Practical Details</u>
-[3-4 sentences about pockets, care, durability]
-
-<u>Sizes & Pack</u>
-[2-3 sentences about sizes, pack contents]
-
-[Closing line - call to action]
-
-D. BACKEND GENERIC SEARCH TERMS
-[SPACE-SEPARATED keywords, NO semicolons. Max 500 chars]
-man mens stylish office meeting wedding daily wear casual button down formal occasions work everyday value pocket regular slim solid collar
-
-E. 7 SEO IMAGE FILE NAMES
-[brand]-[product]-[feature]-[material].jpg
-[product]-front-view-detail.jpg
-[product]-[key-feature]-closeup.jpg
-[product]-fabric-texture-comfort.jpg
-[product]-fit-style-comparison.jpg
-[product]-occasion-use-lifestyle.jpg
-[product]-size-chart-specifications.jpg
-
-F. COMPLETE KEYWORD COVERAGE AUDIT
-[Create a clean table]
-Supplied Keyword	Used?	Location	Exact / Natural Variation
-[keyword from user input]	YES	Title/Bullet X/Description	Exact
-
-Generate the complete listing now.`;
+    const prompt = buildListingPrompt({
+      category,
+      productName,
+      brand: body.brand,
+      productDescription,
+      keyFeatures,
+      keywords: parseKeywords(body.keywords),
+      tone,
+      marketplace,
+      imageAnalysis,
+    });
 
     const messages = [
       {
         role: "system",
-        content: "You are an expert Amazon India listing writer. Generate detailed, keyword-rich listings in the exact format requested. Follow all formatting requirements precisely."
+        content:
+          "You are an Amazon listing writer working to the amazon-listing-optimization spec. " +
+          "You always return the sections in order, each bullet on its own line, and you never exceed the character limits given.",
       },
       {
         role: "user",
-        content: prompt
-      }
+        content: prompt,
+      },
     ];
 
     const response = await callAI(messages);
@@ -177,24 +121,36 @@ Generate the complete listing now.`;
     console.log("Parsed text length:", fullText.length);
     console.log("First 500 chars:", fullText.substring(0, 500));
 
-    const sections = parseListing(fullText);
+    const sections = parseListing(fullText, { tone, marketplace });
+
+    // Coverage percent, the headline number the skill asks for
+    const coverage = sections.keywordCoverage;
+    const covered = coverage.filter((r) => r.inTitle && r.inBullets && r.inDescription).length;
+    const coveragePercent = coverage.length ? Math.round((covered / coverage.length) * 100) : 0;
 
     // Return structured data
     const listingData = {
       category,
       productName,
+      brand: body.brand || "",
+      tone,
+      marketplace,
+      limits: LIMITS,
       title: sections.title,
-      titleCharCount: sections.titleCharCount,
+      // The model's own count drifts; the real length is what Seller Central measures
+      titleCharCount: sections.title.length,
       titleKeywords: sections.titleKeywords,
-      highlights: sections.title, // For compatibility
+      highlights: sections.title,
       bulletPoints: sections.bulletPoints,
       description: sections.description,
-      keywords: sections.titleKeywords, // For compatibility
+      keywords: sections.titleKeywords,
       backendKeywords: sections.backendKeywords,
       imageUrls: sections.imageFilenames,
       imageRecommendations: sections.imageFilenames,
+      keywordCoverage: coverage,
+      coveragePercent,
       keywordAudit: sections.keywordAudit,
-      fullText: fullText // Include full formatted text
+      fullText,
     };
 
     console.log("Listing generated successfully");

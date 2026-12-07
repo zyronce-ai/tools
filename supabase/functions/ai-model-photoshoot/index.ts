@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { corsHeaders, handleAIError } from "../_shared/ai-call.ts";
 import { kieGenerateImage, uploadBase64ToAiTemp } from "../_shared/kie-image.ts";
 
@@ -59,7 +60,7 @@ function json(body: unknown, status = 200) {
   });
 }
 
-serve(async (req) => {
+serve(withGuard("ai-model-photoshoot", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -107,4 +108,4 @@ serve(async (req) => {
     if (aiErr) return aiErr;
     return json({ error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
-});
+}));

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { corsHeaders, handleAIError } from "../_shared/ai-call.ts";
 import { kieTextToImage } from "../_shared/kie-image.ts";
 
@@ -9,7 +10,7 @@ const sizeMap: Record<string, string> = {
   website: "16:9",
 };
 
-serve(async (req) => {
+serve(withGuard("banner-maker", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -44,4 +45,4 @@ Requirements:
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

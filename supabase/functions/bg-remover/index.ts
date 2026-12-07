@@ -1,8 +1,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { corsHeaders, handleAIError } from "../_shared/ai-call.ts";
 import { kieGenerateImage, uploadBase64ToAiTemp } from "../_shared/kie-image.ts";
 
-serve(async (req) => {
+serve(withGuard("bg-remover", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -38,4 +39,4 @@ serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

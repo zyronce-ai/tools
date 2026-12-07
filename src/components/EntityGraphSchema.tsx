@@ -96,8 +96,8 @@ export function EntityGraphSchema() {
       featureList: tools.map((t) => t.name),
       offers: [
         { "@type": "Offer", name: "Free", price: "0", priceCurrency: "INR", url: `${SITE}/pricing` },
-        { "@type": "Offer", name: "Pro", price: "1499", priceCurrency: "INR", url: `${SITE}/pricing` },
-        { "@type": "Offer", name: "Business", price: "3999", priceCurrency: "INR", url: `${SITE}/pricing` },
+        { "@type": "Offer", name: "Pro", price: "399", priceCurrency: "INR", url: `${SITE}/pricing` },
+        { "@type": "Offer", name: "Business", price: "999", priceCurrency: "INR", url: `${SITE}/pricing` },
       ],
       hasPart: tools.map((t) => ({
         "@type": "SoftwareApplication",

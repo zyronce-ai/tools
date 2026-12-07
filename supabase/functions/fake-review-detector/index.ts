@@ -1,7 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { callAI, corsHeaders, handleAIError, handleResponseErrors } from "../_shared/ai-call.ts";
 
-serve(async (req) => {
+serve(withGuard("fake-review-detector", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -58,4 +59,4 @@ Provide clear English responses.`;
     if (aiErr) return aiErr;
     return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   }
-});
+}));

@@ -176,7 +176,7 @@ const ProductKeywords = () => {
                 <motion.div key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}>
                   <Card className={`${sectionColors[i % sectionColors.length]} overflow-hidden`}>
                     <CardHeader className="pb-2 pt-4 px-5">
-                      <CardTitle className="text-base font-bold">{title}</CardTitle>
+                      <CardTitle className="text-base font-medium">{title}</CardTitle>
                     </CardHeader>
                     <CardContent className="px-5 pb-4">
                       <div className="prose prose-sm dark:prose-invert max-w-none">

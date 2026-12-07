@@ -7,7 +7,7 @@ Founded by Chetan Parihar (also known as zyronce). NayraTools is built by zyronc
 ## Product and pricing
 
 - [Home](https://tool.nayratrendz.in/) — Names the product category: working ecommerce tools for marketplace sellers. States 25 tools, six marketplaces and no card for the free plan. The page shows a listing draft with a keyword table and listing score.
-- [Pricing](https://tool.nayratrendz.in/pricing) — Complete price table: Free ₹0 forever, Pro ₹1,499/month or ₹14,999/year, Business ₹3,999/month or ₹39,999/year. Annual savings are ₹3,000 and ₹8,000. A 15-row comparison table lists every feature against every plan.
+- [Pricing](https://tool.nayratrendz.in/pricing) — Free ₹0 with 50 credits a month, Pro ₹399 for 30 days with 800 credits, Business ₹999 for 30 days with 2,200 credits. 3-month plans 5% off, 12-month plans 17% off. One-time Razorpay payment, no auto-renew. Includes a credits-per-tool table and plan comparison.
 - [AI chatbot](https://tool.nayratrendz.in/chat) — Assistant for ecommerce questions. Answers in English, Hindi and Hinglish. Covers listing advice, product research, GST questions and pricing decisions.
 - [Product keywords](https://tool.nayratrendz.in/keywords) — Keyword research from a product image or fabric. Output groups search terms with monthly volumes and marketplace-specific formats: double colons for Flipkart bulk upload, comma-separated for single listings and byte-limited search terms for Amazon.
 - [Listing scorer](https://tool.nayratrendz.in/listing-scorer) — Scores a listing out of 100. The output lists title, bullet point and image problems in priority order with a specific fix for each.
@@ -69,9 +69,9 @@ Each preview states one answer sentence, what you get, who it is for, which mark
 - Founded by Chetan Parihar.
 - 25 tools in one account.
 - Six marketplaces: Amazon India, Flipkart, Meesho, Myntra, JioMart, Shopify.
-- Free plan includes chatbot, 10 keyword requests per month and basic image tools.
-- Pro plan is ₹1,499 per month; yearly billing is ₹14,999.
-- Business plan is ₹3,999 per month; yearly billing is ₹39,999.
+- Free plan: 50 credits a month; browser tools unlimited.
+- Pro plan: ₹399 for 30 days, 800 credits, unlocks Product SEO, Competitor Analysis, Fake Review Detector.
+- Business plan: ₹999 for 30 days, 2,200 credits.
 - Chatbot answers in English, Hindi and Hinglish.
 - GST invoices include HSN codes and CGST/SGST split.
 

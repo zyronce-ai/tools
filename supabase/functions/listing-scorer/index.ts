@@ -1,7 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import { callAI, corsHeaders, handleAIError, handleResponseErrors } from "../_shared/ai-call.ts";
 
-serve(async (req) => {
+serve(withGuard("listing-scorer", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -136,4 +137,4 @@ IMPORTANT LANGUAGE RULES:
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

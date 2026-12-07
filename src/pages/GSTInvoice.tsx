@@ -97,7 +97,7 @@ export default function GSTInvoice() {
               <div className="pt-3 space-y-1 text-sm">
                 <div className="flex justify-between"><span>Taxable Amount:</span><span>₹{totals.taxable.toFixed(2)}</span></div>
                 <div className="flex justify-between"><span>Total GST:</span><span>₹{totals.gst.toFixed(2)}</span></div>
-                <div className="flex justify-between font-bold text-base border-t pt-2"><span>Grand Total:</span><span>₹{totals.total.toFixed(2)}</span></div>
+                <div className="flex justify-between font-semibold text-base border-t pt-2"><span>Grand Total:</span><span>₹{totals.total.toFixed(2)}</span></div>
               </div>
             </CardContent>
           </Card>

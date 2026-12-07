@@ -5,6 +5,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { PricingModal } from "@/components/PricingModal";
+import { usePlan } from "@/hooks/usePlan";
+import { PLANS } from "@/lib/plans";
 import { BrandMark } from "@/components/BrandMark";
 
 type ToolGroup = {
@@ -104,7 +106,10 @@ export function AppSidebar({ forceExpanded = false }: AppSidebarProps) {
   const displayName = user?.displayName || user?.email?.split("@")[0] || "User";
   const avatarUrl = user?.avatarUrl;
   const initials = displayName.slice(0, 2).toUpperCase();
-  const plan = "Free";
+  const { account } = usePlan();
+  const plan = PLANS[account?.plan ?? "free"].name;
+  const credits = account?.credits;
+  const isTop = account?.plan === "business";
 
   return (
     <div
@@ -216,15 +221,22 @@ export function AppSidebar({ forceExpanded = false }: AppSidebarProps) {
               )}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium text-sidebar-foreground">{displayName}</p>
-                <p className="text-[11px] text-muted-foreground">{plan} plan</p>
+                <p className="text-[11px] text-muted-foreground">
+                  {plan} plan{credits ? ` · ${credits.remaining}/${credits.limit} credits` : ""}
+                </p>
               </div>
             </div>
+            {credits && (
+              <div className="h-1 overflow-hidden rounded-full bg-secondary" aria-label="Credits left">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (credits.remaining / Math.max(1, credits.limit)) * 100)}%` }} />
+              </div>
+            )}
             <button
               onClick={() => setPricingOpen(true)}
               className="flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-primary text-xs font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
             >
               <Crown className="h-3.5 w-3.5" strokeWidth={1.5} />
-              Upgrade to Pro
+              {isTop ? "Plans & billing" : account?.plan === "pro" ? "Upgrade to Business" : "Upgrade plan"}
             </button>
           </div>
         ) : (

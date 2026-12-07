@@ -1,3 +1,4 @@
+import { edgeFetch } from "@/lib/edge";
 import { useState } from "react";
 
 
@@ -53,10 +54,7 @@ export default function BannerMaker() {
     if (!productName.trim() || !offerText.trim()) { toast({ title: "Enter both product name and offer text", variant: "destructive" }); return; }
     setLoading(true); setBannerUrl(""); setGeneratedPlatform(null);
     try {
-      const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/banner-maker`, {
-        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ productName, offerText, platform, style }),
-      });
+      const resp = await edgeFetch("banner-maker", { json: { productName, offerText, platform, style } });
       if (!resp.ok) { const err = await resp.json(); throw new Error(err.error || "Banner generate failed"); }
       const data = await resp.json();
       const imageUrl = data.choices?.[0]?.message?.images?.[0]?.image_url?.url;

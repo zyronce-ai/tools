@@ -27,7 +27,7 @@ export const toolCatalog: ToolEntry[] = [
     marketplace: "Amazon India, Flipkart, Meesho, Myntra, JioMart, Shopify",
     faqs: [
       { q: "Does the NayraTools chatbot understand Hindi?", a: "Yes. It answers in Hindi, English and Hinglish, so you can ask a question the way you speak." },
-      { q: "Is the chatbot free?", a: "Yes. The free plan includes chatbot access with no card required." },
+      { q: "Is the chatbot free?", a: "Yes. Each message uses 1 credit and the free plan includes 50 credits a month, no card required." },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const toolCatalog: ToolEntry[] = [
     marketplace: "Amazon India, Flipkart, Meesho",
     faqs: [
       { q: "What does the listing score measure?", a: "It checks title structure, bullet quality, image readiness and search-term coverage, then scores the listing out of 100." },
-      { q: "Do I need to be a paid user?", a: "The scorer is available on paid plans. The free plan includes the chatbot, keywords and basic image tools." },
+      { q: "Do I need to be a paid user?", a: "No. The scorer works on every plan and uses 3 credits per check. Free includes 50 credits a month." },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const toolCatalog: ToolEntry[] = [
     audience: "Sellers entering a competitive category.",
     marketplace: "Amazon India, Flipkart, Meesho",
     faqs: [
-      { q: "Is competitor analysis in the free plan?", a: "No. It is included in the Pro and Business plans." },
+      { q: "Is competitor analysis in the free plan?", a: "No. It is included in Pro (₹399 for 30 days) and Business (₹999 for 30 days) and uses 3 credits per analysis." },
     ],
   },
   {
@@ -127,7 +127,7 @@ export const toolCatalog: ToolEntry[] = [
     audience: "First-time sellers and small business owners.",
     marketplace: "Amazon India, Flipkart, Meesho, Shopify",
     faqs: [
-      { q: "Is the startup guide free?", a: "Yes. It is available to all signed-in users on the free plan." },
+      { q: "Is the startup guide free?", a: "Yes. It works on the free plan and uses 2 credits per guide." },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
 import {
   PDFDocument,
   PDFOperator,
@@ -338,7 +339,7 @@ async function cropPage(
   // Note: review footer text is drawn inside the cropPage function above (isReviewOrder check)
 }
 
-serve(async (req) => {
+serve(withGuard("label-cropper", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
@@ -490,4 +491,4 @@ serve(async (req) => {
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   }
-});
+}));

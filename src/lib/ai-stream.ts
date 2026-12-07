@@ -1,7 +1,6 @@
 
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+import { edgeFetch } from "@/lib/edge";
 
 export type Msg = { role: "user" | "assistant"; content: string };
 
@@ -14,7 +13,6 @@ interface StreamOptions {
 }
 
 export async function streamFromEdge({ functionName, body, onDelta, onDone, onError }: StreamOptions) {
-  const url = `${SUPABASE_URL}/functions/v1/${functionName}`;
   let doneCalled = false;
 
   const finish = () => {
@@ -26,14 +24,7 @@ export async function streamFromEdge({ functionName, body, onDelta, onDone, onEr
   try {
     const makeRequest = async () => {
       const payload = body;
-      return fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-        },
-        body: JSON.stringify(payload),
-      });
+      return edgeFetch(functionName, { json: payload });
     };
 
     let resp: Response;

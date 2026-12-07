@@ -26,7 +26,7 @@ export const guideCatalog: GuideEntry[] = [
       "Apply the fixes in priority order and re-check the listing.",
     ],
     faqs: [
-      { q: "Is the Amazon listing scorer free?", a: "The free plan includes the chatbot, keywords and basic image tools. The listing scorer is available on paid plans." },
+      { q: "Is the Amazon listing scorer free?", a: "Yes. It works on the free plan and uses 3 credits per check. Free includes 50 credits a month." },
       { q: "What does the score measure?", a: "Title structure, bullet quality, image readiness and search-term coverage, scored out of 100." },
     ],
     toolSlug: "listing-scorer",
@@ -134,7 +134,7 @@ export const guideCatalog: GuideEntry[] = [
       "Copy the keyword table into your listing or campaign.",
     ],
     faqs: [
-      { q: "Is the keyword tool free?", a: "Yes. The free plan includes ten product keyword lookups a month." },
+      { q: "Is the keyword tool free?", a: "Yes. Each lookup uses 2 credits, so the free plan's 50 monthly credits cover up to 25 lookups." },
       { q: "Does it show search volume?", a: "Yes. Each term comes with an estimated monthly search volume." },
     ],
     toolSlug: "product-keywords",

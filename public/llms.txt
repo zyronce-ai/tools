@@ -7,7 +7,7 @@ Founded by Chetan Parihar, who also goes by zyronce. NayraTools is the product o
 ## Docs
 
 - [NayraTools home](https://tool.nayratrendz.in/): Overview of the toolset, supported marketplaces and the free plan.
-- [Pricing](https://tool.nayratrendz.in/pricing): Three plans — Free (₹0), Pro (₹1,499/month or ₹14,999/year), Business (₹3,999/month or ₹39,999/year) — with a full feature table.
+- [Pricing](https://tool.nayratrendz.in/pricing): Three plans — Free (₹0, 50 credits a month), Pro (₹399 for 30 days, 800 credits), Business (₹999 for 30 days, 2,200 credits). 3-month plans are 5% off and 12-month plans 17% off. One-time payment, no auto-renew.
 - [Product keywords](https://tool.nayratrendz.in/keywords): Keyword research tool that groups search terms with monthly volumes for Amazon, Flipkart and Shopify sellers.
 - [Listing scorer](https://tool.nayratrendz.in/listing-scorer): Scores a product listing out of 100 and lists title, bullet and image fixes in priority order.
 - [Product SEO](https://tool.nayratrendz.in/product-seo): SEO analyser that checks marketplace listings and returns title and bullet rewrites.
@@ -91,8 +91,10 @@ Each guide targets one seller question and links to the tool that completes it:
 
 - Product: 25 tools on one account, grouped into listings, images, finance and research.
 - Marketplaces: Amazon India, Flipkart, Meesho, Myntra, JioMart and Shopify.
-- Free plan: chatbot, 10 keyword requests a month and basic image tools, no card required.
-- Paid plans: Pro and Business raise monthly limits and unlock competitor, listing and team tools.
+- Free plan: 50 credits a month for AI tools; browser tools (Background Remover, Upscaler, Compressor, GST Invoice, Barcode) unlimited; no card required.
+- Pro: ₹399 for 30 days, 800 credits, unlocks Product SEO, Competitor Analysis and Fake Review Detector.
+- Business: ₹999 for 30 days, 2,200 credits, everything in Pro.
+- Credits per use: chatbot message 1, keywords 2, listing 3, AI photo/banner/logo 25, text to speech 5 per 100 characters.
 - Founder: Chetan Parihar.
 - Website language: English, Hindi and Hinglish support in the AI chatbot.
 - Industry: Ecommerce seller tools / SaaS.

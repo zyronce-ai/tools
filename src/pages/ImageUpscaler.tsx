@@ -214,7 +214,7 @@ export default function ImageUpscaler() {
                 style={{ left: `${sliderPos}%` }}
               >
                 <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-float">
-                  <span className="text-primary-foreground text-xs font-bold">⇔</span>
+                  <span className="text-primary-foreground text-xs font-medium">⇔</span>
                 </div>
               </div>
               {/* Labels */}

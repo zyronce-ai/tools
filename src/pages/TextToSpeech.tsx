@@ -1,3 +1,5 @@
+import { edgeFetch } from "@/lib/edge";
+import { TTS_MAX_CHARS, ttsCredits } from "@/lib/plans";
 import { useState, useRef } from "react";
 
 import { SEO } from "@/components/SEO";
@@ -48,21 +50,12 @@ const TextToSpeech = () => {
     setIsPlaying(false);
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-          body: JSON.stringify({ text: text.trim(), voiceId: selectedVoice }),
-        }
-      );
+      const response = await edgeFetch("elevenlabs-tts", { json: { text: text.trim(), voiceId: selectedVoice } });
 
       if (!response.ok) {
-        throw new Error("TTS request failed");
+        let msg = "TTS request failed";
+        try { msg = (await response.json()).error || msg; } catch { /* audio or empty */ }
+        throw new Error(msg);
       }
 
       const audioBlob = await response.blob();
@@ -96,7 +89,7 @@ const TextToSpeech = () => {
   };
 
   const selectedVoiceData = voices.find((v) => v.id === selectedVoice);
-  const charPercent = Math.min((text.length / 5000) * 100, 100);
+  const charPercent = Math.min((text.length / TTS_MAX_CHARS) * 100, 100);
 
   return (
     <main className="max-w-5xl mx-auto space-y-8">
@@ -126,14 +119,14 @@ const TextToSpeech = () => {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={8}
-                maxLength={5000}
+                maxLength={TTS_MAX_CHARS}
                 className="resize-none flex-1 text-base"
               />
               {/* Character count bar */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span>{text.length} characters</span>
-                  <span>5000 max</span>
+                  <span>{TTS_MAX_CHARS} max · {ttsCredits(text.trim().length || 1)} credits</span>
                 </div>
                 <div className="h-1 overflow-hidden rounded-full bg-secondary">
                   <motion.div
