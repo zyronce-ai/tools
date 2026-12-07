@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { edgeFetch } from "@/lib/edge";
+import { useState, useRef } from "react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Copy, Download, X, Image as ImageIcon } from "lucide-react";
+import { ToolPageHeader } from "@/components/ToolPageHeader";
+import { Loader2, Copy, Download, X, Image as ImageIcon, Upload, Check, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 interface ListingData {
   category: string;
@@ -36,8 +37,36 @@ const CATEGORIES = [
   "Accessories",
 ];
 
+function BlockHeader({
+  index,
+  title,
+  meta,
+  onCopy,
+}: {
+  index: string;
+  title: string;
+  meta?: string;
+  onCopy?: () => void;
+}) {
+  return (
+    <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+      <span className="font-mono text-[10px] text-muted-foreground">{index}</span>
+      <span className="text-[13px] font-medium text-foreground">{title}</span>
+      {meta && <span className="font-mono text-[10px] text-muted-foreground tnum">{meta}</span>}
+      {onCopy && (
+        <button
+          onClick={onCopy}
+          aria-label={`Copy ${title}`}
+          className="ml-auto flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
+        >
+          <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+        </button>
+      )}
+    </div>
+  );
+}
+
 const AmazonListingGenerator = () => {
-  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     category: "",
@@ -48,6 +77,7 @@ const AmazonListingGenerator = () => {
   const [listingData, setListingData] = useState<ListingData | null>(null);
   const [loading, setLoading] = useState(false);
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
@@ -93,15 +123,10 @@ const AmazonListingGenerator = () => {
     setLoading(true);
     try {
       // Call Supabase edge function to generate listing
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-amazon-listing`,
+      const response = await edgeFetch(
+        "generate-amazon-listing",
         {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
-          body: JSON.stringify({
+          json: ({
             category: formData.category,
             productName: formData.productName,
             productDescription: formData.productDescription,
@@ -112,7 +137,9 @@ const AmazonListingGenerator = () => {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to generate listing");
+        let msg = "Failed to generate listing";
+        try { msg = (await response.json()).error || msg; } catch { /* ignore */ }
+        throw new Error(msg);
       }
 
       const data = await response.json();
@@ -178,6 +205,11 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
     toast.success("Listing downloaded!");
   };
 
+  const fieldClass =
+    "h-10 w-full rounded-lg border border-input bg-card px-3 text-[13px] text-foreground transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-ring/25";
+  const labelClass = "mb-1.5 block text-[13px] font-medium text-foreground/85";
+  const filled = formData.category && formData.productName.trim() && formData.productDescription.trim();
+
   return (
     <>
       <SEO
@@ -186,293 +218,275 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
         path="/amazon-listing-generator"
       />
 
-      <div className="max-w-4xl mx-auto p-6">
-        <div className="mb-8">
-          <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mb-2">Amazon Listing Generator</h1>
-          <p className="text-gray-600">Create optimized product listings for Amazon in minutes</p>
-        </div>
+      <div className="mx-auto w-full max-w-3xl">
+        <ToolPageHeader
+          meta="Amazon India · Listings"
+          title="Amazon Listing Generator"
+          description="Give the product details once and get a title under the character limit, five bullets, a description, backend search terms and seven SEO image names"
+          actions={
+            step === 2 ? (
+              <Button variant="outline" size="sm" onClick={() => setStep(1)} className="gap-1.5">
+                <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+                New listing
+              </Button>
+            ) : undefined
+          }
+        />
 
-          {step === 1 ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>Step 1: Product Information</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Product Category *
-                  </label>
-                  <select
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  >
-                    <option value="">Select a category...</option>
-                    {CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Product Name *
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.productName}
-                    onChange={(e) => setFormData({ ...formData, productName: e.target.value })}
-                    placeholder="e.g., Men's White Cotton Formal Shirt"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Product Description *
-                  </label>
-                  <textarea
-                    value={formData.productDescription}
-                    onChange={(e) => setFormData({ ...formData, productDescription: e.target.value })}
-                    placeholder="Describe your product details, materials, uses, and benefits..."
-                    rows={5}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Key Features & High Search Keywords
-                  </label>
-                  <textarea
-                    value={formData.keyFeatures}
-                    onChange={(e) => setFormData({ ...formData, keyFeatures: e.target.value })}
-                    placeholder="e.g., cotton, full sleeve, formal, office wear, comfortable, breathable..."
-                    rows={3}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Product Images (Optional) - AI will analyze them
-                  </label>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-orange-400 transition-colors">
-                    <ImageIcon className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      className="hidden"
-                      id="image-upload"
-                    />
-                    <label
-                      htmlFor="image-upload"
-                      className="cursor-pointer text-orange-600 hover:text-orange-700 font-medium"
-                    >
-                      Click to upload product images
+        {step === 1 ? (
+            <div className="mt-6 grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
+              <div className="rounded-xl border border-border bg-card p-5">
+                <div className="space-y-4">
+                  <div>
+                    <label className={labelClass}>
+                      Category <span className="text-primary">*</span>
                     </label>
-                    <p className="text-xs text-gray-500 mt-2">Max 5MB per image. AI will analyze colors, materials, and features.</p>
+                    <select
+                      value={formData.category}
+                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                      className={cn(fieldClass, "appearance-none")}
+                    >
+                      <option value="">Select a category</option>
+                      {CATEGORIES.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
-                  {/* Image Preview Grid */}
-                  {uploadedImages.length > 0 && (
-                    <div className="mt-4">
-                      <p className="text-sm font-medium text-gray-700 mb-3">
-                        Uploaded Images ({uploadedImages.length})
-                      </p>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                        {uploadedImages.map((img, index) => (
-                          <div key={index} className="relative group">
-                            <img
-                              src={img}
-                              alt={`Product ${index + 1}`}
-                              className="w-full h-32 object-cover rounded-lg border border-gray-200"
-                            />
-                            <button
-                              onClick={() => handleRemoveImage(index)}
-                              className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
-                              <X className="h-4 w-4" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  <div>
+                    <label className={labelClass}>
+                      Product name <span className="text-primary">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.productName}
+                      onChange={(e) => setFormData({ ...formData, productName: e.target.value })}
+                      placeholder="e.g. Men's white cotton formal shirt"
+                      className={fieldClass}
+                    />
+                  </div>
 
-                <Button
-                  onClick={handleGenerateListing}
-                  disabled={loading}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Generating...
-                    </>
-                  ) : (
-                    "Generate Listing"
-                  )}
-                </Button>
-              </CardContent>
-            </Card>
+                  <div>
+                    <label className={labelClass}>
+                      Description <span className="text-primary">*</span>
+                    </label>
+                    <textarea
+                      value={formData.productDescription}
+                      onChange={(e) => setFormData({ ...formData, productDescription: e.target.value })}
+                      placeholder="Material, fit, use and benefits"
+                      rows={4}
+                      className={cn(fieldClass, "h-auto py-2.5 leading-relaxed")}
+                    />
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>Key features and search keywords</label>
+                    <textarea
+                      value={formData.keyFeatures}
+                      onChange={(e) => setFormData({ ...formData, keyFeatures: e.target.value })}
+                      placeholder="cotton, full sleeve, formal, office wear, breathable"
+                      rows={3}
+                      className={cn(fieldClass, "h-auto py-2.5 leading-relaxed")}
+                    />
+                    <p className="mt-1.5 text-[11px] text-muted-foreground">
+                      Comma separated. These get first priority in the title and backend terms
+                    </p>
+                  </div>
+
+                  <Button onClick={handleGenerateListing} disabled={loading || !filled} className="w-full gap-2">
+                    {loading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
+                        Writing the listing
+                      </>
+                    ) : (
+                      "Generate listing"
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-border bg-card p-5">
+                <p className={labelClass}>Product images</p>
+                <p className="mb-3 text-[11px] leading-relaxed text-muted-foreground">
+                  Optional. The tool reads colour, material and features from them
+                </p>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+
+                {uploadedImages.length === 0 ? (
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input text-muted-foreground transition-colors duration-150 hover:border-primary/50 hover:text-foreground"
+                  >
+                    <Upload className="h-5 w-5" strokeWidth={1.5} />
+                    <span className="text-[13px]">Choose images</span>
+                    <span className="text-[11px]">Max 5MB each, JPG or PNG</span>
+                  </button>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-3 gap-2">
+                      {uploadedImages.map((img, index) => (
+                        <div key={index} className="group relative">
+                          <img
+                            src={img}
+                            alt={`Product ${index + 1}`}
+                            className="h-20 w-full rounded-md border border-border object-cover"
+                          />
+                          <button
+                            onClick={() => handleRemoveImage(index)}
+                            aria-label={`Remove image ${index + 1}`}
+                            className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded bg-foreground/75 text-background opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                          >
+                            <X className="h-3 w-3" strokeWidth={2} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="mt-2.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-border text-[12px] text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
+                    >
+                      <Upload className="h-3 w-3" strokeWidth={1.5} />
+                      Add more
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
           ) : (
             listingData && (
-              <div className="space-y-6">
-                {/* Title */}
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
-                      <CardTitle>A. FINAL AMAZON TITLE</CardTitle>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleCopyToClipboard(listingData.title, "Title")}
-                      >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-lg font-semibold text-gray-900">{listingData.title}</p>
-                    <p className="text-sm text-gray-600">
-                      Character Count: <span className="font-semibold">{listingData.titleCharCount || listingData.title.length} characters</span>
-                    </p>
-                    {listingData.titleKeywords && listingData.titleKeywords.length > 0 && (
-                      <div>
-                        <p className="text-sm font-medium text-gray-700 mb-2">Title Keywords Used:</p>
-                        <div className="text-sm text-gray-600 space-y-1">
-                          {listingData.titleKeywords.map((kw, i) => (
-                            <div key={i}>{kw}</div>
-                          ))}
-                        </div>
+              <div className="mt-6 space-y-3">
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-secondary/40 px-4 py-3">
+                  <Check className="h-3.5 w-3.5 text-primary" strokeWidth={2.25} />
+                  <p className="text-[13px] text-foreground/85">
+                    Listing ready for <span className="font-medium text-foreground">{listingData.productName}</span>
+                  </p>
+                  <Button size="sm" variant="outline" onClick={handleDownloadListing} className="ml-auto h-8 gap-1.5">
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    Download .txt
+                  </Button>
+                </div>
+
+                <div className="rounded-xl border border-border bg-card">
+                  <BlockHeader
+                    index="A"
+                    title="Final Amazon title"
+                    meta={`${listingData.titleCharCount || listingData.title.length} / 200 characters`}
+                    onCopy={() => handleCopyToClipboard(listingData.title, "Title")}
+                  />
+                  <div className="p-4">
+                    <p className="text-[15px] font-medium leading-relaxed text-foreground">{listingData.title}</p>
+                    {listingData.titleKeywords?.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {listingData.titleKeywords.map((kw, i) => (
+                          <span
+                            key={i}
+                            className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                          >
+                            {kw}
+                          </span>
+                        ))}
                       </div>
                     )}
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
 
-                {/* Bullet Points */}
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
-                      <CardTitle>B. 5 AMAZON BULLET POINTS</CardTitle>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleCopyToClipboard(listingData.bulletPoints.join("\n\n"), "Bullet Points")}
+                <div className="rounded-xl border border-border bg-card">
+                  <BlockHeader
+                    index="B"
+                    title="Five bullet points"
+                    onCopy={() => handleCopyToClipboard(listingData.bulletPoints.join("\n\n"), "Bullet points")}
+                  />
+                  <ol className="space-y-2.5 p-4">
+                    {listingData.bulletPoints.map((bp, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="mt-0.5 font-mono text-[11px] text-primary tnum">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-[13px] leading-relaxed text-foreground/85">{bp}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="rounded-xl border border-border bg-card">
+                  <BlockHeader
+                    index="C"
+                    title="Product description"
+                    onCopy={() => handleCopyToClipboard(listingData.description, "Description")}
+                  />
+                  <div
+                    className="prose prose-sm max-w-none p-4 text-[13px] leading-relaxed text-foreground/85 prose-strong:font-medium prose-strong:text-foreground"
+                    dangerouslySetInnerHTML={{
+                      __html: listingData.description.replace(
+                        /<u>/g,
+                        '<u class="underline decoration-primary/50 underline-offset-2">',
+                      ),
+                    }}
+                  />
+                </div>
+
+                <div className="rounded-xl border border-border bg-card">
+                  <BlockHeader
+                    index="D"
+                    title="Backend search terms"
+                    meta={`${listingData.backendKeywords.length} characters`}
+                    onCopy={() => handleCopyToClipboard(listingData.backendKeywords, "Backend keywords")}
+                  />
+                  <div className="p-4">
+                    <p className="break-words rounded-md bg-secondary px-3 py-2.5 font-mono text-[12px] leading-relaxed text-foreground/85">
+                      {listingData.backendKeywords}
+                    </p>
+                    <p className="mt-2 text-[11px] text-muted-foreground">
+                      No commas, no repeated words. Keep it under the byte limit
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-border bg-card">
+                  <BlockHeader index="E" title="Seven SEO image file names" />
+                  <div className="px-4 pb-2">
+                    {listingData.imageUrls.map((url, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-3 border-b border-border/70 py-2 last:border-0"
                       >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {listingData.bulletPoints.map((bp, i) => (
-                        <div key={i} className="text-gray-700 text-sm leading-relaxed">
-                          {bp}
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Description */}
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
-                      <CardTitle>C. AMAZON PRODUCT DESCRIPTION</CardTitle>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleCopyToClipboard(listingData.description, "Description")}
-                      >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div
-                      className="text-gray-700 whitespace-pre-wrap prose prose-sm max-w-none"
-                      dangerouslySetInnerHTML={{
-                        __html: listingData.description
-                          .replace(/<strong>/g, '<strong class="font-bold text-gray-900">')
-                          .replace(/<u>/g, '<u class="underline decoration-orange-500 decoration-2">')
-                      }}
-                    />
-                  </CardContent>
-                </Card>
-
-                {/* Backend Keywords */}
-                <Card>
-                  <CardHeader>
-                    <div className="flex justify-between items-center">
-                      <CardTitle>D. BACKEND GENERIC SEARCH TERMS</CardTitle>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleCopyToClipboard(listingData.backendKeywords, "Backend Keywords")}
-                      >
-                        <Copy className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-700 break-words font-mono text-sm bg-gray-50 p-3 rounded">{listingData.backendKeywords}</p>
-                    <p className="text-xs text-gray-500 mt-2">Semicolon-separated keywords (max 500 characters)</p>
-                  </CardContent>
-                </Card>
-
-                {/* Image Filenames */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle>E. 7 SEO IMAGE FILE NAMES</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2">
-                      {listingData.imageUrls.map((url, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <span className="font-semibold text-orange-600 min-w-[24px]">{i + 1}.</span>
-                          <span className="text-sm text-gray-700 break-all">{url}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-
-                {/* Keyword Audit */}
-                {listingData.keywordAudit && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>F. COMPLETE KEYWORD COVERAGE AUDIT</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-gray-700 whitespace-pre-wrap text-sm font-mono bg-gray-50 p-4 rounded overflow-x-auto">
-                        {listingData.keywordAudit}
+                        <span className="font-mono text-[10px] text-muted-foreground tnum">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="break-all font-mono text-[12px] text-foreground/85">{url}</span>
                       </div>
-                    </CardContent>
-                  </Card>
+                    ))}
+                  </div>
+                </div>
+
+                {listingData.keywordAudit && (
+                  <div className="rounded-xl border border-border bg-card">
+                    <BlockHeader index="F" title="Keyword coverage audit" />
+                    <pre className="overflow-x-auto whitespace-pre-wrap p-4 font-mono text-[12px] leading-relaxed text-foreground/80">
+                      {listingData.keywordAudit}
+                    </pre>
+                  </div>
                 )}
 
-                {/* Action Buttons */}
-                <div className="flex gap-4">
-                  <Button
-                    onClick={() => setStep(1)}
-                    variant="outline"
-                    className="flex-1"
-                  >
-                    Generate New Listing
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Button onClick={handleDownloadListing} className="flex-1 gap-2">
+                    <Download className="h-4 w-4" strokeWidth={1.5} />
+                    Download listing
                   </Button>
-                  <Button
-                    onClick={handleDownloadListing}
-                    className="flex-1 bg-orange-600 hover:bg-orange-700 text-white"
-                  >
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Complete Listing
+                  <Button onClick={() => setStep(1)} variant="outline" className="flex-1 gap-2">
+                    <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
+                    New listing
                   </Button>
                 </div>
               </div>
