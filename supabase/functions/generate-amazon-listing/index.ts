@@ -1,4 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { withGuard } from "../_shared/guard.ts";
+import { parseListing } from "./parse.ts";
+
 import { corsHeaders, callAI, callAIImage, handleAIError } from "../_shared/ai-call.ts";
 
 interface ListingRequest {
@@ -9,7 +12,7 @@ interface ListingRequest {
   images: string[];
 }
 
-serve(async (req) => {
+serve(withGuard("generate-amazon-listing", async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -75,17 +78,18 @@ ${productName} [add key features and keywords to reach 75 characters]
 Character Count: 75 characters
 
 Title Keywords Used:
-
-[List 5-7 keywords, one per line without bullets]
+[5-7 keywords, ONE PER LINE, no bullets, no dashes, no numbering, no bold]
 formal shirt
-white cotton shirt for men (natural variation)
+white cotton shirt for men
 
 B. 5 AMAZON BULLET POINTS
-Fabric & Comfort: [150-200 chars about material, comfort. Heavy keyword integration like "cotton shirt for men", "cotton full sleeve shirt for men"]
-Formal & Office Ready: [150-200 chars about formal use, office wear. Keywords like "formal shirt for men", "office wear"]
-Design & Fit: [150-200 chars about design, fit, style details]
-Versatile For Every Occasion: [150-200 chars about occasions - office, casual, wedding, daily wear]
-Easy Care, Everyday Value: [150-200 chars about care, sizes, maintenance]
+Write each bullet on its OWN line, starting with "- " and then "Label: text".
+Never put two bullets on the same line. Never use markdown bold in this section.
+- Fabric & Comfort: [150-200 chars about material, comfort. Heavy keyword integration like "cotton shirt for men", "cotton full sleeve shirt for men"]
+- Formal & Office Ready: [150-200 chars about formal use, office wear. Keywords like "formal shirt for men", "office wear"]
+- Design & Fit: [150-200 chars about design, fit, style details]
+- Versatile For Every Occasion: [150-200 chars about occasions - office, casual, wedding, daily wear]
+- Easy Care, Everyday Value: [150-200 chars about care, sizes, maintenance]
 
 C. AMAZON PRODUCT DESCRIPTION
 
@@ -173,61 +177,7 @@ Generate the complete listing now.`;
     console.log("Parsed text length:", fullText.length);
     console.log("First 500 chars:", fullText.substring(0, 500));
 
-    // Parse sections from the text
-    const sections = {
-      title: "",
-      titleCharCount: 0,
-      titleKeywords: [] as string[],
-      bulletPoints: [] as string[],
-      description: "",
-      backendKeywords: "",
-      imageFilenames: [] as string[],
-      keywordAudit: ""
-    };
-
-    // Extract Title
-    const titleMatch = fullText.match(/A\.\s*FINAL AMAZON TITLE\s*\n\n([^\n]+)\s*\n\n?Character Count:\s*(\d+)/s);
-    if (titleMatch) {
-      sections.title = titleMatch[1].trim();
-      sections.titleCharCount = parseInt(titleMatch[2]);
-    }
-
-    // Extract Title Keywords
-    const titleKeywordsMatch = fullText.match(/Title Keywords Used:\s*\n((?:[^\n]+\n)*?)(?=\n?B\.)/s);
-    if (titleKeywordsMatch) {
-      sections.titleKeywords = titleKeywordsMatch[1].trim().split('\n').filter(k => k.trim());
-    }
-
-    // Extract Bullet Points
-    const bulletSection = fullText.match(/B\.\s*5 AMAZON BULLET POINTS\s*\n((?:.|\n)*?)(?=C\.|$)/s);
-    if (bulletSection) {
-      const bullets = bulletSection[1].trim().split(/\n(?=[A-Z][a-z]+ &)/);
-      sections.bulletPoints = bullets.filter(b => b.trim()).map(b => b.trim());
-    }
-
-    // Extract Description
-    const descMatch = fullText.match(/C\.\s*AMAZON PRODUCT DESCRIPTION\s*\n((?:.|\n)*?)(?=D\.|$)/s);
-    if (descMatch) {
-      sections.description = descMatch[1].trim();
-    }
-
-    // Extract Backend Keywords
-    const backendMatch = fullText.match(/D\.\s*BACKEND GENERIC SEARCH TERMS\s*\n([^\n]+)/);
-    if (backendMatch) {
-      sections.backendKeywords = backendMatch[1].trim();
-    }
-
-    // Extract Image Filenames
-    const imageSection = fullText.match(/E\.\s*7 SEO IMAGE FILE NAMES\s*\n((?:[^\n]+\n){7})/s);
-    if (imageSection) {
-      sections.imageFilenames = imageSection[1].trim().split('\n').map(f => f.replace(/^\d+\.\s*/, '').trim());
-    }
-
-    // Extract Keyword Audit
-    const auditMatch = fullText.match(/F\.\s*COMPLETE KEYWORD COVERAGE AUDIT\s*\n((?:.|\n)*?)$/s);
-    if (auditMatch) {
-      sections.keywordAudit = auditMatch[1].trim();
-    }
+    const sections = parseListing(fullText);
 
     // Return structured data
     const listingData = {
@@ -261,4 +211,4 @@ Generate the complete listing now.`;
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}));

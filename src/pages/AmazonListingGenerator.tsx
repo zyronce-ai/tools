@@ -24,6 +24,31 @@ interface ListingData {
   fullText?: string;
 }
 
+/**
+ * The backend normally returns clean arrays, but older deployments returned the
+ * whole bullet block as one string. Split it on the client too so the page never
+ * renders a single wall of text.
+ */
+function normalizeBullets(raw: string[] | string | undefined): string[] {
+  if (!raw) return [];
+  const items = Array.isArray(raw) ? raw : [raw];
+
+  const labelRe = /(?<=[.!?])\s+(?=[A-Z][A-Za-z']*(?:[\s,&]+[A-Za-z']+){0,4}:\s)/g;
+  const out: string[] = [];
+
+  for (const item of items) {
+    if (typeof item !== "string") continue;
+    const text = item.replace(/\*\*/g, "").replace(/^[-\s•]+/, "").trim();
+    if (!text) continue;
+
+    const parts = text.split(labelRe);
+    if (parts.length > 1) out.push(...parts.map((p) => p.trim()));
+    else out.push(text);
+  }
+
+  return out.filter((b) => b.length > 25).slice(0, 5);
+}
+
 const CATEGORIES = [
   "Men's Clothing",
   "Women's Clothing",
@@ -143,7 +168,7 @@ const AmazonListingGenerator = () => {
       }
 
       const data = await response.json();
-      setListingData(data);
+      setListingData({ ...data, bulletPoints: normalizeBullets(data.bulletPoints) });
       setStep(2);
       toast.success("Listing generated successfully!");
     } catch (error) {
@@ -407,15 +432,26 @@ ${listingData.keywordAudit ? `\nF. COMPLETE KEYWORD COVERAGE AUDIT\n\n${listingD
                     title="Five bullet points"
                     onCopy={() => handleCopyToClipboard(listingData.bulletPoints.join("\n\n"), "Bullet points")}
                   />
-                  <ol className="space-y-2.5 p-4">
-                    {listingData.bulletPoints.map((bp, i) => (
-                      <li key={i} className="flex gap-3">
-                        <span className="mt-0.5 font-mono text-[11px] text-primary tnum">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-[13px] leading-relaxed text-foreground/85">{bp}</span>
-                      </li>
-                    ))}
+                  <ol className="space-y-3 p-4">
+                    {listingData.bulletPoints.map((bp, i) => {
+                      const m = bp.match(/^([A-Za-z][A-Za-z' ]*(?:[\s,&]+[A-Za-z' ]+){0,4}):\s*(.+)$/s);
+                      return (
+                        <li key={i} className="flex gap-3">
+                          <span className="mt-0.5 font-mono text-[11px] text-primary tnum">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-[13px] leading-relaxed text-foreground/85">
+                            {m ? (
+                              <>
+                                <span className="font-medium text-foreground">{m[1]}:</span> {m[2]}
+                              </>
+                            ) : (
+                              bp
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
 
