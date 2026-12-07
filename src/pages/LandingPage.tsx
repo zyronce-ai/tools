@@ -159,7 +159,9 @@ const LandingPage = () => {
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24 lg:gap-20">
             <div>
               <p className="font-mono text-xs text-muted-foreground">25 tools · Amazon · Flipkart · Meesho</p>
-              <h1 className="text-[22px] font-medium leading-tight tracking-[-0.01em] mt-5 leading-[1.06] tracking-[-0.02em] sm:text-[46px] lg:text-[56px]">The working bench for your marketplace listings</h1>
+              <h1 className="mt-5 text-[38px] font-medium leading-[1.06] tracking-[-0.02em] text-foreground sm:text-[46px] lg:text-[56px]">
+                The working bench for your marketplace listings
+              </h1>
               <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground">
                 Research keywords, score a listing, clean up product photos and print a GST invoice without
                 opening five different sites. Built for sellers who ship every day
