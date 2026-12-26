@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate exact-size ethnic set product labels with Code 128 barcodes.">
+  <title>Ethnic Set Label Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PRINT-READY TOOL</p>
+      <h1>Ethnic Set Label Generator</h1>
+      <p class="subtitle">Fill the mandatory details and print the label at its exact physical size.</p>
+    </div>
+    <div class="size-badge" aria-label="Label measurements">
+      <span>Label</span>
+      <strong>3.95 × 1.98 in</strong>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-panel" aria-labelledby="details-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="step">01</p>
+          <h2 id="details-heading">Product details</h2>
+        </div>
+        <span id="completion-status" class="required-note" aria-live="polite">9/15 fields completed</span>
+      </div>
+
+      <form id="label-form" novalidate>
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Brand</span>
+            <input id="brand" name="brand" type="text" value="Gajan Creation" maxlength="40" required>
+          </label>
+
+          <label class="field">
+            <span>Style code</span>
+            <input id="styleCode" name="styleCode" type="text" value="" maxlength="30" required>
+          </label>
+
+          <label class="field">
+            <span>SKU</span>
+            <input id="sku" name="sku" type="text" value="" maxlength="45" required>
+          </label>
+
+          <label class="field">
+            <span>Size</span>
+            <input id="size" name="size" type="text" value="" maxlength="15" pattern="[A-Z]+" autocapitalize="characters" title="Use uppercase letters only; numbers are not allowed" required>
+          </label>
+
+          <label class="field">
+            <span>Colour</span>
+            <input id="color" name="color" type="text" value="" maxlength="30" required>
+          </label>
+
+          <label class="field">
+            <span>Ideal for</span>
+            <input id="idealFor" name="idealFor" type="text" value="WOMEN" maxlength="30" required>
+          </label>
+
+          <label class="field">
+            <span>Generic name</span>
+            <input id="genericName" name="genericName" type="text" value="Women Ethnic Set" maxlength="50" required>
+          </label>
+
+          <label class="field field-wide">
+            <span>Net quantity &amp; set contents</span>
+            <input id="netQuantity" name="netQuantity" type="text" value="1 Set (1 N KURTI, 1 N DUPATTA, 1 N BOTTOM)" maxlength="90" required>
+            <small>Keep the product count and set contents together.</small>
+          </label>
+
+          <label class="field">
+            <span>Dimension</span>
+            <input id="dimension" name="dimension" type="text" value="30cm × 32cm × 2cm" maxlength="45" required>
+          </label>
+
+          <label class="field">
+            <span>MRP (₹)</span>
+            <input id="mrp" name="mrp" type="number" value="" min="0.01" step="0.01" required>
+          </label>
+
+          <label class="tax-option field-wide" for="includeTaxes">
+            <input id="includeTaxes" name="includeTaxes" type="checkbox" checked>
+            <span>Show “Inclusive of all taxes” after MRP</span>
+          </label>
+
+          <label class="field">
+            <span>Month &amp; year of manufacture</span>
+            <input id="manufactureDate" name="manufactureDate" type="month" value="2023-04" required>
+          </label>
+
+          <label class="field">
+            <span>Manufactured/Mktd By (name &amp; address)</span>
+            <textarea id="manufacturer" name="manufacturer" rows="3" maxlength="200" required>Gajan Creation
+1 Pandey Nagar Dindoli Surat, Gujarat, India - 394210</textarea>
+          </label>
+
+          <label class="field field-wide">
+            <span>Customer care address</span>
+            <textarea id="customerCare" name="customerCare" rows="2" maxlength="140" required>Same as manufacturer address</textarea>
+          </label>
+
+          <label class="field field-wide">
+            <span>Help line (mobile &amp; email)</span>
+            <input id="helpLine" name="helpLine" type="text" value="7984544851, Email: hemaramp534@gmail.com" maxlength="100" required>
+          </label>
+
+          <label class="field field-wide">
+            <span>EAN / FSN / Barcode value</span>
+            <input id="barcodeValue" name="barcodeValue" type="text" value="" maxlength="48" pattern="[ -~]+" required aria-describedby="barcode-help">
+            <small id="barcode-help">Code 128 supports standard English letters, numbers, spaces, and symbols.</small>
+          </label>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="actions">
+          <button class="button button-secondary" id="reset-button" type="button">Reset example</button>
+          <button class="button button-primary" id="print-button" type="submit">
+            <span>Print / Save PDF</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 13h10v8H7z"/></svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="preview-panel" aria-labelledby="preview-heading">
+      <div class="panel-heading preview-heading-row">
+        <div>
+          <p class="step">02</p>
+          <h2 id="preview-heading">Live preview</h2>
+        </div>
+        <span class="live-indicator"><i></i> Live</span>
+      </div>
+
+      <div class="measurement-summary" aria-label="Media dimensions">
+        <div><span>Printer media</span><strong>3.95 × 2 in</strong></div>
+        <div><span>Left liner (preview)</span><strong>0.50 in</strong></div>
+        <div><span>Label face</span><strong>3.95 × 1.98 in</strong></div>
+        <div><span>Right liner (preview)</span><strong>0.50 in</strong></div>
+      </div>
+
+      <div class="preview-scroll">
+        <div class="media-ruler" aria-hidden="true">
+          <span class="ruler-total">4.95 in production preview; liners are not printed</span>
+        </div>
+
+        <div id="print-area" class="print-area" aria-label="Printable label preview">
+          <div class="liner liner-left"><span>0.5 in</span></div>
+
+          <article id="product-label" class="product-label">
+            <header class="label-header">
+              <span class="label-key brand-key">BRAND:</span>
+              <strong id="out-brand">Gajan Creation</strong>
+            </header>
+
+            <div class="barcode-block">
+              <svg id="barcode-svg" role="img" aria-label="Barcode"></svg>
+              <div id="out-barcode-text" class="barcode-text">—</div>
+            </div>
+
+            <div class="label-details">
+              <div class="detail detail-style"><span>Style Code:</span><b id="out-styleCode">—</b></div>
+              <div class="detail detail-generic"><span>Generic Name:</span><b id="out-genericName">Women Ethnic Set</b></div>
+
+              <div class="detail detail-sku"><span>SKU:</span><b id="out-sku">—</b></div>
+              <div class="detail detail-ideal"><span>IDEAL:</span><b id="out-idealFor">WOMEN</b></div>
+
+              <div class="detail detail-dimension"><span>DIMENSION:</span><b id="out-dimension">30cm × 32cm × 2cm</b></div>
+              <div class="detail detail-color"><span>Colour:</span><b id="out-color">—</b></div>
+              <div class="detail detail-size"><span>Size:</span><b id="out-size">—</b></div>
+
+              <div class="mfg-net-row">
+                <div class="detail detail-mfg-date"><span>MFG:</span><b id="out-manufactureDate">April 2023</b></div>
+                <div class="detail detail-net"><span>Net Qty:</span><b id="out-netQuantity">1 Set (1 N KURTI, 1 N DUPATTA, 1 N BOTTOM)</b></div>
+              </div>
+
+              <div class="detail detail-mrp"><span>MRP:</span><b id="out-mrp">₹ —</b></div>
+
+              <div class="detail detail-manufacturer"><span>Manufactured/Mktd By:</span><b id="out-manufacturer">Gajan Creation
+1 Pandey Nagar Dindoli Surat, Gujarat, India - 394210</b></div>
+
+              <div class="detail detail-customer"><span>Customer Care Address:</span><b id="out-customerCare">Same as manufacturer address</b></div>
+              <div class="detail detail-help"><span>Help line:</span><b id="out-helpLine">7984544851, Email: hemaramp534@gmail.com</b></div>
+            </div>
+          </article>
+
+          <div class="liner liner-right"><span>0.5 in</span></div>
+        </div>
+      </div>
+
+      <aside class="print-note">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-14v5m0 3v.01"/></svg>
+        <p><strong>For exact output:</strong> select 3.95 × 2 in media, choose 100% scale, use no margins, and disable browser headers and footers.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    Print page: 3.95 × 2 in. Exposed liners are shown only in the production preview.
+  </footer>
+
+  <div id="print-batch" class="print-batch" aria-hidden="true"></div>
+
+  <dialog id="copies-dialog" class="copies-dialog" aria-labelledby="copies-title">
+    <div class="copies-card">
+      <p class="step">PRINT LABELS</p>
+      <h2 id="copies-title">How many copies?</h2>
+      <p class="copies-description">Each copy prints on a separate 3.95 × 2 inch page.</p>
+
+      <div class="copy-options" aria-label="Quick copy options">
+        <button class="copy-option is-selected" type="button" data-copies="1" aria-pressed="true">1</button>
+        <button class="copy-option" type="button" data-copies="2" aria-pressed="false">2</button>
+        <button class="copy-option" type="button" data-copies="5" aria-pressed="false">5</button>
+        <button class="copy-option" type="button" data-copies="10" aria-pressed="false">10</button>
+      </div>
+
+      <label class="copies-custom" for="copies-input">
+        <span>Custom copies</span>
+        <input id="copies-input" type="number" value="1" min="1" max="100" step="1" inputmode="numeric">
+      </label>
+      <p id="copies-error" class="copies-error" role="alert" hidden>Enter a whole number from 1 to 100.</p>
+
+      <div class="copies-actions">
+        <button id="copies-cancel" class="button button-secondary" type="button">Cancel</button>
+        <button id="copies-print" class="button button-primary" type="button">Print labels</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

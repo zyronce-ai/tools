@@ -40,6 +40,7 @@ const StartupGuide = lazy(() => import("./pages/StartupGuide"));
 const BarcodeGenerator = lazy(() => import("./pages/BarcodeGenerator"));
 const ImageCompressor = lazy(() => import("./pages/ImageCompressor"));
 const LabelCropper = lazy(() => import("./pages/LabelCropper"));
+const FBAGenerator = lazy(() => import("./pages/FBAGenerator"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsConditions = lazy(() => import("./pages/TermsConditions"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
@@ -121,6 +122,7 @@ const App = () => (
                     <Route path="/barcode-generator" element={<BarcodeGenerator />} />
                     <Route path="/image-compressor" element={<ImageCompressor />} />
                     <Route path="/label-cropper" element={<LabelCropper />} />
+                    <Route path="/fba-generator" element={<FBAGenerator />} />
                     <Route path="/profile" element={<Profile />} />
                   </Route>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, History, Tags, SearchCheck, ClipboardCheck, Search, ShieldAlert, Image, Palette, Eraser, ZoomIn, FileImage, Upload, FileText, Calculator, QrCode, Rocket, Volume2, ImageDown, ChevronDown, Crown, Scissors, Package, PanelLeftClose, PanelLeftOpen, Camera } from "lucide-react";
+import { MessageCircle, History, Tags, SearchCheck, ClipboardCheck, Search, ShieldAlert, Image, Palette, Eraser, ZoomIn, FileImage, Upload, FileText, Calculator, QrCode, Rocket, Volume2, ImageDown, ChevronDown, Crown, Scissors, Package, Printer, PanelLeftClose, PanelLeftOpen, Camera } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "react-router-dom";
@@ -57,6 +57,7 @@ const toolGroups: ToolGroup[] = [
       { title: "Startup Guide", url: "/startup-guide", icon: Rocket },
       { title: "Text to Speech", url: "/text-to-speech", icon: Volume2 },
       { title: "Label Cropper", url: "/label-cropper", icon: Scissors },
+      { title: "FBA Generator", url: "/fba-generator", icon: Printer },
       { title: "History", url: "/history", icon: History },
     ],
   },
@@ -222,7 +223,7 @@ export function AppSidebar({ forceExpanded = false }: AppSidebarProps) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium text-sidebar-foreground">{displayName}</p>
                 <p className="text-[11px] text-muted-foreground">
-                  {plan} plan{credits ? ` · ${credits.remaining}/${credits.limit} credits` : ""}
+                  {plan} plan{credits ? ` ï¿½ ${credits.remaining}/${credits.limit} credits` : ""}
                 </p>
               </div>
             </div>
