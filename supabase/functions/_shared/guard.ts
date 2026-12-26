@@ -13,6 +13,11 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const MAX_BODY_BYTES = 8 * 1024 * 1024;
 
+// Billing switch. The subscriptions / credit_usage tables are not set up on this project yet,
+// so keep billing OFF: every signed-in user gets unlimited free access and the guard makes no
+// database calls. Set to true (and run the billing migration) to re-enable plans and credits.
+export const BILLING_ENABLED = false;
+
 export type User = { uid: string; email: string | null };
 
 export type Account = {
@@ -120,6 +125,21 @@ export async function guard(req: Request, action: Action, cost?: number): Promis
   const user = await getUser(req);
   if (!user) return json({ error: "Please sign in again to use this tool.", code: "AUTH_REQUIRED" }, 401);
 
+  // Billing disabled: unlimited free access, no database lookups.
+  if (!BILLING_ENABLED) {
+    return {
+      ...user,
+      plan: "business",
+      periodEnd: null,
+      cycleStart: new Date(0).toISOString(),
+      cycleEnd: new Date(0).toISOString(),
+      creditLimit: Number.MAX_SAFE_INTEGER,
+      charged: 0,
+      remaining: Number.MAX_SAFE_INTEGER,
+      refund: async () => {},
+    };
+  }
+
   let account: Account;
   try {
     account = await getAccount(user.uid);
@@ -218,8 +238,10 @@ export function withGuard(
       return res;
     }
     const headers = new Headers(res.headers);
-    headers.set("x-credits-remaining", String(g.remaining));
-    headers.set("Access-Control-Expose-Headers", "x-credits-remaining");
+    if (BILLING_ENABLED) {
+      headers.set("x-credits-remaining", String(g.remaining));
+      headers.set("Access-Control-Expose-Headers", "x-credits-remaining");
+    }
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   };
 }
