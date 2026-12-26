@@ -121,9 +121,15 @@ export async function kieGenerateImage(opts: KIEGenerateOptions): Promise<any> {
   let modelUsed = "";
   let sizeUsed = "";
 
+  // Honour the caller's requested size first, then fall back to the configured candidates.
+  // If the requested size is already one of the defaults we keep the original order.
+  const sizeCandidates = imageSize && !KIE_SIZE_CANDIDATES.includes(imageSize)
+    ? [imageSize, ...KIE_SIZE_CANDIDATES]
+    : KIE_SIZE_CANDIDATES;
+
   // Step 1: Create task — try each model/size combo until createTask returns a taskId.
   for (const candidate of candidates) {
-    for (const sizeCandidate of KIE_SIZE_CANDIDATES) {
+    for (const sizeCandidate of sizeCandidates) {
       const createBody: any = {
         model: candidate,
         input: {
